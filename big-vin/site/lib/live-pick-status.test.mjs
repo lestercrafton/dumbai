@@ -102,7 +102,6 @@ test('stale, offline, failed, missing and future score observations stay neutral
     [{},{offline:true}],
     [{},{refreshFailed:true}],
     [{},{now:'invalid'}],
-    [{stale:true},{}],
   ];
   for(const [row,options] of cases) {
     const result = status(row,options);
@@ -113,6 +112,15 @@ test('stale, offline, failed, missing and future score observations stay neutral
     assert.equal(result.coverMargin,null);
   }
   assert.equal(status({retrievedAt:'2026-10-17T18:57:00Z'}).state,'covering');
+});
+
+test('a stale or missing current quote never suppresses live cover status', () => {
+  const r = status({stale:true});
+  assert.equal(r.state,'covering');
+  assert.equal(r.provisional,true);
+  assert.equal(r.isWinning,true);
+  assert.equal(r.staleQuote,true);
+  assert.equal(status({stale:true,marketHomeSpread:-30}).state,'not-covering');
 });
 
 test('finals, API result finals and voids stay separate from provisional status', () => {

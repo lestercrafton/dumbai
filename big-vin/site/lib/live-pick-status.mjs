@@ -23,7 +23,8 @@ export function livePickStatus(game = {}, options = {}) {
   if (!lines.pick || !['home','away'].includes(lines.side) || !finite(lines.marketLine))
     return {...base, reason:'no-ats-pick'};
   if (!score.completeScore) return {...base, reason:'incomplete-score'};
-  if (row.stale) return {...base, reason:'stale-line'};
+  // A stale/missing current quote only concerns pregame pricing. Live cover status
+  // follows the score against the locked/displayed pick line, so it never gates it.
   if (score.freshness !== 'live') return {...base, label:'Last reported score', reason:'stale-score'};
 
   const selectedScore = lines.side === 'home' ? score.homeScore : score.awayScore;
@@ -38,7 +39,7 @@ export function livePickStatus(game = {}, options = {}) {
       : state === 'covering' ? `Covering by ${coverMargin.toFixed(1)}`
       : state === 'not-covering' ? `Needs ${need.toFixed(1)} to Cover` : 'Currently a push',
     isWinning:state === 'covering', tone:state === 'covering' ? 'winning' : 'neutral',
-    provisional:true, coverMargin, reason:null};
+    provisional:true, coverMargin, reason:null, staleQuote:!!row.stale};
 }
 
 /** Live status of the saved total pick against its market total. */
