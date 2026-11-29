@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-11-29T11:00:02.030Z",
+ "generatedAt": "2026-11-29T19:33:13.809Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -126,7 +126,7 @@
    ]
   },
   "6": {
-   "loss": 2.14,
+   "loss": 0.28,
    "items": [
     {
      "player": "Caleb Martin",
@@ -138,8 +138,8 @@
     {
      "player": "Kyrie Irving",
      "position": "G",
-     "status": "Out",
-     "points": 2.07,
+     "status": "Day-To-Day",
+     "points": 0.21,
      "minutes": 32
     },
     {
@@ -187,18 +187,18 @@
      "minutes": 29.8
     },
     {
-     "player": "Cade Cunningham",
-     "position": "G",
-     "status": "Out",
-     "points": 2.8,
-     "minutes": 36.6
-    },
-    {
      "player": "Jalen Duren",
      "position": "C",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Cade Cunningham",
+     "position": "G",
+     "status": "Out",
+     "points": 2.8,
+     "minutes": 36.6
     },
     {
      "player": "Ebuka Okorie",
@@ -372,6 +372,13 @@
    "loss": 0.64,
    "items": [
     {
+     "player": "Jaylen Clark",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 13.7
+    },
+    {
      "player": "Rudy Gobert",
      "position": "C",
      "status": "Questionable",
@@ -391,13 +398,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Jaylen Clark",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 13.7
     },
     {
      "player": "Anthony Edwards",
@@ -431,13 +431,6 @@
    "loss": 0.34,
    "items": [
     {
-     "player": "Andre Drummond",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 14.2
-    },
-    {
      "player": "Jordan Clarkson",
      "position": "G",
      "status": "Out",
@@ -457,28 +450,21 @@
      "status": "Out",
      "points": 0.34,
      "minutes": 35.3
+    },
+    {
+     "player": "Andre Drummond",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 14.2
     }
    ]
   },
   "19": {
-   "loss": 0.27,
+   "loss": 0.11,
    "items": [
     {
-     "player": "Kevin Porter Jr.",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Anthony Black",
-     "position": "G",
-     "status": "Out",
-     "points": 0.27,
-     "minutes": 35.2
-    },
-    {
-     "player": "Jonathan Isaac",
+     "player": "Paolo Banchero",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -492,6 +478,13 @@
      "minutes": 0
     },
     {
+     "player": "Jonathan Isaac",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Noah Penda",
      "position": "F",
      "status": "Out",
@@ -499,11 +492,18 @@
      "minutes": 0
     },
     {
-     "player": "Paolo Banchero",
-     "position": "F",
+     "player": "Kevin Porter Jr.",
+     "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Anthony Black",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.11,
+     "minutes": 35.2
     }
    ]
   },
@@ -570,6 +570,13 @@
    "loss": 1.91,
    "items": [
     {
+     "player": "Chris Youngblood",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 14
+    },
+    {
      "player": "Ja Morant",
      "position": "G",
      "status": "Out",
@@ -589,13 +596,6 @@
      "status": "Out",
      "points": 1.91,
      "minutes": 30.6
-    },
-    {
-     "player": "Chris Youngblood",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 14
     },
     {
      "player": "Vit Krejci",
@@ -643,18 +643,18 @@
    "loss": 0.05,
    "items": [
     {
-     "player": "Keldon Johnson",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.05,
-     "minutes": 25.1
-    },
-    {
      "player": "Tobias Harris",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Keldon Johnson",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.05,
+     "minutes": 25.1
     },
     {
      "player": "Jayden Quaintance",
@@ -826,21 +826,21 @@
    ]
   },
   "29": {
-   "loss": 4.14,
+   "loss": 4.35,
    "items": [
+    {
+     "player": "Zach Edey",
+     "position": "C",
+     "status": "Out",
+     "points": 0.86,
+     "minutes": 18.4
+    },
     {
      "player": "Isaiah Stewart",
      "position": "C",
      "status": "Questionable",
      "points": 0.14,
      "minutes": 18.1
-    },
-    {
-     "player": "Zach Edey",
-     "position": "C",
-     "status": "Doubtful",
-     "points": 0.65,
-     "minutes": 18.4
     },
     {
      "player": "Scotty Pippen Jr.",
