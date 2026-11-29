@@ -14,7 +14,7 @@ const game=(over={})=>({id:'401934095',sport:'cfb',status:'scheduled',startTime:
 
 test('ESPN TBA participants are placeholders',()=>{
  for(const id of ['112350','112351','-2',null,'cfb:espn:112351'])assert.equal(isPlaceholderTeamId(id),true,String(id));
- assert.equal(isPlaceholderTeamId('108'),false);
+ assert.equal(isPlaceholderTeamId('108'),false);assert.equal(isPlaceholderTeamId('BUF'),false);
  assert.equal(isPlaceholderTeam({id:'999',name:'TBA'}),true);
  assert.equal(isPlaceholderTeam({id:'108',name:'Harvard Crimson',abbreviation:'HARV'}),false);
  assert.equal(hasPlaceholderIdentity(f),true);

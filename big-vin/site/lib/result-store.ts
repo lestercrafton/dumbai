@@ -60,6 +60,10 @@ export async function saveForecasts(records:any[],prospective=false){
 export async function recaptureForecasts(records:any[]){
  let replaced=0;
  for(let i=0;i<records.length;i+=40){const outcomes=await db().batch(records.slice(i,i+40).map(f=>db().prepare("UPDATE forecasts SET payload=?, captured_at=?, start_time=?, week_key=? WHERE id=? AND result IS NULL AND julianday('now')<julianday(?)").bind(JSON.stringify({...f,result:undefined}),f.capturedAt,f.startTime,f.weekKey,f.id,f.startTime)));replaced+=outcomes.reduce((s,r)=>s+(r.meta.changes??0),0);}
+ // The old pick state was keyed to the placeholder pairing and its placeholder kickoff (which may
+ // already have closed it). Reopen it at the real kickoff with no revisions; the next render records
+ // the current line against the new forecast. The previous lock is kept for the audit trail.
+ for(let i=0;i<records.length;i+=40)await db().batch(records.slice(i,i+40).map(f=>db().prepare("UPDATE pick_revision_states SET payload=json_set(payload,'$.lockAt',?,'$.closedAt',json('null'),'$.verifiedAt',json('null'),'$.revisions',json('[]'),'$.recapture',json_object('resetAt',?,'previousLockAt',json_extract(payload,'$.lockAt'),'previousClosedAt',json_extract(payload,'$.closedAt'),'previousRevisions',json_array_length(json_extract(payload,'$.revisions')),'reason','Forecast recaptured with the real teams')) WHERE forecast_id=? AND julianday('now')<julianday(?) AND EXISTS(SELECT 1 FROM forecasts WHERE id=? AND result IS NULL AND captured_at=?)").bind(f.startTime,f.capturedAt,f.id,f.startTime,f.id,f.capturedAt)));
  return replaced;
 }
 export async function readResults(sport:string,requestedCohort:string|null,week:string|null,requestedVersion:string|null=null,rankPeriod='week',rankAnchor:string|null=null,requestedSeason:number|null=null,historyOnly=false,historyDate:string|null=null){

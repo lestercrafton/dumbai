@@ -8,7 +8,8 @@ const TBA=/^(tba|tbd|to be announced|to be determined)$/i;
 export function isPlaceholderTeamId(id){
  if(id===null||id===undefined)return true;
  const raw=String(id).split(':').at(-1).trim();
- return !/^\d+$/.test(raw)||PLACEHOLDER_TEAM_IDS.includes(raw);
+ // NFL forecasts key teams by abbreviation (BUF, KC): those are real teams, not placeholders.
+ return raw===''||/^-\d+$/.test(raw)||TBA.test(raw)||PLACEHOLDER_TEAM_IDS.includes(raw);
 }
 export function isPlaceholderTeam(team){
  if(!team||typeof team!=='object')return true;
