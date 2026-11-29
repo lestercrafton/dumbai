@@ -64,3 +64,11 @@ test('an official pick always wins over the pregame line',()=>{
  const out=withPickState(official,{...closed,lockAt:start,closedAt:start,displayedPregame:d});
  assert.equal(out.marketHomeSpread,3);assert.equal(out.pregameLineLock,undefined);
 });
+test('a forecast on a placeholder or unrated team is low evidence',async()=>{
+ const {restsOnUnratedTeam}=await import('./placeholder-teams.mjs');
+ assert.equal(restsOnUnratedTeam({homeId:'278',awayId:'-2',projection:{}}),true);
+ assert.equal(restsOnUnratedTeam({homeId:'278',awayId:'204',projection:{missingTeams:['204']}}),true);
+ assert.equal(restsOnUnratedTeam({homeId:'278',awayId:'204',projection:{ratingCoverage:'one-prior'}}),true);
+ assert.equal(restsOnUnratedTeam({homeId:'278',awayId:'204',projection:{ratingCoverage:'both-rated',missingTeams:[]}}),false);
+ assert.equal(restsOnUnratedTeam({homeId:'BUF',awayId:'KC',projection:{}}),false);
+});

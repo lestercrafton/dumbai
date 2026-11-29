@@ -12,7 +12,7 @@ import {withPickState,actionablePick,spreadSelection,quotePrices} from '../pick-
 import {modelSpec,modelLabel,eligibleForModel,historicalModelSpecs} from '../model-versions';
 import {historyModelForGame} from '../tracked-history.mjs';
 import {savedBoardHistory,canProjectUncapturedGame} from '../saved-board-history.mjs';
-import {isPlaceholderTeam,isPlaceholderTeamId,kickoffPending} from '../placeholder-teams.mjs';
+import {isPlaceholderTeam,isPlaceholderTeamId,kickoffPending,restsOnUnratedTeam,LOW_EVIDENCE_NOTE} from '../placeholder-teams.mjs';
 import {noLineWinnerPick} from '../winner-pick.mjs';
 import {mergeSavedBoard,rangeDates} from '../collector-sources.mjs';
 import {hasLimitedData} from '../ranking.mjs';
@@ -150,7 +150,9 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
     const base=withContext(g);
     const prior:any=byId.get(id);
     if(prior){
-     const stale=!prior.result&&g.status==='scheduled'&&Date.parse(g.startTime)>Date.now()&&(isPlaceholderTeamId(prior.homeId)||isPlaceholderTeamId(prior.awayId)||String(prior.homeId)!==String(base.homeId)||String(prior.awayId)!==String(base.awayId));
+     const stale=!prior.result&&g.status==='scheduled'&&Date.parse(g.startTime)>Date.now()&&(isPlaceholderTeamId(prior.homeId)||isPlaceholderTeamId(prior.awayId)||String(prior.homeId)!==String(base.homeId)||String(prior.awayId)!==String(base.awayId)
+      // A kickoff moved by three hours or more (postponed or rescheduled) gets a fresh pregame forecast too.
+      ||Math.abs(Date.parse(prior.startTime)-Date.parse(g.startTime))>=3*3600000);
      if(!stale)return [];
     }
     const fitted=modelForGame(gameSpec);
@@ -165,7 +167,7 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
      rank:null,rankBasis:'First server pregame capture',projection,...(typeof g.neutralSite==='boolean'?{neutralSite:g.neutralSite}:{}),ratingCoverage:projection.ratingCoverage??null,home:g.home.name,away:g.away.name,homeId:base.homeId,awayId:base.awayId,
      predictedMargin:live.margin,...(live.margin!==projection.predictedHomeMargin?{baseMargin:projection.predictedHomeMargin}:{}),...(injury?{injuryAdjustment:live.injuryAdjustment,injury}:{}),...(live.marketCheck?{marketCheck:live.marketCheck}:{}),marketHomeSpread:fresh?q.homeSpread:null,marketHomePrice:fresh?q.homeSpreadPrice??null:null,marketAwayPrice:fresh?q.awaySpreadPrice??null:null,...(fresh&&Number.isFinite(q.runLineHomeSpread)?{runLineHomeSpread:q.runLineHomeSpread,runLineHomePrice:q.runLineHomePrice??null,runLineAwayPrice:q.runLineAwayPrice??null}:{}),side:selection.side,odds:selection.side==='home'?q.homeSpreadPrice:selection.side==='away'?q.awaySpreadPrice:null,
      marketObservedAt:fresh?q.observedAt:null,provider:fresh?q.provider:null,sourceUrl:g.sourceUrl,trainingCutoff:asOf,modelVersion:gameSpec.id,parameters:fitted.config,homeAdvantage:fitted.homeAdvantage,restCoefficient:fitted.restCoefficient,trainingGames:fitted.trainingGames,lastTrainingDate:fitted.lastTrainingDate};
-    if(prior){record.rankBasis='Recaptured before kickoff with the real teams';record.recapturedFrom={capturedAt:prior.capturedAt??null,homeId:prior.homeId??null,awayId:prior.awayId??null,home:prior.home??null,away:prior.away??null,predictedMargin:prior.predictedMargin??null,reason:'Saved against a placeholder or different pairing'};replaced.push(record);return [];}
+    if(prior){record.rankBasis='Recaptured before kickoff with the real teams';record.recapturedFrom={capturedAt:prior.capturedAt??null,homeId:prior.homeId??null,awayId:prior.awayId??null,home:prior.home??null,away:prior.away??null,predictedMargin:prior.predictedMargin??null,reason:String(prior.homeId)!==String(base.homeId)||String(prior.awayId)!==String(base.awayId)||isPlaceholderTeamId(prior.homeId)||isPlaceholderTeamId(prior.awayId)?'Saved against a placeholder or different pairing':`Kickoff moved from ${prior.startTime}`,startTime:prior.startTime??null};replaced.push(record);return [];}
     return [record];
    });
    // Saving is best effort: a failed write (e.g. the daily D1 limit) must never block the board.
@@ -230,7 +232,7 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
   if(!(side==='home'||side==='away')&&market&&Number.isFinite(market.homeSpread)&&Number.isFinite(projection?.predictedHomeMargin)){
    side=spreadSelection(projection.predictedHomeMargin,market.homeSpread,quotePrices(sport,{...market,marketHomePrice:market.homeSpreadPrice,marketAwayPrice:market.awaySpreadPrice})).side;
   }
-  const lowEvidence=false;
+  const lowEvidence=!!f&&restsOnUnratedTeam(f);
   const rankSignal=edge!==null&&edge>0&&side&&market?scoreGame(upcoming||!Number.isFinite(Date.parse(g.startTime))?signal:signalAtKickoff(g.startTime),{sport,side,homeSpread:market.homeSpread,edge,odds:side==='home'?market.homeSpreadPrice:market.awaySpreadPrice}):null;
   const winnerPick=!(side==='home'||side==='away')&&sport==='cbb'?noLineWinnerPick(g,projection,f):null;
   // Stars track the current market: before tip-off, re-score the advantage rule against the live line
@@ -242,12 +244,12 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
   const starScore=liveHomeEdge!==null&&liveSide===side&&(starEdge??0)>0?scoreGame(signal,{sport,side,homeSpread:liveSpread,edge:starEdge,odds:side==='home'?g.market.homeSpreadPrice:g.market.awaySpreadPrice}):liveHomeEdge!==null?null:rankSignal;
   const publish=publishDecision(starScore,sport,projection,{neutralSite:g.neutralSite,edge:starEdge,overUnder:totals?.games?.[g.id]});
   // A pick locked from the last pregame line is graded but never staked, so it carries no star.
-  if(f?.pregameLineLock){publish.advantage=false;publish.advantageReason=null;}
+  if(f?.pregameLineLock||lowEvidence){publish.advantage=false;publish.advantageReason=null;}
   // Keep the feed's ML quote and timestamp separate from the frozen ATS market.
   return {...g,published:publish.published,leanReason:publish.reason,advantage:publish.advantage,advantageReason:publish.advantageReason,bankroll:f?tracked?savedBankroll(f):bankroll.plays[f.id]??null:null,paperWager:paper,winnerPick,modelVersion:gameVersion,modelLabel:modelLabel(sport,gameVersion),market,moneylineMarket:g.market??null,projection,edge,rankSignal,rankLabel:rankLabel(rankSignal),side,stale,lowEvidence,rank:null,originalRank:f?.rank??null,historyCardRank:tracked?f?.cardRank??null:null,historyRankBasis:tracked&&f?'Original saved-input card rank before exclusions':null,forecastCohort:f?.cohort??null,forecastOrigin:f?.origin??null,forecastCapturedAt:f?.capturedAt??null,reconstructedAt:f?.reconstructedAt??null,modelCapturedAt:f?.modelCapturedAt??null,firstMarket:f?.firstMarket??null,modelAsOf:f?.trainingCutoff??asOf,archived,actionable,overUnder:totals?.games?.[g.id]?{...totals.games[g.id],record:totals.record}:null,injury:f?.injury??projection?.injury??null,injuryAdjustment:f?.injuryAdjustment??projection?.injuryAdjustment??null,baseMargin:f?.baseMargin??projection?.baseHomeMargin??null,marketCheck:f?.marketCheck??null,pickRevision:f?.pickRevision??null,pickRevisions:f?.pickRevisions??[],pickLock:f?.pickLock??null,pregameLineLock:f?.pregameLineLock??null,originalPick:f?.originalPick??null,result:f?tracked?f.result??null:gradeForecast(f,g)||f.result||null:null,rankReason:winnerPick?winnerPick.reason:g.status==='not-on-schedule'?'If-necessary playoff game no longer on the league schedule. No pick.':edge!==null&&!stale?side?null:'No spread edge':paper?.kind==='synthetic-winner-even'?'Paper winner pick · no book line':stale?'Current pregame quote unavailable':!projection?(g.modelExcludedReason||'No saved pregame forecast'):'No saved market line'};
  });
- matches.sort((a:any,b:any)=>(a.published===false?1:0)-(b.published===false?1:0)||compareKelly(a,b));
+ matches.sort((a:any,b:any)=>(a.lowEvidence?1:0)-(b.lowEvidence?1:0)||(a.published===false?1:0)-(b.published===false?1:0)||compareKelly(a,b));
  // Every game gets a board rank from the shared Kelly ranking (lib/kelly-rank.mjs).
- let rank=0;for(const g of matches){(g as any).kellyPct=(g as any).published===false?0:kellyConfidence(g)*100;if((g as any).published===false&&(g as any).leanReason&&!g.rankReason)g.rankReason=(g as any).leanReason;(g as any).kellyOffer=kellyOffer(g);if(g.marketCheck?.review&&g.status==='scheduled')g.rankReason='Marked for review: far from the market with no injury explanation.';g.rank=++rank;}
+ let rank=0;for(const g of matches){if((g as any).lowEvidence){(g as any).kellyPct=0;(g as any).kellyOffer=null;g.rank=null;g.rankReason=LOW_EVIDENCE_NOTE;continue;}(g as any).kellyPct=(g as any).published===false?0:kellyConfidence(g)*100;if((g as any).published===false&&(g as any).leanReason&&!g.rankReason)g.rankReason=(g as any).leanReason;(g as any).kellyOffer=kellyOffer(g);if(g.marketCheck?.review&&g.status==='scheduled')g.rankReason='Marked for review: far from the market with no injury explanation.';g.rank=++rank;}
  return {sport,date,endDate,asOf,seasonContext:board.seasonContext??null,modelVersion:spec.id,modelLabel:spec.label,tuning:spec.parameters?spec:null,retrievedAt:board.retrievedAt,offlineSnapshot:board.offlineSnapshot===true,partialLiveCoverage:board.partialLiveCoverage===true,sourceUrl:board.sourceUrl,warnings:[...board.warnings,...hist.warnings],historySource:hist.sourceUrl,historyRetrievedAt:hist.retrievedAt,historyRefreshedAt:hist.refreshedAt??hist.retrievedAt,model,games:matches};
 }

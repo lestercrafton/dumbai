@@ -5,10 +5,11 @@ const g=(id,p,odds,extra={})=>({id,sport:'cfb',status:'scheduled',startTime:'202
  market:{homeSpread:-3,homeSpreadPrice:-110,awaySpreadPrice:odds},rankSignal:{basis:'win',value:p,winChance:p,breakEven:0.52},...extra});
 test('board rank order equals Today\'s plays order',()=>{
  const games=[g('a',0.55,-110),g('b',0.59,-102),g('c',0.577,-115),g('d',0.5,-110),g('e',0.52,+105),g('f',0.51,-110),g('limited',0.6,-108,{lowEvidence:true})];
- const board=[...games].sort(compareKelly).map(x=>x.id);
+ // Low-evidence cards (placeholder or unrated team) are unranked and never a play.
+ const board=games.filter(x=>!x.lowEvidence).sort(compareKelly).map(x=>x.id);
  const plays=todayPlays(games,{cfb:4_670_403},'2026-10-24').rows.map(r=>r.id.split(':')[1]);
  assert.deepEqual(plays,board);
- assert.deepEqual(board.slice(0,2),['b','limited']);
+ assert.deepEqual(board.slice(0,2),['b','c']);
  // Kelly-zero games sit after every bet, in win-chance order.
  const zero=board.filter(id=>kellyConfidence(games.find(x=>x.id===id))===0);
  assert.deepEqual(board.slice(-zero.length),zero);

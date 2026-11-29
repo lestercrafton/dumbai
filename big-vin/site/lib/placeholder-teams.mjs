@@ -27,3 +27,12 @@ export function kickoffPending(g,now=Date.now()){
  const day=v=>new Date(v).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
  return day(g.startTime)>day(now);
 }
+/** A forecast whose fair line rests on a placeholder or unrated team: ESPN TBA ids, a team
+ * missing from the rating set, or a zero-centered prior standing in for a team's rating.
+ * Such a card is shown as low evidence: never ranked, starred or staked. */
+export function restsOnUnratedTeam(f){
+ if(!f)return false;
+ const p=f.projection??{};
+ return hasPlaceholderIdentity(f)||(Array.isArray(p.missingTeams)&&p.missingTeams.length>0)||['one-prior','both-prior'].includes(f.ratingCoverage??p.ratingCoverage);
+}
+export const LOW_EVIDENCE_NOTE='Low evidence: this forecast was built against a placeholder or unrated team, so its fair line is not reliable. Not ranked or starred; graded only.';

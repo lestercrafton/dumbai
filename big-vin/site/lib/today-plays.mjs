@@ -68,6 +68,7 @@ export function todayPlays(games,bankrolls,today,now=Date.now()){
  const rows=[];
  for(const g of games){
   if(!g?.startTime||ctDate(g.startTime)!==today)continue;
+  if(g.lowEvidence)continue; // placeholder or unrated opponent: never a play
   const live=g.status==='live'||!!g.finalPendingGrade;
   const done=g.completed||g.status==='completed'||g.result?.status==='completed'||g.status==='final';
   if(!live&&!done&&g.status!=='scheduled')continue;
