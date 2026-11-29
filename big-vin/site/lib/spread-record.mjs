@@ -13,7 +13,7 @@ export function spreadOffer(record){
   return {side:paper.side,homeSpread:paper.homeSpread,basis:paper.kind};
  }
  if(record.origin!==RECONSTRUCTED_ORIGIN&&sides.has(record.side)&&finite(record.marketHomeSpread))
-  return {side:record.side,homeSpread:record.marketHomeSpread,basis:'saved-market'};
+  return {side:record.side,homeSpread:record.marketHomeSpread,basis:record.pregameLineLock?'last-pregame-line':'saved-market'};
  return null;
 }
 

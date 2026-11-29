@@ -54,7 +54,7 @@ export function kellyStake(p,odds,{fraction=KELLY_FRACTION,cap=MAX_STAKE}={}){
 export function replayKellyBankroll(records,{start=START_BANKROLL,reupFloor,includeLegacy=false,applyFrom=null,totals=null}={}){
  const floor=finite(reupFloor)&&reupFloor>0?reupFloor:start*0.1;
  const graded=records.filter(r=>includeLegacy||!isLegacyRunLine(r)).map(r=>({r,offer:spreadOffer(r),outcome:gradeSpreadPick(r).outcome}))
-  .filter(x=>x.offer&&x.offer.basis!=='synthetic-winner-even'&&['win','loss','push'].includes(x.outcome)&&Number.isFinite(Date.parse(x.r.startTime)))
+  .filter(x=>x.offer&&x.offer.basis!=='synthetic-winner-even'&&x.offer.basis!=='last-pregame-line'&&['win','loss','push'].includes(x.outcome)&&Number.isFinite(Date.parse(x.r.startTime)))
   .sort((a,b)=>Date.parse(a.r.startTime)-Date.parse(b.r.startTime)||String(a.r.id).localeCompare(String(b.r.id)));
  const applyDay=typeof applyFrom==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(applyFrom)?applyFrom:null;
  const rows=[],bets_=[];let kelly=start,flat=start,peak=start,maxDrawdown=0,bets=0,staked=0,maxStake=0,maxStakeDollars=0,reups=0,putIn=start,applied=0;

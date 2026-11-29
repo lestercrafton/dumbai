@@ -1,5 +1,6 @@
 import {liveMargin} from './injury-lines.mjs';
 import {winProbability,moneylineExpectedValue} from './moneyline.mjs';
+import {isPlaceholderTeam} from './placeholder-teams.mjs';
 const at=value=>typeof value==='string'?Date.parse(value):NaN;
 const finite=Number.isFinite;
 export const PICK_PROTOCOL='pregame-revisions-v1';
@@ -90,6 +91,9 @@ export function advancePickState(f,previous,g,recordedAt=new Date().toISOString(
 
 /** Shared by board, record totals, bankroll replay and both grading writers. */
 export function withPickState(f,state){
+ return withPregameLine(withRevisionState(f,state),state?.displayedPregame,f);
+}
+function withRevisionState(f,state){
  if(!state||state.protocol!==PICK_PROTOCOL||state.forecastId!==f.id||!revisableForecast(f))return f;
  const cutoff=Math.min(at(f.startTime),at(state.lockAt));
  const revisions=state.revisions.filter(r=>{
@@ -127,4 +131,57 @@ export function currentBoardPick(game,now=Date.now()){
 export function expireBoardPick(game,now=Date.now()){
  return game.status==='scheduled'&&game.actionable!==undefined&&!currentBoardPick(game,now)
   ?{...game,actionable:false,stale:true}:game; // keep the server's rank number; only the live pick expires
+}
+
+/* Last pregame line (November 28, 2026).
+ * A card can show a pick before kickoff from the feed's line even when no
+ * official market was saved (for example a forecast captured while ESPN still
+ * listed a TBA opponent). That shown pick is recorded on every server render
+ * before kickoff and, when nothing official exists, becomes the locked pick at
+ * kickoff, so a card never goes from a pick to "No pick". Official picks and
+ * revisions always win. The card says when a pick came from this path. */
+export const PREGAME_LINE_PROTOCOL='last-pregame-line-v1';
+const lineValue=d=>[d?.side,d?.marketHomeSpread,d?.marketHomePrice,d?.marketAwayPrice,d?.provider].join('|');
+/** The pick a pregame card shows for an unpriced saved forecast, or null. */
+export function displayedPregameRecord(f,state,g,recordedAt=new Date().toISOString()){
+ const now=at(recordedAt),q=g?.market,start=at(g?.startTime),observed=at(q?.observedAt);
+ if(!revisableForecast(f)||f.result!=null||!g||g.id!==f.gameId||g.sport!==f.sport||g.status!=='scheduled'||g.completed)return null;
+ if(finite(f.marketHomeSpread)||(state?.revisions?.length??0)>0||!finite(now)||!finite(start)||now>=start)return null;
+ if(isPlaceholderTeam(g.home)||isPlaceholderTeam(g.away)||!g.homeId||!g.awayId)return null;
+ if(!finite(q?.homeSpread)||!finite(observed)||observed>now||observed>=start||observed<at(f.capturedAt))return null;
+ const side=spreadSelection(f.predictedMargin,q.homeSpread,quotePrices(f.sport,q)).side;
+ if(side!=='home'&&side!=='away')return null;
+ const record={protocol:PREGAME_LINE_PROTOCOL,basis:'board-render',forecastId:f.id,gameId:f.gameId,homeId:String(g.homeId),awayId:String(g.awayId),
+  home:g.home?.name??null,away:g.away?.name??null,startTime:g.startTime,side,marketHomeSpread:q.homeSpread,marketHomePrice:odds(q.homeSpreadPrice),marketAwayPrice:odds(q.awaySpreadPrice),
+  odds:odds(side==='home'?q.homeSpreadPrice:q.awaySpreadPrice),provider:q.provider||'Sportsbook',observedAt:q.observedAt,recordedAt,sourceUrl:g.sourceUrl??null};
+ const last=state?.displayedPregame;
+ if(last&&last.startTime===record.startTime&&lineValue(last)===lineValue(record)&&at(last.observedAt)>=observed)return null;
+ return record;
+}
+export function validPregameLine(f,d){
+ if(!d||d.protocol!==PREGAME_LINE_PROTOCOL||d.forecastId!==f.id||d.gameId!==f.gameId||!revisableForecast(f))return false;
+ if(!(d.side==='home'||d.side==='away')||!finite(d.marketHomeSpread)||!d.homeId||!d.awayId)return false;
+ const start=at(d.startTime),observed=at(d.observedAt),recorded=at(d.recordedAt);
+ if(!finite(start)||!finite(observed)||observed>=start||observed<at(f.capturedAt))return false;
+ // Board renders must be recorded before kickoff; a backfill names its source snapshot instead.
+ if(d.basis==='board-render'?!(finite(recorded)&&recorded<start&&observed<=recorded):!(d.basis==='odds-snapshot-backfill'&&typeof d.snapshotId==='string'))return false;
+ return spreadSelection(f.predictedMargin,d.marketHomeSpread,quotePrices(f.sport,d)).side===d.side;
+}
+function regrade(result,d){
+ if(result?.status!=='completed'||['win','loss','push'].includes(result.outcome)||!finite(result.homeScore)||!finite(result.awayScore))return result;
+ const actualMargin=result.homeScore-result.awayScore,cover=(actualMargin+d.marketHomeSpread)*(d.side==='home'?1:-1);
+ const outcome=Math.abs(cover)<1e-9?'push':cover>0?'win':'loss';
+ const pnl=!finite(d.odds)?null:outcome==='push'?0:outcome==='loss'?-1:d.odds>0?d.odds/100:100/-d.odds;
+ return {...result,actualMargin,outcome,pnl,marketAbsoluteError:Math.abs(actualMargin+d.marketHomeSpread),pregameLineLock:true};
+}
+export function withPregameLine(r,d,f=r){
+ if(!d||((r.side==='home'||r.side==='away')&&finite(r.marketHomeSpread))||!validPregameLine(f,d))return r;
+ const started=Date.now()>=at(d.startTime);
+ return {...r,homeId:d.homeId,awayId:d.awayId,...(d.home?{home:d.home}:{}),...(d.away?{away:d.away}:{}),startTime:d.startTime,
+  side:d.side,marketHomeSpread:d.marketHomeSpread,marketHomePrice:d.marketHomePrice??null,marketAwayPrice:d.marketAwayPrice??null,odds:d.odds??null,
+  provider:`${d.provider||'Sportsbook'} · last pregame line`,marketObservedAt:d.observedAt,edge:Math.abs(f.predictedMargin+d.marketHomeSpread),
+  pregameLineLock:{basis:d.basis,provider:d.provider,observedAt:d.observedAt,recordedAt:d.recordedAt,snapshotId:d.snapshotId??null,
+   note:'Pick locked from last pregame line. No official line was saved before kickoff; graded on this line, not staked.'},
+  pickLock:{...(r.pickLock??{protocol:PICK_PROTOCOL}),lockAt:d.startTime,closedAt:started?d.startTime:null,verifiedAt:d.observedAt},
+  result:regrade(r.result,d)};
 }

@@ -196,6 +196,8 @@ export function normalizeScoreboard(payload, sport, { retrievedAt = new Date().t
       postseason:postseasonMetadata({...event,season:{year:event.season?.year??payload.season?.year,type:seasonType}},sport,{sourceUrl,observedAt:retrievedAt}),
       week: event.week?.number ?? payload.week?.number ?? null,
       startTime,
+      // ESPN sets timeValid:false while a kickoff is still TBA (placeholder midnight Eastern).
+      ...(event.timeValid===false?{startTimeTbd:true}:{}),
       status: gameStatus,
       statusDescription: status.description ?? status.detail ?? null,
       statusName: providerText(status.name),

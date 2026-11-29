@@ -7,11 +7,12 @@ import {parseCsv,fetchScoreboard,SPORT_PATHS,isThreeDayScoreboardWindow} from '.
 import {fitRatings,projectCollegeGame,projectGame} from '../ratings.mjs';
 import {readForecastRecords,saveForecasts} from '../result-store';
 import {gradeForecast,MODEL_VERSION,reportingWeek} from '../results.mjs';
-import {capturePickRevisions,pickStates} from '../pick-revision-store';
+import {capturePickRevisions,pickStates,captureDisplayedPregame} from '../pick-revision-store';
 import {withPickState,actionablePick,spreadSelection,quotePrices} from '../pick-revisions.mjs';
 import {modelSpec,modelLabel,eligibleForModel,historicalModelSpecs} from '../model-versions';
 import {historyModelForGame} from '../tracked-history.mjs';
 import {savedBoardHistory,canProjectUncapturedGame} from '../saved-board-history.mjs';
+import {isPlaceholderTeam,kickoffPending} from '../placeholder-teams.mjs';
 import {noLineWinnerPick} from '../winner-pick.mjs';
 import {mergeSavedBoard,rangeDates} from '../collector-sources.mjs';
 import {hasLimitedData} from '../ranking.mjs';
@@ -139,6 +140,8 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
    const ids=new Set(forecasts.map(f=>f.id));
    const initial=board.games.flatMap((g:any)=>{
     if(!canProjectUncapturedGame(g,Date.now()+60000))return [];
+    // Wait for the real pairing and kickoff: never capture a forecast against an ESPN TBA team.
+    if(isPlaceholderTeam(g.home)||isPlaceholderTeam(g.away)||kickoffPending(g))return [];
     const gameSpec=historyModelForGame({...g,sport},registry),id=`${gameSpec.id}:${sport}:${g.id}`;
     if(ids.has(id))return [];
     const base=withContext(g),fitted=modelForGame(gameSpec);
@@ -157,7 +160,10 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
    // Saving is best effort: a failed write (e.g. the daily D1 limit) must never block the board.
    if(initial.length){try{await saveForecasts(initial,true);forecasts=await readForecastRecords(sport,false);}catch(error){console.error('Forecast capture skipped',error);}}
   }
-  try{await capturePickRevisions(forecasts,board.games.map((g:any)=>({...g,homeId:canonical(g).homeId,awayId:canonical(g).awayId,injury:injuryFor(g)})));}catch(error){console.error('Pick revision capture skipped',error);}
+  const pickGames=board.games.map((g:any)=>({...g,homeId:canonical(g).homeId,awayId:canonical(g).awayId,injury:injuryFor(g)}));
+  try{await capturePickRevisions(forecasts,pickGames);}catch(error){console.error('Pick revision capture skipped',error);}
+  // An unpriced card's shown pick is saved before kickoff so it locks at kickoff instead of blanking.
+  try{await captureDisplayedPregame(forecasts,pickGames);}catch(error){console.error('Pregame line capture skipped',error);}
  }
  const states=await pickStates(sport);
  forecasts=forecasts.map(f=>withPickState(f,states.get(f.id)));
@@ -224,7 +230,7 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
   const starScore=liveHomeEdge!==null&&liveSide===side&&(starEdge??0)>0?scoreGame(signal,{sport,side,homeSpread:liveSpread,edge:starEdge,odds:side==='home'?g.market.homeSpreadPrice:g.market.awaySpreadPrice}):liveHomeEdge!==null?null:rankSignal;
   const publish=publishDecision(starScore,sport,projection,{neutralSite:g.neutralSite,edge:starEdge,overUnder:totals?.games?.[g.id]});
   // Keep the feed's ML quote and timestamp separate from the frozen ATS market.
-  return {...g,published:publish.published,leanReason:publish.reason,advantage:publish.advantage,advantageReason:publish.advantageReason,bankroll:f?tracked?savedBankroll(f):bankroll.plays[f.id]??null:null,paperWager:paper,winnerPick,modelVersion:gameVersion,modelLabel:modelLabel(sport,gameVersion),market,moneylineMarket:g.market??null,projection,edge,rankSignal,rankLabel:rankLabel(rankSignal),side,stale,lowEvidence,rank:null,originalRank:f?.rank??null,historyCardRank:tracked?f?.cardRank??null:null,historyRankBasis:tracked&&f?'Original saved-input card rank before exclusions':null,forecastCohort:f?.cohort??null,forecastOrigin:f?.origin??null,forecastCapturedAt:f?.capturedAt??null,reconstructedAt:f?.reconstructedAt??null,modelCapturedAt:f?.modelCapturedAt??null,firstMarket:f?.firstMarket??null,modelAsOf:f?.trainingCutoff??asOf,archived,actionable,overUnder:totals?.games?.[g.id]?{...totals.games[g.id],record:totals.record}:null,injury:f?.injury??projection?.injury??null,injuryAdjustment:f?.injuryAdjustment??projection?.injuryAdjustment??null,baseMargin:f?.baseMargin??projection?.baseHomeMargin??null,marketCheck:f?.marketCheck??null,pickRevision:f?.pickRevision??null,pickRevisions:f?.pickRevisions??[],pickLock:f?.pickLock??null,originalPick:f?.originalPick??null,result:f?tracked?f.result??null:gradeForecast(f,g)||f.result||null:null,rankReason:winnerPick?winnerPick.reason:g.status==='not-on-schedule'?'If-necessary playoff game no longer on the league schedule. No pick.':edge!==null&&!stale?side?null:'No spread edge':paper?.kind==='synthetic-winner-even'?'Paper winner pick · no book line':stale?'Current pregame quote unavailable':!projection?(g.modelExcludedReason||'No saved pregame forecast'):'No saved market line'};
+  return {...g,published:publish.published,leanReason:publish.reason,advantage:publish.advantage,advantageReason:publish.advantageReason,bankroll:f?tracked?savedBankroll(f):bankroll.plays[f.id]??null:null,paperWager:paper,winnerPick,modelVersion:gameVersion,modelLabel:modelLabel(sport,gameVersion),market,moneylineMarket:g.market??null,projection,edge,rankSignal,rankLabel:rankLabel(rankSignal),side,stale,lowEvidence,rank:null,originalRank:f?.rank??null,historyCardRank:tracked?f?.cardRank??null:null,historyRankBasis:tracked&&f?'Original saved-input card rank before exclusions':null,forecastCohort:f?.cohort??null,forecastOrigin:f?.origin??null,forecastCapturedAt:f?.capturedAt??null,reconstructedAt:f?.reconstructedAt??null,modelCapturedAt:f?.modelCapturedAt??null,firstMarket:f?.firstMarket??null,modelAsOf:f?.trainingCutoff??asOf,archived,actionable,overUnder:totals?.games?.[g.id]?{...totals.games[g.id],record:totals.record}:null,injury:f?.injury??projection?.injury??null,injuryAdjustment:f?.injuryAdjustment??projection?.injuryAdjustment??null,baseMargin:f?.baseMargin??projection?.baseHomeMargin??null,marketCheck:f?.marketCheck??null,pickRevision:f?.pickRevision??null,pickRevisions:f?.pickRevisions??[],pickLock:f?.pickLock??null,pregameLineLock:f?.pregameLineLock??null,originalPick:f?.originalPick??null,result:f?tracked?f.result??null:gradeForecast(f,g)||f.result||null:null,rankReason:winnerPick?winnerPick.reason:g.status==='not-on-schedule'?'If-necessary playoff game no longer on the league schedule. No pick.':edge!==null&&!stale?side?null:'No spread edge':paper?.kind==='synthetic-winner-even'?'Paper winner pick · no book line':stale?'Current pregame quote unavailable':!projection?(g.modelExcludedReason||'No saved pregame forecast'):'No saved market line'};
  });
  matches.sort((a:any,b:any)=>(a.published===false?1:0)-(b.published===false?1:0)||compareKelly(a,b));
  // Every game gets a board rank from the shared Kelly ranking (lib/kelly-rank.mjs).

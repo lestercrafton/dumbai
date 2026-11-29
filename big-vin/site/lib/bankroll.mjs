@@ -35,7 +35,8 @@ const gameDay=value=>{const parts=dateFormatter.formatToParts(new Date(value));r
 const RECONSTRUCTED_ORIGIN='cfb-reconstructed-2026-09-26';
 const RECONSTRUCTED_VERSION='cfb-weekly-tuned-2026-09-14';
 const validOdds=value=>Number.isInteger(value)&&Math.abs(value)>=100;
-const savedPrice=f=>f.origin!==RECONSTRUCTED_ORIGIN&&finite(f.odds)&&validOdds(f.odds)&&finite(f.marketHomeSpread)&&['home','away'].includes(f.side);
+// Last-pregame-line locks are graded, not staked.
+const savedPrice=f=>f.origin!==RECONSTRUCTED_ORIGIN&&!f.pregameLineLock&&finite(f.odds)&&validOdds(f.odds)&&finite(f.marketHomeSpread)&&['home','away'].includes(f.side);
 const paperPrice=f=>f.origin===RECONSTRUCTED_ORIGIN&&f.sport==='cfb'&&f.cohort==='live'&&f.modelVersion===RECONSTRUCTED_VERSION&&gameDay(f.startTime)==='2026-09-26'&&
  ['archived-opening-spread','synthetic-winner-even'].includes(f.paperWager?.kind)&&['home','away'].includes(f.paperWager?.side)&&finite(f.paperWager?.homeSpread)&&validOdds(f.paperWager?.odds)&&
  (f.paperWager.kind!=='synthetic-winner-even'||f.paperWager.homeSpread===0&&f.paperWager.odds===100&&finite(f.predictedMargin)&&f.predictedMargin!==0&&f.paperWager.side===(f.predictedMargin>0?'home':'away'));

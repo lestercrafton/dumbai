@@ -27,7 +27,8 @@ export function learnRankSignal(records,{before=Date.now(),frozen=false}={}){
  for(const f of records){
   if(f.cohort!=='live'||Date.parse(f.startTime)>=before)continue;
   if(frozen){const g=Date.parse(f.result?.observedAt??'');if(Number.isFinite(g)?g>=before:Date.parse(f.startTime)+LEGACY_GRADE_LAG>=before)continue;}
-  const offer=spreadOffer(f);if(!offer||offer.basis==='synthetic-winner-even'||!finite(f.predictedMargin))continue;
+  const offer=spreadOffer(f);// Last-pregame-line locks are graded on the record but never teach the ranking.
+  if(!offer||offer.basis==='synthetic-winner-even'||offer.basis==='last-pregame-line'||!finite(f.predictedMargin))continue;
   const key=f.gameId+':'+(f.modelVersion||'');if(seen.has(key))continue;
   const outcome=gradeSpreadPick(f).outcome;if(outcome!=='win'&&outcome!=='loss')continue;seen.add(key);
   const edge=Math.abs(f.predictedMargin+offer.homeSpread);
