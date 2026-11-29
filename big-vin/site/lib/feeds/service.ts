@@ -5,14 +5,14 @@ import {sportsDay} from '../time';
 import {cached,db} from '../db';
 import {parseCsv,fetchScoreboard,SPORT_PATHS,isThreeDayScoreboardWindow} from './adapter.mjs';
 import {fitRatings,projectCollegeGame,projectGame} from '../ratings.mjs';
-import {readForecastRecords,saveForecasts} from '../result-store';
+import {readForecastRecords,saveForecasts,recaptureForecasts} from '../result-store';
 import {gradeForecast,MODEL_VERSION,reportingWeek} from '../results.mjs';
 import {capturePickRevisions,pickStates,captureDisplayedPregame} from '../pick-revision-store';
 import {withPickState,actionablePick,spreadSelection,quotePrices} from '../pick-revisions.mjs';
 import {modelSpec,modelLabel,eligibleForModel,historicalModelSpecs} from '../model-versions';
 import {historyModelForGame} from '../tracked-history.mjs';
 import {savedBoardHistory,canProjectUncapturedGame} from '../saved-board-history.mjs';
-import {isPlaceholderTeam,kickoffPending} from '../placeholder-teams.mjs';
+import {isPlaceholderTeam,isPlaceholderTeamId,kickoffPending} from '../placeholder-teams.mjs';
 import {noLineWinnerPick} from '../winner-pick.mjs';
 import {mergeSavedBoard,rangeDates} from '../collector-sources.mjs';
 import {hasLimitedData} from '../ranking.mjs';
@@ -138,13 +138,22 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
  if(trustedBoard&&!board.offlineSnapshot){
   if(!requestedVersion){
    const ids=new Set(forecasts.map(f=>f.id));
+   const byId=new Map(forecasts.map((f:any)=>[f.id,f]));
+   // A forecast saved before ESPN named the teams (TBA ids, -1/-2 placeholders) or against a
+   // different pairing is replaced before kickoff with one projected from the real teams.
+   const replaced:any[]=[];
    const initial=board.games.flatMap((g:any)=>{
     if(!canProjectUncapturedGame(g,Date.now()+60000))return [];
     // Wait for the real pairing and kickoff: never capture a forecast against an ESPN TBA team.
     if(isPlaceholderTeam(g.home)||isPlaceholderTeam(g.away)||kickoffPending(g))return [];
     const gameSpec=historyModelForGame({...g,sport},registry),id=`${gameSpec.id}:${sport}:${g.id}`;
-    if(ids.has(id))return [];
-    const base=withContext(g),fitted=modelForGame(gameSpec);
+    const base=withContext(g);
+    const prior:any=byId.get(id);
+    if(prior){
+     const stale=!prior.result&&g.status==='scheduled'&&Date.parse(g.startTime)>Date.now()&&(isPlaceholderTeamId(prior.homeId)||isPlaceholderTeamId(prior.awayId)||String(prior.homeId)!==String(base.homeId)||String(prior.awayId)!==String(base.awayId));
+     if(!stale)return [];
+    }
+    const fitted=modelForGame(gameSpec);
     if(sport==='nfl'){const match=hist.games.find((h:any)=>h.homeId===base.homeId&&h.awayId===base.awayId&&Math.abs(Date.parse(h.date)-Date.parse(base.date))<=DAY);base.restDiff=match?.restDiff??0;}
     const projection:any=(sport==='cfb'?projectCollegeGame:projectGame)(base,fitted);
     if(!Number.isFinite(projection?.predictedHomeMargin))return [];
@@ -152,13 +161,16 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
     const fresh=q?.timing==='current-displayed-snapshot'&&Number.isFinite(q.homeSpread)&&Date.parse(q.observedAt)<=Date.parse(capturedAt)&&Date.parse(capturedAt)-Date.parse(q.observedAt)<=1800000;
     const injury=injuryFor(g),live=liveMargin({sport,baseMargin:projection.predictedHomeMargin,homeSpread:fresh?q.homeSpread:null,injury});
     const selection=spreadSelection(live.margin,fresh?q.homeSpread:null,quotePrices(sport,q));
-    return [{id,gameId:g.id,sport,season:g.season,seasonType:g.seasonType,postseason:g.postseason??null,week:g.week,weekKey:reportingWeek(g),cohort:'live',origin:'collector',startTime:g.startTime,capturedAt,
+    const record:any={id,gameId:g.id,sport,season:g.season,seasonType:g.seasonType,postseason:g.postseason??null,week:g.week,weekKey:reportingWeek(g),cohort:'live',origin:'collector',startTime:g.startTime,capturedAt,
      rank:null,rankBasis:'First server pregame capture',projection,...(typeof g.neutralSite==='boolean'?{neutralSite:g.neutralSite}:{}),ratingCoverage:projection.ratingCoverage??null,home:g.home.name,away:g.away.name,homeId:base.homeId,awayId:base.awayId,
      predictedMargin:live.margin,...(live.margin!==projection.predictedHomeMargin?{baseMargin:projection.predictedHomeMargin}:{}),...(injury?{injuryAdjustment:live.injuryAdjustment,injury}:{}),...(live.marketCheck?{marketCheck:live.marketCheck}:{}),marketHomeSpread:fresh?q.homeSpread:null,marketHomePrice:fresh?q.homeSpreadPrice??null:null,marketAwayPrice:fresh?q.awaySpreadPrice??null:null,...(fresh&&Number.isFinite(q.runLineHomeSpread)?{runLineHomeSpread:q.runLineHomeSpread,runLineHomePrice:q.runLineHomePrice??null,runLineAwayPrice:q.runLineAwayPrice??null}:{}),side:selection.side,odds:selection.side==='home'?q.homeSpreadPrice:selection.side==='away'?q.awaySpreadPrice:null,
-     marketObservedAt:fresh?q.observedAt:null,provider:fresh?q.provider:null,sourceUrl:g.sourceUrl,trainingCutoff:asOf,modelVersion:gameSpec.id,parameters:fitted.config,homeAdvantage:fitted.homeAdvantage,restCoefficient:fitted.restCoefficient,trainingGames:fitted.trainingGames,lastTrainingDate:fitted.lastTrainingDate}];
+     marketObservedAt:fresh?q.observedAt:null,provider:fresh?q.provider:null,sourceUrl:g.sourceUrl,trainingCutoff:asOf,modelVersion:gameSpec.id,parameters:fitted.config,homeAdvantage:fitted.homeAdvantage,restCoefficient:fitted.restCoefficient,trainingGames:fitted.trainingGames,lastTrainingDate:fitted.lastTrainingDate};
+    if(prior){record.rankBasis='Recaptured before kickoff with the real teams';record.recapturedFrom={capturedAt:prior.capturedAt??null,homeId:prior.homeId??null,awayId:prior.awayId??null,home:prior.home??null,away:prior.away??null,predictedMargin:prior.predictedMargin??null,reason:'Saved against a placeholder or different pairing'};replaced.push(record);return [];}
+    return [record];
    });
    // Saving is best effort: a failed write (e.g. the daily D1 limit) must never block the board.
    if(initial.length){try{await saveForecasts(initial,true);forecasts=await readForecastRecords(sport,false);}catch(error){console.error('Forecast capture skipped',error);}}
+   if(replaced.length){try{await recaptureForecasts(replaced);forecasts=await readForecastRecords(sport,false);}catch(error){console.error('Forecast recapture skipped',error);}}
   }
   const pickGames=board.games.map((g:any)=>({...g,homeId:canonical(g).homeId,awayId:canonical(g).awayId,injury:injuryFor(g)}));
   try{await capturePickRevisions(forecasts,pickGames);}catch(error){console.error('Pick revision capture skipped',error);}

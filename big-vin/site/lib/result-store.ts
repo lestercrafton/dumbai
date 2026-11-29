@@ -56,6 +56,12 @@ export async function saveForecasts(records:any[],prospective=false){
  for(let i=0;i<records.length;i+=40){const outcomes=await db().batch(records.slice(i,i+40).map(f=>db().prepare("INSERT INTO forecasts (id,sport,week_key,cohort,start_time,captured_at,payload,result,graded_at) SELECT ?,?,?,?,?,?,?,?,? WHERE ?=0 OR julianday('now')<julianday(?) ON CONFLICT(id) DO NOTHING").bind(f.id,f.sport,f.weekKey,f.cohort,f.startTime,f.capturedAt,JSON.stringify({...f,result:undefined}),f.result?JSON.stringify(f.result):null,f.result?.observedAt??null,prospective?1:0,f.startTime)));inserted+=outcomes.reduce((s,r)=>s+(r.meta.changes??0),0);}
  return inserted;
 }
+/** Replace a pregame forecast that was saved against placeholder teams. Only before kickoff and before grading. */
+export async function recaptureForecasts(records:any[]){
+ let replaced=0;
+ for(let i=0;i<records.length;i+=40){const outcomes=await db().batch(records.slice(i,i+40).map(f=>db().prepare("UPDATE forecasts SET payload=?, captured_at=?, start_time=?, week_key=? WHERE id=? AND result IS NULL AND julianday('now')<julianday(?)").bind(JSON.stringify({...f,result:undefined}),f.capturedAt,f.startTime,f.weekKey,f.id,f.startTime)));replaced+=outcomes.reduce((s,r)=>s+(r.meta.changes??0),0);}
+ return replaced;
+}
 export async function readResults(sport:string,requestedCohort:string|null,week:string|null,requestedVersion:string|null=null,rankPeriod='week',rankAnchor:string|null=null,requestedSeason:number|null=null,historyOnly=false,historyDate:string|null=null){
  const all=withClosingLines(await readForecastRecords(sport),await closingTable(sport));
  const trackedHistory=summarizeTrackedHistory(all,{sport,models:historicalModelSpecs(sport),week,season:requestedSeason,rankPeriod,rankAnchor,historyDate});
