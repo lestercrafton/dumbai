@@ -91,3 +91,9 @@ test('weekend top 5 caps at five, staked first',()=>{
  assert.equal(out.length,5);
  const f=out.findIndex(r=>!r.recommended);if(f>=0)assert.ok(out.slice(f).every(r=>!r.recommended));
 });
+test('a pick locked from the last pregame line is listed but never staked',()=>{
+ const out=todayPlays([g('1',0.6,{pregameLineLock:{basis:'board-render'}}),g('2',0.58)],{cfb:1000},ctDate('2026-10-24T21:00:00Z'));
+ const locked=out.rows.find(r=>r.id==='cfb:1');
+ assert.equal(locked.stake,0);assert.equal(locked.wager,0);assert.equal(locked.recommended,false);
+ assert.ok(out.rows.find(r=>r.id==='cfb:2').stake>0);
+});
