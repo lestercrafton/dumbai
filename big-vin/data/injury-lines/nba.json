@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-11-29T19:33:13.809Z",
+ "generatedAt": "2026-11-29T21:23:09.277Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -62,8 +62,15 @@
    ]
   },
   "3": {
-   "loss": 0,
+   "loss": 1.04,
    "items": [
+    {
+     "player": "Zion Williamson",
+     "position": "F",
+     "status": "Questionable",
+     "points": 1.04,
+     "minutes": 32.4
+    },
     {
      "player": "Bennedict Mathurin",
      "position": "G",
@@ -305,6 +312,13 @@
    "loss": 0,
    "items": [
     {
+     "player": "Yanic Konan Niederhauser",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 12.6
+    },
+    {
      "player": "Bradley Beal",
      "position": "G",
      "status": "Out",
@@ -428,28 +442,14 @@
    ]
   },
   "18": {
-   "loss": 0.34,
+   "loss": 0,
    "items": [
     {
-     "player": "Jordan Clarkson",
+     "player": "Josh Hart",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 8.8
-    },
-    {
-     "player": "Miles McBride",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 17
-    },
-    {
-     "player": "OG Anunoby",
-     "position": "F",
-     "status": "Out",
-     "points": 0.34,
-     "minutes": 35.3
+     "minutes": 30.7
     },
     {
      "player": "Andre Drummond",
@@ -614,13 +614,13 @@
    ]
   },
   "23": {
-   "loss": 0.42,
+   "loss": 1.05,
    "items": [
     {
      "player": "Zach LaVine",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.42,
+     "status": "Out",
+     "points": 1.05,
      "minutes": 32.5
     },
     {
@@ -640,7 +640,7 @@
    ]
   },
   "24": {
-   "loss": 0.05,
+   "loss": 0,
    "items": [
     {
      "player": "Tobias Harris",
@@ -648,13 +648,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Keldon Johnson",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.05,
-     "minutes": 25.1
     },
     {
      "player": "Jayden Quaintance",
@@ -720,20 +713,13 @@
    ]
   },
   "26": {
-   "loss": 0.33,
+   "loss": 0.13,
    "items": [
-    {
-     "player": "Mo Bamba",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.28,
-     "minutes": 24.1
-    },
     {
      "player": "Svi Mykhailiuk",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.05,
+     "status": "Out",
+     "points": 0.13,
      "minutes": 24.9
     },
     {
@@ -826,7 +812,7 @@
    ]
   },
   "29": {
-   "loss": 4.35,
+   "loss": 4.21,
    "items": [
     {
      "player": "Zach Edey",
@@ -834,13 +820,6 @@
      "status": "Out",
      "points": 0.86,
      "minutes": 18.4
-    },
-    {
-     "player": "Isaiah Stewart",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.14,
-     "minutes": 18.1
     },
     {
      "player": "Scotty Pippen Jr.",

@@ -2,14 +2,14 @@
  "schema": "big-vin-totals/1",
  "version": "bv-nfl-totals-v1",
  "sport": "nfl",
- "generatedAt": "2026-11-29T19:33:14.330Z",
+ "generatedAt": "2026-11-29T21:23:09.486Z",
  "method": "Offense and defense points ratings fit to nflverse finals (ridge shrinkage, 150-day half-life, home edge, indoor edge; for basketball the ratings are points per game, so pace is inside them). Game total = both teams’ expected points. Injuries: 60% of each team’s offensive injury value comes off its own points; 60% of its defensive injury value is added to the opponent’s points. A total 4+ points from the market with no injury or weather explanation is halved toward the market and marked for review.",
  "record": {
-  "wins": 30,
-  "losses": 27,
+  "wins": 33,
+  "losses": 28,
   "pushes": 0,
-  "pending": 11,
-  "bankroll": 499.43,
+  "pending": 7,
+  "bankroll": 516.69,
   "bankrollStart": 500
  },
  "backtest": {
@@ -1729,9 +1729,12 @@
    "awayPoints": 19.7,
    "injuryEffect": 0.08,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 42,
+   "stake": {
+    "stake": 9.99,
+    "net": 9.17
+   }
   },
   "401873085": {
    "side": null,
@@ -1789,9 +1792,12 @@
    "awayPoints": 20.8,
    "injuryEffect": -0.36,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 28,
+   "stake": {
+    "stake": 9.99,
+    "net": 9.08
+   }
   },
   "401873088": {
    "side": "over",
@@ -1812,9 +1818,12 @@
     "gap": 4.18,
     "note": "Gap of 4.18 points vs the market total; injuries and weather account for 0.6 of it."
    },
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 64,
+   "stake": {
+    "stake": 9.99,
+    "net": 9
+   }
   },
   "401873089": {
    "side": "over",
@@ -1848,9 +1857,12 @@
    "awayPoints": 18.8,
    "injuryEffect": -0.48,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 57,
+   "stake": {
+    "stake": 9.99,
+    "net": -9.99
+   }
   },
   "401873091": {
    "side": "over",
