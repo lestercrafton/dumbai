@@ -2,14 +2,14 @@
  "schema": "big-vin-totals/1",
  "version": "bv-cfb-totals-v1",
  "sport": "cfb",
- "generatedAt": "2026-11-29T02:39:00.935Z",
+ "generatedAt": "2026-11-29T11:00:06.208Z",
  "method": "college football: Offense and defense points ratings fit to ESPN finals (ridge shrinkage, 180-day half-life, home edge; for basketball the ratings are points per game, so pace is inside them). Game total = both teams’ expected points. No injury data for this sport yet. A total 7+ points from the market with no injury or weather explanation is halved toward the market and marked for review.",
  "record": {
-  "wins": 54,
-  "losses": 64,
+  "wins": 55,
+  "losses": 68,
   "pushes": 0,
-  "pending": 110,
-  "bankroll": 360.45,
+  "pending": 109,
+  "bankroll": 337.55,
   "bankrollStart": 500
  },
  "backtest": {
@@ -725,9 +725,12 @@
     "unshrunkTotal": 53.35,
     "note": "Gap of 9.85 points vs the market total; the unexplained part is halved toward the market and marked for review."
    },
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 38,
+   "stake": {
+    "stake": 7.41,
+    "net": -7.41
+   }
   },
   "401856834": {
    "side": "over",
@@ -1538,9 +1541,12 @@
    "awayPoints": 21.9,
    "injuryEffect": 0,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 63,
+   "stake": {
+    "stake": 7.41,
+    "net": 6.74
+   }
   },
   "401856874": {
    "side": "under",
@@ -1556,9 +1562,12 @@
    "awayPoints": 20.5,
    "injuryEffect": 0,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 57,
+   "stake": {
+    "stake": 7.41,
+    "net": -7.41
+   }
   },
   "401856875": {
    "side": "over",
@@ -2745,6 +2754,24 @@
    "startTime": "2026-11-28T20:00:00.000Z",
    "homePoints": 27.1,
    "awayPoints": 23.9,
+   "injuryEffect": 0,
+   "check": null,
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
+  "401858318": {
+   "side": null,
+   "total": 60.27,
+   "modelTotal": 60.27,
+   "marketTotal": 58.5,
+   "edge": 1.77,
+   "price": null,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-05T17:00:00.000Z",
+   "homePoints": 30,
+   "awayPoints": 30.2,
    "injuryEffect": 0,
    "check": null,
    "result": null,
@@ -4919,9 +4946,12 @@
    "awayPoints": 26.4,
    "injuryEffect": 0,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 58,
+   "stake": {
+    "stake": 7.41,
+    "net": -7.41
+   }
   },
   "401862838": {
    "side": "under",
@@ -6168,18 +6198,102 @@
     "net": 9.49
    }
   },
+  "401869532": {
+   "side": "over",
+   "total": 62.8,
+   "modelTotal": 72.09,
+   "marketTotal": 53.5,
+   "edge": 9.3,
+   "price": -110,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-06T01:00:00.000Z",
+   "homePoints": 38.1,
+   "awayPoints": 34,
+   "injuryEffect": 0,
+   "check": {
+    "flagged": true,
+    "review": true,
+    "gap": 18.59,
+    "unshrunkTotal": 72.09,
+    "note": "Gap of 18.59 points vs the market total; the unexplained part is halved toward the market and marked for review."
+   },
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
   "401869533": {
    "side": null,
-   "total": 60.27,
-   "modelTotal": 60.27,
-   "marketTotal": 59.5,
-   "edge": 0.77,
+   "total": 61,
+   "modelTotal": 61,
+   "marketTotal": 60.5,
+   "edge": 0.5,
    "price": null,
    "provider": "Draft Kings",
-   "capturedAt": "2026-11-28T13:35:46.553Z",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
    "startTime": "2026-12-05T01:00:00.000Z",
-   "homePoints": 30.8,
-   "awayPoints": 29.5,
+   "homePoints": 31.2,
+   "awayPoints": 29.8,
+   "injuryEffect": 0,
+   "check": null,
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
+  "401869534": {
+   "side": null,
+   "total": 42.27,
+   "modelTotal": 42.27,
+   "marketTotal": 39.5,
+   "edge": 2.77,
+   "price": null,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-06T01:00:00.000Z",
+   "homePoints": 13.6,
+   "awayPoints": 28.6,
+   "injuryEffect": 0,
+   "check": null,
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
+  "401869535": {
+   "side": "under",
+   "total": 47.21,
+   "modelTotal": 41.91,
+   "marketTotal": 52.5,
+   "edge": 5.29,
+   "price": -110,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-05T00:00:00.000Z",
+   "homePoints": 27.2,
+   "awayPoints": 14.7,
+   "injuryEffect": 0,
+   "check": {
+    "flagged": true,
+    "review": true,
+    "gap": -10.59,
+    "unshrunkTotal": 41.91,
+    "note": "Gap of 10.59 points vs the market total; the unexplained part is halved toward the market and marked for review."
+   },
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
+  "401869536": {
+   "side": "under",
+   "total": 47.12,
+   "modelTotal": 47.12,
+   "marketTotal": 49.5,
+   "edge": 2.38,
+   "price": -110,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-05T17:00:00.000Z",
+   "homePoints": 21.2,
+   "awayPoints": 25.9,
    "injuryEffect": 0,
    "check": null,
    "result": null,
@@ -6188,16 +6302,52 @@
   },
   "401869542": {
    "side": null,
-   "total": 59.28,
-   "modelTotal": 59.28,
-   "marketTotal": 58.5,
-   "edge": 0.78,
+   "total": 59.23,
+   "modelTotal": 59.23,
+   "marketTotal": 57.5,
+   "edge": 1.73,
    "price": null,
    "provider": "Draft Kings",
-   "capturedAt": "2026-11-28T13:35:46.553Z",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
    "startTime": "2026-12-05T01:00:00.000Z",
    "homePoints": 34.6,
    "awayPoints": 24.6,
+   "injuryEffect": 0,
+   "check": null,
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
+  "401869545": {
+   "side": "over",
+   "total": 49.81,
+   "modelTotal": 49.81,
+   "marketTotal": 44.5,
+   "edge": 5.31,
+   "price": -115,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-05T21:00:00.000Z",
+   "homePoints": 29.2,
+   "awayPoints": 20.6,
+   "injuryEffect": 0,
+   "check": null,
+   "result": null,
+   "actualTotal": null,
+   "stake": null
+  },
+  "401869546": {
+   "side": null,
+   "total": 50.82,
+   "modelTotal": 50.82,
+   "marketTotal": 50.5,
+   "edge": 0.32,
+   "price": null,
+   "provider": "Draft Kings",
+   "capturedAt": "2026-11-29T11:00:06.208Z",
+   "startTime": "2026-12-05T00:00:00.000Z",
+   "homePoints": 33.3,
+   "awayPoints": 17.5,
    "injuryEffect": 0,
    "check": null,
    "result": null,
@@ -6806,9 +6956,12 @@
    "awayPoints": 25,
    "injuryEffect": 0,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 66,
+   "stake": {
+    "stake": 7.41,
+    "net": -7.41
+   }
   },
   "401871056": {
    "side": "under",
