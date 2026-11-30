@@ -2,14 +2,14 @@
  "schema": "big-vin-totals/1",
  "version": "bv-nfl-totals-v1",
  "sport": "nfl",
- "generatedAt": "2026-11-30T01:39:15.768Z",
+ "generatedAt": "2026-11-30T10:38:16.397Z",
  "method": "Offense and defense points ratings fit to nflverse finals (ridge shrinkage, 150-day half-life, home edge, indoor edge; for basketball the ratings are points per game, so pace is inside them). Game total = both teams’ expected points. Injuries: 60% of each team’s offensive injury value comes off its own points; 60% of its defensive injury value is added to the opponent’s points. A total 4+ points from the market with no injury or weather explanation is halved toward the market and marked for review.",
  "record": {
   "wins": 35,
-  "losses": 30,
+  "losses": 31,
   "pushes": 0,
-  "pending": 3,
-  "bankroll": 515.83,
+  "pending": 2,
+  "bankroll": 505.84,
   "bankrollStart": 500
  },
  "backtest": {
@@ -1774,9 +1774,12 @@
     "unshrunkTotal": 45.2,
     "note": "Gap of 7.7 points vs the market total, of which injuries and weather explain 0.31; the unexplained part is halved toward the market and marked for review."
    },
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 29,
+   "stake": {
+    "stake": 9.99,
+    "net": -9.99
+   }
   },
   "401873087": {
    "side": "under",

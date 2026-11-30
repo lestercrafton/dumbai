@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-11-30T01:39:09.031Z",
+ "generatedAt": "2026-11-30T10:38:10.133Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -14,7 +14,7 @@
  "teams": {
   "ARI": {
    "team": "ARI",
-   "loss": 1.06,
+   "loss": 1.26,
    "starter": {
     "name": "Carson Beck",
     "espnId": "4430841",
@@ -33,12 +33,12 @@
      "replacement": "Josh Johnson",
      "starterEpaPerPlay": -0.04,
      "starterPlays": 24,
-     "backupEpaPerPlay": -0.079,
-     "backupPlays": 70,
-     "gapEpaPerPlay": 0.04,
-     "fullPoints": 2,
+     "backupEpaPerPlay": -0.119,
+     "backupPlays": 88,
+     "gapEpaPerPlay": 0.08,
+     "fullPoints": 2.4,
      "alreadyInRatings": 0.5,
-     "points": 1
+     "points": 1.2
     },
     {
      "group": "lb",
@@ -289,13 +289,32 @@
   },
   "CLE": {
    "team": "CLE",
-   "loss": 0.4,
+   "loss": 1.1,
    "starter": {
     "name": "Deshaun Watson",
     "espnId": "3122840",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Deshaun Watson",
+     "espnId": "3122840",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-11-30T04:50Z",
+     "weight": 0.25,
+     "replacement": "Shedeur Sanders",
+     "starterEpaPerPlay": 0.01,
+     "starterPlays": 429,
+     "backupEpaPerPlay": -0.089,
+     "backupPlays": 178,
+     "gapEpaPerPlay": 0.1,
+     "fullPoints": 3.04,
+     "alreadyInRatings": 0.08,
+     "points": 0.7
+    },
     {
      "group": "wr2",
      "position": "WR",
@@ -638,7 +657,7 @@
   },
   "LV": {
    "team": "LV",
-   "loss": 1.2,
+   "loss": 1.33,
    "starter": {
     "name": "Fernando Mendoza",
     "espnId": "4837248",
@@ -674,6 +693,16 @@
      "reported": "2026-11-30T00:00Z",
      "weight": 1,
      "points": 0.5
+    },
+    {
+     "group": "cb",
+     "position": "RCB",
+     "player": "Jermod McCoy",
+     "espnId": "5157289",
+     "status": "Questionable",
+     "reported": "2026-11-30T02:47Z",
+     "weight": 0.25,
+     "points": 0.13
     }
    ],
    "notes": [
@@ -682,7 +711,7 @@
   },
   "LAC": {
    "team": "LAC",
-   "loss": 2.33,
+   "loss": 2.77,
    "starter": {
     "name": "Justin Herbert",
     "espnId": "4038941",
@@ -701,12 +730,12 @@
      "replacement": "DJ Uiagalelei",
      "starterEpaPerPlay": -0.034,
      "starterPlays": 710,
-     "backupEpaPerPlay": -0.075,
-     "backupPlays": 7,
-     "gapEpaPerPlay": 0.04,
-     "fullPoints": 2,
-     "alreadyInRatings": 0,
-     "points": 2
+     "backupEpaPerPlay": -0.121,
+     "backupPlays": 48,
+     "gapEpaPerPlay": 0.09,
+     "fullPoints": 2.65,
+     "alreadyInRatings": 0.08,
+     "points": 2.44
     },
     {
      "group": "lb",
@@ -883,7 +912,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 7.67,
+   "loss": 6.43,
    "starter": {
     "name": "Drake Maye",
     "espnId": "4431452",
@@ -902,12 +931,12 @@
      "replacement": "Tommy DeVito",
      "starterEpaPerPlay": 0.118,
      "starterPlays": 751,
-     "backupEpaPerPlay": -0.113,
-     "backupPlays": 41,
-     "gapEpaPerPlay": 0.23,
-     "fullPoints": 7.07,
-     "alreadyInRatings": 0,
-     "points": 7.07
+     "backupEpaPerPlay": -0.089,
+     "backupPlays": 67,
+     "gapEpaPerPlay": 0.21,
+     "fullPoints": 6.33,
+     "alreadyInRatings": 0.08,
+     "points": 5.83
     },
     {
      "group": "wr2",
@@ -1023,7 +1052,7 @@
      "player": "David Bailey",
      "espnId": "4685248",
      "status": "Questionable",
-     "reported": "2026-11-29T21:23Z",
+     "reported": "2026-11-29T21:42Z",
      "weight": 0.25,
      "points": 0.13
     },
@@ -1119,7 +1148,7 @@
   },
   "SF": {
    "team": "SF",
-   "loss": 6.17,
+   "loss": 5.7,
    "starter": {
     "name": "Brock Purdy",
     "espnId": "4361741",
@@ -1138,12 +1167,22 @@
      "replacement": "Mac Jones",
      "starterEpaPerPlay": 0.187,
      "starterPlays": 547,
-     "backupEpaPerPlay": -0.007,
-     "backupPlays": 182,
+     "backupEpaPerPlay": -0.004,
+     "backupPlays": 224,
      "gapEpaPerPlay": 0.19,
-     "fullPoints": 5.96,
-     "alreadyInRatings": 0,
-     "points": 5.96
+     "fullPoints": 5.86,
+     "alreadyInRatings": 0.08,
+     "points": 5.39
+    },
+    {
+     "group": "wr2",
+     "position": "WR",
+     "player": "Deebo Samuel Sr.",
+     "espnId": "3126486",
+     "status": "Questionable",
+     "reported": "2026-11-30T01:32Z",
+     "weight": 0.25,
+     "points": 0.1
     },
     {
      "group": "cb",
@@ -1267,7 +1306,7 @@
      "player": "Chandler Zavala",
      "espnId": "4710661",
      "status": "Questionable",
-     "reported": "2026-11-29T19:53Z",
+     "reported": "2026-11-29T20:44Z",
      "weight": 0.25,
      "points": 0.08
     }
