@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-01T03:57:28.122Z",
+ "generatedAt": "2026-12-01T16:37:48.074Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -65,13 +65,6 @@
    "loss": 2.53,
    "items": [
     {
-     "player": "Herbert Jones",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 28.5
-    },
-    {
      "player": "Yves Missi",
      "position": "C",
      "status": "Out",
@@ -86,11 +79,18 @@
      "minutes": 33.3
     },
     {
+     "player": "Herbert Jones",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 28.9
+    },
+    {
      "player": "Dejounte Murray",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 28
+     "minutes": 0
     }
    ]
   },
@@ -183,25 +183,11 @@
    "loss": 4.84,
    "items": [
     {
-     "player": "DeMar DeRozan",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 20.3
-    },
-    {
-     "player": "Aaron Gordon",
+     "player": "Spencer Jones",
      "position": "F",
      "status": "Out",
-     "points": 0.19,
-     "minutes": 29.1
-    },
-    {
-     "player": "Christian Braun",
-     "position": "G",
-     "status": "Out",
-     "points": 1.49,
-     "minutes": 32.7
+     "points": 0,
+     "minutes": 17.8
     },
     {
      "player": "Jamal Murray",
@@ -211,11 +197,25 @@
      "minutes": 36.6
     },
     {
-     "player": "Spencer Jones",
+     "player": "Aaron Gordon",
      "position": "F",
      "status": "Out",
+     "points": 0.19,
+     "minutes": 29.1
+    },
+    {
+     "player": "DeMar DeRozan",
+     "position": "G",
+     "status": "Out",
      "points": 0,
-     "minutes": 17.8
+     "minutes": 20.3
+    },
+    {
+     "player": "Christian Braun",
+     "position": "G",
+     "status": "Out",
+     "points": 1.49,
+     "minutes": 32.7
     }
    ]
   },
@@ -321,8 +321,15 @@
    ]
   },
   "10": {
-   "loss": 0,
+   "loss": 0.11,
    "items": [
+    {
+     "player": "Fred VanVleet",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.11,
+     "minutes": 30
+    },
     {
      "player": "Isaiah Crawford",
      "position": "F",
@@ -630,7 +637,7 @@
    ]
   },
   "23": {
-   "loss": 1.19,
+   "loss": 1.23,
    "items": [
     {
      "player": "Maxime Raynaud",
@@ -643,8 +650,8 @@
      "player": "Zach LaVine",
      "position": "G",
      "status": "Out",
-     "points": 1.19,
-     "minutes": 32.1
+     "points": 1.23,
+     "minutes": 33.3
     },
     {
      "player": "Ben Simmons",
@@ -659,18 +666,18 @@
    "loss": 7.82,
    "items": [
     {
-     "player": "Dylan Harper",
-     "position": "G",
-     "status": "Out",
-     "points": 1.98,
-     "minutes": 29
-    },
-    {
      "player": "Victor Wembanyama",
      "position": "F",
      "status": "Out",
      "points": 5.84,
      "minutes": 32
+    },
+    {
+     "player": "Dylan Harper",
+     "position": "G",
+     "status": "Out",
+     "points": 1.98,
+     "minutes": 29
     },
     {
      "player": "Tobias Harris",
