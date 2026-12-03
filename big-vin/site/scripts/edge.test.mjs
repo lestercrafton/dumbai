@@ -35,9 +35,15 @@ test('a miss runs the app and fills the cache; the next request reads the cache 
  c=ctx();await edge.fetch(new Request('https://x/challengers.rsc',{headers:{RSC:'1'}}),env,c);await Promise.all(c.waits);
  assert.equal(await (await edge.fetch(new Request('https://x/api/ledger'),env,ctx())).text(),'app');
  assert.equal(calls.length,7);
- // Stale bodies are recomputed.
+ // Stale bodies are served immediately and recomputed in the background.
  env.DB.sqlite.prepare("UPDATE read_cache SET rendered_at='2026-01-01T00:00:00.000Z'").run();
- c=ctx();r=await edge.fetch(new Request('https://x/api/slate?sport=nfl&date=2026-10-19&days=1'),env,c);assert.deepEqual(await r.json(),{n:8});
+ c=ctx();r=await edge.fetch(new Request('https://x/api/slate?sport=nfl&date=2026-10-19&days=1'),env,c);
+ assert.equal(r.headers.get('x-big-vin-cache'),'stale');
+ assert.deepEqual(await r.json(),{n:1});
+ await Promise.all(c.waits);
+ c=ctx();r=await edge.fetch(new Request('https://x/api/slate?sport=nfl&date=2026-10-19&days=1'),env,c);
+ assert.equal(r.headers.get('x-big-vin-cache'),'hit');
+ assert.deepEqual(await r.json(),{n:8});
 });
 test('navigation payloads are reused for the same router state only',async()=>{
  const env={DB:database(),CF_VERSION:{id:'v1'}};
