@@ -95,7 +95,7 @@ test('FINAL with spread and total shows two side-by-side result boxes',()=>{
  assert.ok(tsx.includes('totalOutcome'),'graded or provisional total outcome missing');
  const today=readFileSync(new URL('./today-plays.mjs',import.meta.url),'utf8');
  assert.ok(today.includes('totalCover'),"Today's plays must carry a total status");
- const bank=readFileSync(new URL('../app/bankroll/page.tsx',import.meta.url),'utf8');
+ const bank=readFileSync(new URL('../components/public-bankroll.tsx',import.meta.url),'utf8');
  assert.ok(bank.includes('>Spread</')||bank.includes('>Spread</th>'),"Today's plays table needs Spread column");
  assert.ok(bank.includes('>Total</')||bank.includes('>Total</th>'),"Today's plays table needs Total column");
 });

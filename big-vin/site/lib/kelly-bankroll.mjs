@@ -19,6 +19,13 @@ import {gradeSpreadPick,spreadOffer,breakEven,ASSUMED_ODDS,isLegacyRunLine} from
 import {learnRankSignal,scoreGame,advantageRule} from './rank-signal.mjs';
 /** Every sport stakes only starred picks from this Central date on (owner decision, Nov 4 2026). */
 export const STAR_ONLY_FROM='2026-11-04';
+/** Public bankroll restarts on this Central date (owner decision, Dec 2 2026):
+ * each sport starts at $1,000,000 and only advantage (starred) plays settled
+ * from this day on are staked. Earlier history stays on the archive view. */
+export const BANKROLL_START='2026-11-04';
+export function publicBankrollApplyFrom(archive){
+ return archive?null:BANKROLL_START;
+}
 import {ctDate,fitSequentialKelly} from './today-plays.mjs';
 import {savedNeutralSite,pregameTotal} from './saved-game-context.mjs';
 

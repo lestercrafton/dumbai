@@ -96,3 +96,25 @@ t4('a CBB neutral-site star after Nov 4 is staked when Kelly is positive',()=>{
  assert4.ok(r.bets.find(b=>b.t===neutral.startTime).stake>0);
  assert4.equal(r.bets.find(b=>b.t===home.startTime).stake,0);
 });
+
+import {BANKROLL_START,STAR_ONLY_FROM,publicBankrollApplyFrom} from './kelly-bankroll.mjs';
+import {test as t5} from 'node:test';
+import assert5 from 'node:assert/strict';
+t5('public bankroll starts November 4, 2026, the advantage-play cutover',()=>{
+ assert5.equal(BANKROLL_START,'2026-11-04');
+ assert5.equal(STAR_ONLY_FROM,'2026-11-04');
+ assert5.equal(publicBankrollApplyFrom(false),'2026-11-04');
+ assert5.equal(publicBankrollApplyFrom(true),null);
+});
+t5('applyFrom on BANKROLL_START keeps the start bankroll when every pick is earlier',()=>{
+ const early={sport:'nfl',id:'early',startTime:'2026-10-01T17:00:00Z',side:'home',marketHomeSpread:-3,homeSpread:-3,predictedMargin:10,odds:-110,
+  home:'H1',away:'A1',result:{status:'completed',homeScore:30,awayScore:10}};
+ const r=rk2([early],{applyFrom:BANKROLL_START});
+ assert5.equal(r.applyFrom,'2026-11-04');
+ assert5.equal(r.kelly.bankroll,1_000_000);
+ assert5.equal(r.kelly.putIn,1_000_000);
+ assert5.equal(r.picks,0);
+ assert5.equal(r.betCount,0);
+ assert5.equal(r.kelly.net,0);
+ assert5.equal(r.bets.length,0);
+});
