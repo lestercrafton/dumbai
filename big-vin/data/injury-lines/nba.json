@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-03T06:32:47.467Z",
+ "generatedAt": "2026-12-03T15:39:19.970Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -262,21 +262,21 @@
    ]
   },
   "11": {
-   "loss": 1.63,
+   "loss": 1.49,
    "items": [
+    {
+     "player": "Quenton Jackson",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.05,
+     "minutes": 20.1
+    },
     {
      "player": "T.J. McConnell",
      "position": "G",
      "status": "Out",
      "points": 1.44,
      "minutes": 15.8
-    },
-    {
-     "player": "Quenton Jackson",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.19,
-     "minutes": 20.1
     },
     {
      "player": "Tyrese Haliburton",
@@ -302,8 +302,15 @@
    ]
   },
   "12": {
-   "loss": 1.98,
+   "loss": 1.51,
    "items": [
+    {
+     "player": "Darius Garland",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.15,
+     "minutes": 31.4
+    },
     {
      "player": "Brandon Ingram",
      "position": "F",
@@ -317,13 +324,6 @@
      "status": "Out",
      "points": 1.09,
      "minutes": 31
-    },
-    {
-     "player": "Darius Garland",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.62,
-     "minutes": 31.4
     },
     {
      "player": "Yanic Konan Niederhauser",
