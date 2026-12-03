@@ -1,0 +1,54 @@
+name: News sentiment paper ledger
+
+# Research only. Writes news-edge/ledger/*.jsonl and nothing else.
+# It never reads or writes Big Vin's live picks, stars, ranking, staking, bankroll or site.
+on:
+  workflow_dispatch:
+    inputs:
+      sports:
+        description: Sports to score
+        default: nba,cbb
+      max_games:
+        description: Max new games per sport
+        default: '400'
+  schedule:
+    - cron: '20 10,15 * * *'
+      timezone: America/Chicago
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-edge-paper
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    if: github.repository == 'lestercrafton/dumbai' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Score upcoming games and grade finished ones
+        env:
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+        run: python news-edge/paper.py --sports "${{ inputs.sports || 'nba,cbb' }}" --max-games "${{ inputs.max_games || '400' }}"
+      - name: Commit the paper ledger
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git add news-edge/ledger
+          if git diff --cached --quiet; then echo "No new paper rows."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "News paper ledger $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          remote="https://x-access-token:${PUSH_TOKEN}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3; do
+            if git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull -q --rebase "$remote" main && git push -q "$remote" HEAD:main; then exit 0; fi
+            sleep $((attempt*10))
+          done
+          echo "::warning title=Paper ledger::Could not push the ledger."
