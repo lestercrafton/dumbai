@@ -111,10 +111,10 @@ jobs:
         if: always() && steps.prepare.outcome == 'success'
         continue-on-error: true
         run: node scripts/nba-injury-lines.mjs
-      - name: Basketball opening and closing spreads
+      - name: Opening and closing spreads (all sports)
         if: always() && steps.prepare.outcome == 'success'
         continue-on-error: true
-        run: node scripts/spread-history.mjs nba cbb
+        run: node scripts/spread-history.mjs nba cbb cfb nfl nhl mlb wnba
       - name: Over/under experiment picks and grades
         if: always() && steps.prepare.outcome == 'success'
         continue-on-error: true
