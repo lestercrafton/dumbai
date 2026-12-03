@@ -7,6 +7,7 @@ import {DonateButton} from '@/components/donate-button';
 export {DonateButton} from '@/components/donate-button';
 import {useRefreshingResource} from '@/components/use-refreshing-resource';
 import CfbNewsReview, {CfbNewsFlag} from '@/components/cfb-news-review';
+import GapWatchPanel, {GapWatchFlag} from '@/components/gap-watch';
 import {handicap, spreadDecision} from '@/lib/spread-display.mjs';
 import {moneylineComparison, playablePriceText} from '@/lib/moneyline.mjs';
 import {playableTotal} from '@/lib/total-playable.mjs';
@@ -177,7 +178,7 @@ export function GameCards({games, sport, onInspect, offline=false, refreshFailed
           <span>{pregame ? 'Updates until kickoff' : awaitingQuote ? 'Current recommendation unavailable' : game.archived ? 'Uses the locked pregame line' : game.stale ? 'Stale price' : 'Feed observation'}{decision.outcome==='pending'?' · awaiting final':''}</span>
         </div>;})()}
       {(game.stale || game.rankReason) && <p className="vin-data-note">{game.stale ? (score.kind==='live'||score.kind==='final'||settled ? 'Current quote unavailable · status uses the locked pregame line.' : 'Waiting for a verified current quote.') : game.rankReason}</p>}
-      <details className="vin-game-details"><summary>Behind the line <CfbNewsFlag gameId={game.id} sport={sport}/><ChevronDown size={15}/></summary><div>
+      <details className="vin-game-details"><summary>Behind the line <CfbNewsFlag gameId={game.id} sport={sport}/><GapWatchFlag gameId={game.id} sport={game.sport||sport}/><ChevronDown size={15}/></summary><div>
         <p>{game.modelLabel || 'Experimental ratings'} · results before {game.modelAsOf || 'the model cutoff'}.</p>
         <p>Source: {game.market?.provider || 'No market provider returned'}.{game.market?.observedAt ? ' Price observed ' + centralTime(game.market.observedAt) + '.' : ''}</p>
         {game.pickLock&&<p>Latest quote checked {centralTime(game.pickLock.verifiedAt)}. Revisions close by {centralTime(game.pickLock.lockAt)}; an observed start can close them earlier. The last valid pregame pick is used for grading.</p>}
@@ -196,6 +197,7 @@ export function GameCards({games, sport, onInspect, offline=false, refreshFailed
         {stakeNote(game) && <p>{stakeNote(game)}.{game.bankroll?.profitUnits != null ? ' Sized result: ' + game.bankroll.profitUnits.toFixed(2) + 'u.' : ''}</p>}
         {game.forecastOrigin === 'cfb-reconstructed-2026-09-26' && <p>Paper result: {!game.paperWager ? 'price pending' : ['win', 'loss', 'push'].includes(game.bankroll?.outcome) ? game.bankroll.outcome === 'loss' ? 'Learn' : game.bankroll.outcome : game.result?.status === 'completed' ? 'settlement pending' : 'awaiting final'}.{synthetic ? ' Winner-only contract, excluded from against-the-spread results.' : ''}</p>}
         <CfbNewsReview gameId={game.id} sport={sport}/>
+        <GapWatchPanel gameId={game.id} sport={game.sport||sport}/>
         <button type="button" className="vin-text-button" onClick={() => onInspect(game)}>Record a paper play <ArrowUpRight size={15}/></button>
       </div></details>
     </article>;

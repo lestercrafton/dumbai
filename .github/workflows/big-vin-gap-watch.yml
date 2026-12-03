@@ -1,0 +1,46 @@
+name: Big Vin gap watch
+
+# Reads injuries and major news for every game whose model line is far from the market, asks the
+# reader (SubQ) why, and publishes big-vin/data/gap-watch/latest.json for the display-only panel.
+# Never touches picks, staking, sims, the bankroll or ranking. Exits quietly when nothing is actionable
+# or when the SUBQ_API_KEY repository secret is not set.
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+      timezone: America/Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: big-vin-gap-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.repository == 'lestercrafton/dumbai' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: big-vin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect, read and write the feed
+        env:
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
+        run: node scripts/gap-watch.mjs
+        continue-on-error: true
+      - name: Publish the feed
+        run: |
+          if git diff --quiet -- data/gap-watch; then echo "no change"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/gap-watch
+          git commit -q -m "Big Vin gap watch feed $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git pull -q --rebase
+          git push -q
