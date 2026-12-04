@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-03T16:53:21.902Z",
+ "generatedAt": "2026-12-04T09:19:35.976Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -66,14 +66,14 @@
    ]
   },
   "4": {
-   "loss": 1.85,
+   "loss": 1.25,
    "items": [
     {
      "player": "Norman Powell",
      "position": "G",
      "status": "Out",
-     "points": 1.85,
-     "minutes": 30.6
+     "points": 1.25,
+     "minutes": 30.5
     },
     {
      "player": "Caleb Wilson",
@@ -85,15 +85,8 @@
    ]
   },
   "5": {
-   "loss": 1.13,
+   "loss": 0,
    "items": [
-    {
-     "player": "James Harden",
-     "position": "G",
-     "status": "Questionable",
-     "points": 1.13,
-     "minutes": 35.6
-    },
     {
      "player": "Norchad Omier",
      "position": "C",
@@ -113,25 +106,18 @@
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 33
+     "minutes": 0
     }
    ]
   },
   "6": {
-   "loss": 1.16,
+   "loss": 0.87,
    "items": [
-    {
-     "player": "Marcus Sasser",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 8
-    },
     {
      "player": "Caleb Martin",
      "position": "F",
-     "status": "Out",
-     "points": 1.16,
+     "status": "Doubtful",
+     "points": 0.87,
      "minutes": 25.1
     },
     {
@@ -502,29 +488,8 @@
    ]
   },
   "20": {
-   "loss": 11.09,
+   "loss": 2.39,
    "items": [
-    {
-     "player": "Joel Embiid",
-     "position": "C",
-     "status": "Out",
-     "points": 3.48,
-     "minutes": 33
-    },
-    {
-     "player": "Dominick Barlow",
-     "position": "F",
-     "status": "Out",
-     "points": 1.93,
-     "minutes": 18.2
-    },
-    {
-     "player": "LeBron James",
-     "position": "F",
-     "status": "Out",
-     "points": 3.29,
-     "minutes": 32.7
-    },
     {
      "player": "Dean Wade",
      "position": "F",
@@ -568,21 +533,14 @@
    ]
   },
   "22": {
-   "loss": 2.07,
+   "loss": 2.51,
    "items": [
-    {
-     "player": "Chris Youngblood",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
     {
      "player": "Robert Williams III",
      "position": "C",
-     "status": "Questionable",
-     "points": 0.3,
-     "minutes": 16.9
+     "status": "Out",
+     "points": 0.92,
+     "minutes": 16.8
     },
     {
      "player": "Yang Hansen",
@@ -595,8 +553,8 @@
      "player": "Damian Lillard",
      "position": "G",
      "status": "Out",
-     "points": 1.77,
-     "minutes": 31.3
+     "points": 1.59,
+     "minutes": 31
     },
     {
      "player": "Vit Krejci",
@@ -634,24 +592,17 @@
    ]
   },
   "24": {
-   "loss": 2.61,
+   "loss": 0,
    "items": [
     {
-     "player": "Stephon Castle",
-     "position": "G",
-     "status": "Out",
-     "points": 2.61,
-     "minutes": 33.6
-    },
-    {
-     "player": "Tobias Harris",
+     "player": "Jayden Quaintance",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
     },
     {
-     "player": "Jayden Quaintance",
+     "player": "Tobias Harris",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -707,21 +658,21 @@
    ]
   },
   "26": {
-   "loss": 0.4,
+   "loss": 0.53,
    "items": [
     {
      "player": "Josh Green",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 19.7
+     "minutes": 20.3
     },
     {
      "player": "Svi Mykhailiuk",
      "position": "G",
      "status": "Out",
-     "points": 0.4,
-     "minutes": 26
+     "points": 0.53,
+     "minutes": 28.7
     },
     {
      "player": "Lauri Markkanen",
