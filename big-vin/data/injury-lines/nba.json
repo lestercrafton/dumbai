@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-04T09:19:35.976Z",
+ "generatedAt": "2026-12-04T18:22:22.736Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -432,6 +432,13 @@
    "loss": 3.08,
    "items": [
     {
+     "player": "Andre Drummond",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 14
+    },
+    {
      "player": "Karl-Anthony Towns",
      "position": "C",
      "status": "Out",
@@ -444,13 +451,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 7.3
-    },
-    {
-     "player": "Andre Drummond",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 14
     }
    ]
   },
@@ -595,14 +595,14 @@
    "loss": 0,
    "items": [
     {
-     "player": "Jayden Quaintance",
+     "player": "Tobias Harris",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
     },
     {
-     "player": "Tobias Harris",
+     "player": "Jayden Quaintance",
      "position": "F",
      "status": "Out",
      "points": 0,
