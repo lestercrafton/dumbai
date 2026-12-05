@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-04T21:38:27.154Z",
+ "generatedAt": "2026-12-05T01:21:39.715Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -166,8 +166,8 @@
    "loss": 1.9,
    "items": [
     {
-     "player": "Jalen Duren",
-     "position": "C",
+     "player": "Ebuka Okorie",
+     "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
@@ -180,8 +180,8 @@
      "minutes": 35.8
     },
     {
-     "player": "Ebuka Okorie",
-     "position": "G",
+     "player": "Jalen Duren",
+     "position": "C",
      "status": "Out",
      "points": 0,
      "minutes": 0
@@ -518,8 +518,22 @@
    ]
   },
   "22": {
-   "loss": 2.51,
+   "loss": 2.61,
    "items": [
+    {
+     "player": "Jrue Holiday",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.1,
+     "minutes": 30.3
+    },
+    {
+     "player": "Damian Lillard",
+     "position": "G",
+     "status": "Out",
+     "points": 1.59,
+     "minutes": 31
+    },
     {
      "player": "Robert Williams III",
      "position": "C",
@@ -533,13 +547,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 6.8
-    },
-    {
-     "player": "Damian Lillard",
-     "position": "G",
-     "status": "Out",
-     "points": 1.59,
-     "minutes": 31
     },
     {
      "player": "Vit Krejci",
