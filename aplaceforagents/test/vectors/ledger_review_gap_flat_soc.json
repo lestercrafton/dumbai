@@ -1,0 +1,125 @@
+{
+ "name": "review_gap_flat_soc",
+ "intervals": [
+  {
+   "id": 0,
+   "t0": "2026-12-04T00:00:00.000Z",
+   "t1": "2026-12-04T01:00:00.000Z",
+   "pv_kw": 3,
+   "battery_kw": 2,
+   "grid_kw": 0,
+   "load_kw": 1,
+   "soc": 20
+  },
+  {
+   "id": 1,
+   "t0": "2026-12-04T10:00:00.000Z",
+   "t1": "2026-12-04T11:00:00.000Z",
+   "pv_kw": 0,
+   "battery_kw": 0,
+   "grid_kw": 0,
+   "load_kw": 0,
+   "soc": 20
+  },
+  {
+   "id": 2,
+   "t0": "2026-12-04T11:00:00.000Z",
+   "t1": "2026-12-04T12:00:00.000Z",
+   "pv_kw": 0,
+   "battery_kw": -2,
+   "grid_kw": 0,
+   "load_kw": 2,
+   "soc": 0
+  }
+ ],
+ "profile": {
+  "usable_kwh": 10.0,
+  "reserve_pct": 0
+ },
+ "window": {
+  "start": "2026-12-04T11:00:00.000Z",
+  "end": "2026-12-04T12:00:00.000Z"
+ },
+ "opts": null,
+ "expected": {
+  "ledger_version": "apfa-charge-source-ledger-2",
+  "method": "fifo above floor; grid-to-battery per interval bounded by meters: max = min(charge, grid import, AC-to-battery counter), min = max(0, charge - PV); solar counted at its minimum and never above the PV reading; charge that is neither shown grid nor covered by PV is unknown; SoC reconciled with battery power at every reading",
+  "window": {
+   "start": "2026-12-04T11:00:00.000Z",
+   "end": "2026-12-04T12:00:00.000Z"
+  },
+  "profile": {
+   "usable_kwh": 10.0,
+   "reserve_pct": 0,
+   "reserve_kwh": 0.0,
+   "ac_coupled_generation": null
+  },
+  "opening": {
+   "t": "2026-12-04T00:00:00.000Z",
+   "soc": 20,
+   "kwh": 0.0,
+   "origin": "unknown"
+  },
+  "counts": {
+   "intervals": 3,
+   "charge_intervals": 1,
+   "charge_determined": 1,
+   "charge_ambiguous": 0,
+   "gaps": 1,
+   "gaps_before_window_end": 1,
+   "holes": 1,
+   "hole_s": 32400.0,
+   "balance_fail": 0,
+   "missing_pv_or_load": 0,
+   "ac_flag_conflict": 0,
+   "meter_conflict": 0,
+   "soc_unexplained_rise": 0,
+   "soc_unexplained_rise_before_window_end": 0,
+   "soc_unexplained_drop": 0,
+   "dropped_before_first_soc": 0
+  },
+  "charge_totals": {
+   "charge_kwh": 2.0,
+   "charge_solar_min_kwh": 2.0,
+   "charge_grid_max_kwh": 0.0,
+   "charge_grid_min_kwh": 0.0,
+   "charge_unknown_kwh": 0.0,
+   "gap_soc_rise_kwh": 0.0,
+   "soc_unexplained_rise_kwh": 0.0,
+   "soc_unexplained_drop_kwh": 0.0
+  },
+  "window_attribution": {
+   "discharge_kwh": 2.0,
+   "to_load_kwh": 2.0,
+   "exported_kwh": 0.0,
+   "unplaced_kwh": 0.0,
+   "solar_min_kwh": 2.0,
+   "grid_max_kwh": 0.0,
+   "unknown_kwh": 0.0,
+   "from_floor_kwh": 0.0,
+   "grid_import_kwh": 0.0,
+   "direct_pv_to_load_kwh": 0.0,
+   "from_ambiguous_lots_kwh": 0.0
+  },
+  "window_solar_kwh_shown": 0.0,
+  "window_solar_share_min": 0.0,
+  "origin_level": "inferred",
+  "origin_reasons": [
+   "1 gap longer than 300 s before the window ended: energy could have moved unseen"
+  ],
+  "grid_charge_evidence": [],
+  "grid_charge_evidence_count": 0,
+  "window_intervals": [
+   {
+    "id": 2,
+    "discharge_kwh": 2.0,
+    "solar_min_kwh": 2.0,
+    "grid_max_kwh": 0.0,
+    "unknown_kwh": 0.0
+   }
+  ],
+  "readings_digest": "9bad78a0d4d57d62f96c92d4c1164be08d170f18d8287a6c33ded7969cb58c18",
+  "readings_digest_rule": "sha256(canon([[id, payload_sha256, load_payload_sha256], ...])) over every input interval in order",
+  "ledger_digest": "c535e64104595169800f4b481f9b16a5b361cc47daa5ce1fca1e4e787e928f8e"
+ }
+}
