@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-05T09:47:22.356Z",
+ "generatedAt": "2026-12-05T18:59:24.609Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -166,13 +166,6 @@
    "loss": 1.9,
    "items": [
     {
-     "player": "Ebuka Okorie",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
      "player": "Cade Cunningham",
      "position": "G",
      "status": "Out",
@@ -255,13 +248,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 16
-    },
-    {
-     "player": "Johnny Furphy",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Ben Sheppard",
@@ -414,28 +400,21 @@
    ]
   },
   "18": {
-   "loss": 3.08,
+   "loss": 0.31,
    "items": [
+    {
+     "player": "Karl-Anthony Towns",
+     "position": "C",
+     "status": "Day-To-Day",
+     "points": 0.31,
+     "minutes": 34.1
+    },
     {
      "player": "Andre Drummond",
      "position": "C",
      "status": "Out",
      "points": 0,
      "minutes": 14
-    },
-    {
-     "player": "Karl-Anthony Towns",
-     "position": "C",
-     "status": "Out",
-     "points": 3.08,
-     "minutes": 34.1
-    },
-    {
-     "player": "Jordan Clarkson",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 7.3
     }
    ]
   },
@@ -443,14 +422,14 @@
    "loss": 0,
    "items": [
     {
-     "player": "Paolo Banchero",
+     "player": "Izaiyah Nelson",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
     },
     {
-     "player": "Izaiyah Nelson",
+     "player": "Noah Penda",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -464,7 +443,7 @@
      "minutes": 0
     },
     {
-     "player": "Noah Penda",
+     "player": "Paolo Banchero",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -709,42 +688,21 @@
    ]
   },
   "28": {
-   "loss": 8.44,
+   "loss": 1.88,
    "items": [
-    {
-     "player": "Kawhi Leonard",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Collin Murray-Boyles",
-     "position": "F",
-     "status": "Out",
-     "points": 0.38,
-     "minutes": 26.4
-    },
-    {
-     "player": "Scottie Barnes",
-     "position": "F",
-     "status": "Out",
-     "points": 4.27,
-     "minutes": 36.7
-    },
-    {
-     "player": "Immanuel Quickley",
-     "position": "G",
-     "status": "Out",
-     "points": 1.91,
-     "minutes": 33.7
-    },
     {
      "player": "RJ Barrett",
      "position": "F",
      "status": "Out",
      "points": 1.88,
      "minutes": 37.7
+    },
+    {
+     "player": "Kawhi Leonard",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     }
    ]
   },
