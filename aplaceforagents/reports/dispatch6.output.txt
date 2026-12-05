@@ -1,0 +1,17 @@
+reservation 6, window 2026-12-05T02:00:00.000Z to 2026-12-05T02:20:00.000Z
+  PASS  readings_sha256                recomputed a8144e2b3cc4002e, published a8144e2b3cc4002e
+  PASS  settlement_digest              recomputed 433b24c32cdc3e0e, published 433b24c32cdc3e0e
+  PASS  delivery                       delivered 0.322973 kWh (to load 0.144951, exported 0.171012) recomputed from 21 readings, matches the statement
+  PASS  signatures                     4 of 4 payload hashes and Ed25519 signatures verify
+  PASS  signed_rows_match_settlement   1 signed rows are settlement rows; 0 field mismatches
+  PASS  hash_chain                     2 links ok, 0 broken links, 0 seq gaps
+  FAIL  origin_window_vs_measured      origin block says the window drew 0.590898 kWh; signed battery power says 0.322973 kWh (difference 0.267925); SoC moved 58 to 56, and whole-point SoC alone allows 0.295449 to 0.886347 kWh
+  FAIL  origin_assumptions             origin counts energy as solar without a reading: 5.90898 kWh of reserve booked as solar; 2.659041 kWh of opening stock booked as solar
+  INFO  attestation                    A1: signed by owner software (eg4-inverter, held by the site's own bridge (not an independent meter)); proves the sender, not the meter
+  INFO  origin_ledger                  level inferred from window rows only; the 907-reading lookback is not published in bulk, so where the window's energy came from cannot be recomputed
+  origin: inferred; window discharge 0.322973 kWh, solar at least 0, grid at most 0, unknown 0.322973
+    - 21 intervals lack a PV or load reading
+    - 0.322973 kWh of the window came from energy of unknown origin (opening stock, gaps or the floor)
+    - 21 of 21 intervals fail the energy balance or lack the readings to check it
+  ledger_digest 224fd077328b2dd4a9be2668462a2e74291a3be7c34c097dd28d394b46107420
+RESULT: published numbers reproduce
