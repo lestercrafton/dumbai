@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-05T01:21:39.715Z",
+ "generatedAt": "2026-12-05T09:47:22.356Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -10,7 +10,7 @@
  ],
  "teams": {
   "1": {
-   "loss": 2.66,
+   "loss": 0,
    "items": [
     {
      "player": "Asa Newell",
@@ -23,8 +23,8 @@
      "player": "CJ McCollum",
      "position": "G",
      "status": "Out",
-     "points": 2.66,
-     "minutes": 28.7
+     "points": 0,
+     "minutes": 31
     },
     {
      "player": "Mouhamed Gueye",
@@ -111,21 +111,21 @@
    ]
   },
   "6": {
-   "loss": 0.87,
+   "loss": 1.22,
    "items": [
+    {
+     "player": "Marcus Sasser",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 7.7
+    },
     {
      "player": "Caleb Martin",
      "position": "F",
-     "status": "Doubtful",
-     "points": 0.87,
-     "minutes": 25.1
-    },
-    {
-     "player": "Tobi Lawal",
-     "position": "F",
      "status": "Out",
-     "points": 0,
-     "minutes": 10.5
+     "points": 1.22,
+     "minutes": 25.7
     },
     {
      "player": "Tarik Biberovic",
@@ -473,21 +473,21 @@
    ]
   },
   "20": {
-   "loss": 2.39,
+   "loss": 2.23,
    "items": [
     {
      "player": "Dean Wade",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 30.3
+     "minutes": 28.7
     },
     {
      "player": "Jaylen Brown",
      "position": "G",
      "status": "Out",
-     "points": 2.39,
-     "minutes": 27.8
+     "points": 2.23,
+     "minutes": 26.3
     },
     {
      "player": "Ariel Hukporti",
@@ -518,21 +518,14 @@
    ]
   },
   "22": {
-   "loss": 2.61,
+   "loss": 2.91,
    "items": [
     {
-     "player": "Jrue Holiday",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.1,
-     "minutes": 30.3
-    },
-    {
-     "player": "Damian Lillard",
-     "position": "G",
+     "player": "Yang Hansen",
+     "position": "C",
      "status": "Out",
-     "points": 1.59,
-     "minutes": 31
+     "points": 0,
+     "minutes": 6.8
     },
     {
      "player": "Robert Williams III",
@@ -542,11 +535,18 @@
      "minutes": 16.8
     },
     {
-     "player": "Yang Hansen",
-     "position": "C",
+     "player": "Jrue Holiday",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.4,
+     "minutes": 30.3
+    },
+    {
+     "player": "Damian Lillard",
+     "position": "G",
      "status": "Out",
-     "points": 0,
-     "minutes": 6.8
+     "points": 1.59,
+     "minutes": 31
     },
     {
      "player": "Vit Krejci",
