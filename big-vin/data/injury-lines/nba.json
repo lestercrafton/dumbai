@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-06T01:14:35.839Z",
+ "generatedAt": "2026-12-06T09:27:43.230Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -170,14 +170,28 @@
    ]
   },
   "8": {
-   "loss": 1.9,
+   "loss": 1.01,
    "items": [
+    {
+     "player": "Paul Reed",
+     "position": "F",
+     "status": "Day-To-Day",
+     "points": 0.15,
+     "minutes": 23.2
+    },
+    {
+     "player": "Javonte Green",
+     "position": "G",
+     "status": "Out",
+     "points": 0.11,
+     "minutes": 20.3
+    },
     {
      "player": "Cade Cunningham",
      "position": "G",
      "status": "Out",
-     "points": 1.9,
-     "minutes": 35.8
+     "points": 0.75,
+     "minutes": 35.7
     },
     {
      "player": "Jalen Duren",
@@ -191,7 +205,7 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 8
+     "minutes": 0
     }
    ]
   },
@@ -274,7 +288,7 @@
    ]
   },
   "12": {
-   "loss": 1.51,
+   "loss": 0,
    "items": [
     {
      "player": "Yanic Konan Niederhauser",
@@ -282,27 +296,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 12.6
-    },
-    {
-     "player": "Darius Garland",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.15,
-     "minutes": 31.4
-    },
-    {
-     "player": "Brandon Ingram",
-     "position": "F",
-     "status": "Out",
-     "points": 0.27,
-     "minutes": 29.8
-    },
-    {
-     "player": "Rui Hachimura",
-     "position": "F",
-     "status": "Out",
-     "points": 1.09,
-     "minutes": 31
     },
     {
      "player": "Bradley Beal",
@@ -497,28 +490,28 @@
    ]
   },
   "22": {
-   "loss": 2.58,
+   "loss": 3.21,
    "items": [
     {
      "player": "Jrue Holiday",
      "position": "G",
      "status": "Out",
-     "points": 0.99,
-     "minutes": 30.3
+     "points": 1.05,
+     "minutes": 30.9
     },
     {
      "player": "Yang Hansen",
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 6.8
+     "minutes": 6.7
     },
     {
      "player": "Damian Lillard",
      "position": "G",
      "status": "Out",
-     "points": 1.59,
-     "minutes": 31
+     "points": 2.16,
+     "minutes": 32.4
     },
     {
      "player": "Vit Krejci",
@@ -693,7 +686,7 @@
    ]
   },
   "29": {
-   "loss": 3.71,
+   "loss": 0,
    "items": [
     {
      "player": "Scotty Pippen Jr.",
@@ -706,15 +699,15 @@
      "player": "Cameron Boozer",
      "position": "F",
      "status": "Out",
-     "points": 3.71,
-     "minutes": 28
+     "points": 0,
+     "minutes": 27.5
     },
     {
      "player": "Jerami Grant",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 16
+     "minutes": 12.5
     },
     {
      "player": "GG Jackson",
