@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-05T21:26:53.791Z",
+ "generatedAt": "2026-12-06T01:14:27.395Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -57,7 +57,7 @@
   },
   "ATL": {
    "team": "ATL",
-   "loss": 1.53,
+   "loss": 1.28,
    "starter": {
     "name": "Michael Penix Jr.",
     "espnId": "4360423",
@@ -102,16 +102,6 @@
      "reported": "2026-12-03T20:34Z",
      "weight": 0.25,
      "points": 0.06
-    },
-    {
-     "group": "lb",
-     "position": "RILB",
-     "player": "Divine Deablo",
-     "espnId": "4037626",
-     "status": "Doubtful",
-     "reported": "2026-12-04T23:45Z",
-     "weight": 1,
-     "points": 0.25
     },
     {
      "group": "s",
@@ -380,7 +370,7 @@
   },
   "DAL": {
    "team": "DAL",
-   "loss": 0.31,
+   "loss": 0.48,
    "starter": {
     "name": "Dak Prescott",
     "espnId": "2577417",
@@ -392,20 +382,10 @@
      "position": "TE",
      "player": "Jake Ferguson",
      "espnId": "4242355",
-     "status": "Questionable",
-     "reported": "2026-12-04T21:44Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
-    {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Quinnen Williams",
-     "espnId": "4040982",
-     "status": "Questionable",
-     "reported": "2026-12-04T00:42Z",
-     "weight": 0.25,
-     "points": 0.13
+     "status": "Out",
+     "reported": "2026-12-05T21:52Z",
+     "weight": 1,
+     "points": 0.4
     },
     {
      "group": "rg",
@@ -433,7 +413,7 @@
   },
   "DET": {
    "team": "DET",
-   "loss": 0.67,
+   "loss": 0.42,
    "starter": {
     "name": "Jared Goff",
     "espnId": "3046779",
@@ -459,16 +439,6 @@
      "reported": "2026-12-05T00:43Z",
      "weight": 0.25,
      "points": 0.13
-    },
-    {
-     "group": "lb",
-     "position": "MLB",
-     "player": "Malcolm Rodriguez",
-     "espnId": "4241411",
-     "status": "Out",
-     "reported": "2026-12-05T00:37Z",
-     "weight": 1,
-     "points": 0.25
     },
     {
      "group": "s",
@@ -1331,32 +1301,13 @@
   },
   "SF": {
    "team": "SF",
-   "loss": 2.11,
+   "loss": 0.76,
    "starter": {
     "name": "Brock Purdy",
     "espnId": "4361741",
-    "basis": "depth chart QB1 (injured)"
+    "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "qb",
-     "position": "QB",
-     "player": "Brock Purdy",
-     "espnId": "4361741",
-     "starterBasis": "depth chart QB1 (injured)",
-     "status": "Questionable",
-     "reported": "2026-12-05T20:21Z",
-     "weight": 0.25,
-     "replacement": "Mac Jones",
-     "starterEpaPerPlay": 0.187,
-     "starterPlays": 547,
-     "backupEpaPerPlay": -0.004,
-     "backupPlays": 224,
-     "gapEpaPerPlay": 0.19,
-     "fullPoints": 5.86,
-     "alreadyInRatings": 0.08,
-     "points": 1.35
-    },
     {
      "group": "wr1",
      "position": "WR",
@@ -1402,7 +1353,7 @@
   },
   "SEA": {
    "team": "SEA",
-   "loss": 0.64,
+   "loss": 0.9,
    "starter": {
     "name": "Sam Darnold",
     "espnId": "3912547",
@@ -1410,74 +1361,24 @@
    },
    "items": [
     {
-     "group": "wr2",
-     "position": "WR",
-     "player": "Cooper Kupp",
-     "espnId": "2977187",
-     "status": "Questionable",
-     "reported": "2026-12-05T00:21Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
-    {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Leonard Williams",
-     "espnId": "2971622",
-     "status": "Questionable",
-     "reported": "2026-12-03T23:39Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
      "group": "edge",
      "position": "RDE",
      "player": "Jarran Reed",
      "espnId": "3115312",
-     "status": "Questionable",
-     "reported": "2026-12-04T00:59Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "lb",
-     "position": "WLB",
-     "player": "DeMarcus Lawrence",
-     "espnId": "16802",
-     "status": "Questionable",
-     "reported": "2026-12-04T01:03Z",
-     "weight": 0.25,
-     "points": 0.06
-    },
-    {
-     "group": "lb",
-     "position": "RILB",
-     "player": "Ernest Jones IV",
-     "espnId": "4362851",
-     "status": "Questionable",
-     "reported": "2026-12-04T00:59Z",
-     "weight": 0.25,
-     "points": 0.06
-    },
-    {
-     "group": "lb",
-     "position": "SLB",
-     "player": "Uchenna Nwosu",
-     "espnId": "3120358",
-     "status": "Questionable",
-     "reported": "2026-12-04T01:04Z",
-     "weight": 0.25,
-     "points": 0.06
+     "status": "Out",
+     "reported": "2026-12-05T21:37Z",
+     "weight": 1,
+     "points": 0.5
     },
     {
      "group": "rt",
      "position": "RT",
      "player": "Abraham Lucas",
      "espnId": "4245171",
-     "status": "Questionable",
+     "status": "Out",
      "reported": "2026-12-05T02:40Z",
-     "weight": 0.25,
-     "points": 0.1
+     "weight": 1,
+     "points": 0.4
     }
    ],
    "notes": []

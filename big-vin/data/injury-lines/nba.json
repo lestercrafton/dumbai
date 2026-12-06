@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-05T21:27:00.573Z",
+ "generatedAt": "2026-12-06T01:14:35.839Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -85,8 +85,15 @@
    ]
   },
   "5": {
-   "loss": 0,
+   "loss": 0.62,
    "items": [
+    {
+     "player": "Jarrett Allen",
+     "position": "C",
+     "status": "Questionable",
+     "points": 0.62,
+     "minutes": 31.2
+    },
     {
      "player": "Norchad Omier",
      "position": "C",
@@ -222,8 +229,16 @@
    ]
   },
   "10": {
-   "loss": 0,
-   "items": []
+   "loss": 0.31,
+   "items": [
+    {
+     "player": "Tari Eason",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.31,
+     "minutes": 23.8
+    }
+   ]
   },
   "11": {
    "loss": 1.93,
@@ -306,16 +321,8 @@
    ]
   },
   "13": {
-   "loss": 0.02,
-   "items": [
-    {
-     "player": "Matisse Thybulle",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.02,
-     "minutes": 23.2
-    }
-   ]
+   "loss": 0,
+   "items": []
   },
   "14": {
    "loss": 0,
@@ -341,15 +348,8 @@
    ]
   },
   "16": {
-   "loss": 0.4,
+   "loss": 0,
    "items": [
-    {
-     "player": "Rudy Gobert",
-     "position": "C",
-     "status": "Out",
-     "points": 0.4,
-     "minutes": 30
-    },
     {
      "player": "LaMelo Ball",
      "position": "G",
@@ -400,21 +400,21 @@
    ]
   },
   "18": {
-   "loss": 0.31,
+   "loss": 0.5,
    "items": [
     {
-     "player": "Karl-Anthony Towns",
-     "position": "C",
-     "status": "Day-To-Day",
-     "points": 0.31,
-     "minutes": 34.1
-    },
-    {
-     "player": "Andre Drummond",
-     "position": "C",
+     "player": "Jordan Clarkson",
+     "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 14
+     "minutes": 7.3
+    },
+    {
+     "player": "OG Anunoby",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.5,
+     "minutes": 36.7
     }
    ]
   },
@@ -575,15 +575,8 @@
    ]
   },
   "25": {
-   "loss": 0.05,
+   "loss": 0,
    "items": [
-    {
-     "player": "Ajay Mitchell",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.05,
-     "minutes": 31
-    },
     {
      "player": "Jaylin Williams",
      "position": "F",
@@ -625,18 +618,18 @@
    "loss": 0.53,
    "items": [
     {
-     "player": "Josh Green",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 20.3
-    },
-    {
      "player": "Svi Mykhailiuk",
      "position": "G",
      "status": "Out",
      "points": 0.53,
      "minutes": 28.7
+    },
+    {
+     "player": "Josh Green",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 20.3
     },
     {
      "player": "Lauri Markkanen",
