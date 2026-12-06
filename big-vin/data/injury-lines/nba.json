@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-06T18:13:36.942Z",
+ "generatedAt": "2026-12-06T21:22:47.588Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -250,16 +250,8 @@
    ]
   },
   "10": {
-   "loss": 0.31,
-   "items": [
-    {
-     "player": "Tari Eason",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.31,
-     "minutes": 23.8
-    }
-   ]
+   "loss": 0,
+   "items": []
   },
   "11": {
    "loss": 1.93,
@@ -325,19 +317,20 @@
    "items": []
   },
   "14": {
-   "loss": 0,
-   "items": []
-  },
-  "15": {
-   "loss": 1.97,
+   "loss": 2.11,
    "items": [
     {
-     "player": "Kasparas Jakucionis",
-     "position": "G",
-     "status": "Out",
-     "points": 1.55,
-     "minutes": 17.2
-    },
+     "player": "Giannis Antetokounmpo",
+     "position": "F",
+     "status": "Questionable",
+     "points": 2.11,
+     "minutes": 32.1
+    }
+   ]
+  },
+  "15": {
+   "loss": 0.42,
+   "items": [
     {
      "player": "Myles Turner",
      "position": "C",
