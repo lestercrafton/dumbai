@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-06T09:27:43.230Z",
+ "generatedAt": "2026-12-06T18:13:36.942Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -85,8 +85,15 @@
    ]
   },
   "5": {
-   "loss": 0.62,
+   "loss": 0.8,
    "items": [
+    {
+     "player": "Meleek Thomas",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.18,
+     "minutes": 22.7
+    },
     {
      "player": "Jarrett Allen",
      "position": "C",
@@ -170,21 +177,21 @@
    ]
   },
   "8": {
-   "loss": 1.01,
+   "loss": 0.91,
    "items": [
+    {
+     "player": "Javonte Green",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.01,
+     "minutes": 20.3
+    },
     {
      "player": "Paul Reed",
      "position": "F",
      "status": "Day-To-Day",
      "points": 0.15,
      "minutes": 23.2
-    },
-    {
-     "player": "Javonte Green",
-     "position": "G",
-     "status": "Out",
-     "points": 0.11,
-     "minutes": 20.3
     },
     {
      "player": "Cade Cunningham",
@@ -341,8 +348,15 @@
    ]
   },
   "16": {
-   "loss": 0,
+   "loss": 0.73,
    "items": [
+    {
+     "player": "Jaden McDaniels",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.73,
+     "minutes": 33.9
+    },
     {
      "player": "LaMelo Ball",
      "position": "G",
@@ -643,6 +657,13 @@
   "27": {
    "loss": 0,
    "items": [
+    {
+     "player": "Deandre Ayton",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 9.8
+    },
     {
      "player": "Tristan Vukcevic",
      "position": "F",
