@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-06T21:22:47.588Z",
+ "generatedAt": "2026-12-07T00:38:30.172Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -48,22 +48,7 @@
   },
   "3": {
    "loss": 0,
-   "items": [
-    {
-     "player": "Herbert Jones",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 28.5
-    },
-    {
-     "player": "Bennedict Mathurin",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 6
-    }
-   ]
+   "items": []
   },
   "4": {
    "loss": 1.25,
@@ -85,21 +70,14 @@
    ]
   },
   "5": {
-   "loss": 0.8,
+   "loss": 0.45,
    "items": [
     {
      "player": "Meleek Thomas",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.18,
+     "status": "Out",
+     "points": 0.45,
      "minutes": 22.7
-    },
-    {
-     "player": "Jarrett Allen",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.62,
-     "minutes": 31.2
     },
     {
      "player": "Norchad Omier",
@@ -254,28 +232,21 @@
    "items": []
   },
   "11": {
-   "loss": 1.93,
+   "loss": 0.49,
    "items": [
+    {
+     "player": "Johnny Furphy",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Quenton Jackson",
      "position": "G",
      "status": "Out",
      "points": 0.49,
      "minutes": 20.1
-    },
-    {
-     "player": "T.J. McConnell",
-     "position": "G",
-     "status": "Out",
-     "points": 1.44,
-     "minutes": 15.8
-    },
-    {
-     "player": "Tyrese Haliburton",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 16
     },
     {
      "player": "Ben Sheppard",
@@ -329,25 +300,25 @@
    ]
   },
   "15": {
-   "loss": 0.42,
+   "loss": 0.45,
    "items": [
     {
      "player": "Myles Turner",
      "position": "C",
      "status": "Out",
-     "points": 0.42,
-     "minutes": 24
+     "points": 0.45,
+     "minutes": 24.2
     }
    ]
   },
   "16": {
-   "loss": 0.73,
+   "loss": 1.81,
    "items": [
     {
      "player": "Jaden McDaniels",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.73,
+     "status": "Out",
+     "points": 1.81,
      "minutes": 33.9
     },
     {
@@ -400,21 +371,21 @@
    ]
   },
   "18": {
-   "loss": 0.5,
+   "loss": 1.25,
    "items": [
+    {
+     "player": "OG Anunoby",
+     "position": "F",
+     "status": "Out",
+     "points": 1.25,
+     "minutes": 36.7
+    },
     {
      "player": "Jordan Clarkson",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 7.3
-    },
-    {
-     "player": "OG Anunoby",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.5,
-     "minutes": 36.7
     }
    ]
   },
@@ -615,21 +586,21 @@
    ]
   },
   "26": {
-   "loss": 0.53,
+   "loss": 0.61,
    "items": [
     {
      "player": "Svi Mykhailiuk",
      "position": "G",
      "status": "Out",
-     "points": 0.53,
-     "minutes": 28.7
+     "points": 0.61,
+     "minutes": 30
     },
     {
      "player": "Josh Green",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 20.3
+     "minutes": 21
     },
     {
      "player": "Lauri Markkanen",
@@ -683,6 +654,13 @@
   "28": {
    "loss": 1.88,
    "items": [
+    {
+     "player": "Trayce Jackson-Davis",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 10.7
+    },
     {
      "player": "RJ Barrett",
      "position": "F",
@@ -740,14 +718,14 @@
    ]
   },
   "30": {
-   "loss": 0,
+   "loss": 0.86,
    "items": [
     {
-     "player": "Dennis Schroder",
+     "player": "Coby White",
      "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
+     "status": "Questionable",
+     "points": 0.86,
+     "minutes": 25.7
     },
     {
      "player": "Kon Knueppel",

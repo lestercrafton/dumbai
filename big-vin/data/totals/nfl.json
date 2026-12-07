@@ -2,14 +2,14 @@
  "schema": "big-vin-totals/1",
  "version": "bv-nfl-totals-v1",
  "sport": "nfl",
- "generatedAt": "2026-12-06T21:22:49.508Z",
+ "generatedAt": "2026-12-07T00:38:32.528Z",
  "method": "Offense and defense points ratings fit to nflverse finals (ridge shrinkage, 150-day half-life, home edge, indoor edge; for basketball the ratings are points per game, so pace is inside them). Game total = both teams’ expected points. Injuries: 60% of each team’s offensive injury value comes off its own points; 60% of its defensive injury value is added to the opponent’s points. A total 4+ points from the market with no injury or weather explanation is halved toward the market and marked for review.",
  "record": {
-  "wins": 38,
-  "losses": 33,
+  "wins": 41,
+  "losses": 35,
   "pushes": 0,
-  "pending": 8,
-  "bankroll": 513.34,
+  "pending": 3,
+  "bankroll": 520.64,
   "bankrollStart": 500
  },
  "backtest": {
@@ -2013,9 +2013,12 @@
    "awayPoints": 23,
    "injuryEffect": -2.74,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 37,
+   "stake": {
+    "stake": 10.09,
+    "net": -10.09
+   }
   },
   "401873098": {
    "side": "under",
@@ -2058,9 +2061,12 @@
    "awayPoints": 23.7,
    "injuryEffect": -1.51,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 53,
+   "stake": {
+    "stake": 10.09,
+    "net": 9.26
+   }
   },
   "401873100": {
    "side": "over",
@@ -2076,9 +2082,12 @@
    "awayPoints": 23.2,
    "injuryEffect": -1.5,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 36,
+   "stake": {
+    "stake": 10.09,
+    "net": -10.09
+   }
   },
   "401873101": {
    "side": "over",
@@ -2136,9 +2145,12 @@
    "awayPoints": 15.3,
    "injuryEffect": -3.11,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 51,
+   "stake": {
+    "stake": 10.09,
+    "net": 9.52
+   }
   },
   "401873104": {
    "side": "over",
@@ -2160,9 +2172,12 @@
     "unshrunkTotal": 42.27,
     "note": "Gap of 4.77 points vs the market total; the unexplained part is halved toward the market and marked for review."
    },
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 77,
+   "stake": {
+    "stake": 10.09,
+    "net": 8.7
+   }
   },
   "401873105": {
    "side": null,
