@@ -1,6 +1,6 @@
 {
  "schema": "gap-watch-v1",
- "generatedAt": "2026-12-07T02:42:04.370Z",
+ "generatedAt": "2026-12-07T13:53:02.498Z",
  "llm": "subq-savant-1.4",
  "thresholds": {
   "nba": 2.5,
@@ -15,14 +15,14 @@
   "espn_injuries_nba": 91,
   "espn_injuries_cbb": 0,
   "espn_injuries_nfl": 800,
-  "espn_injuries_nhl": 103,
-  "espn_full_stories": 62,
-  "espn_team_news": 10,
-  "google_news_rss": 10,
-  "full_articles_read": 51,
-  "reddit_or_blog_headlines": 96
+  "espn_injuries_nhl": 129,
+  "espn_full_stories": 66,
+  "espn_team_news": 14,
+  "google_news_rss": 14,
+  "full_articles_read": 69,
+  "reddit_or_blog_headlines": 102
  },
- "costUsd": 0.01946,
+ "costUsd": 0.02329,
  "games": [
   {
    "sport": "nba",
@@ -35,30 +35,30 @@
    "modelFairHomeSpread": 2.69,
    "marketHomeSpread": 7.5,
    "modelLeans": "Memphis Grizzlies",
-   "dossierChars": 159494,
-   "sourceCount": 84,
-   "checkedAt": "2026-12-07T02:43:15.130Z",
-   "dossierHash": "2130657172",
-   "promptTokens": 40019,
-   "completionTokens": 1920,
-   "costUsd": 0.00496,
+   "dossierChars": 132186,
+   "sourceCount": 81,
+   "checkedAt": "2026-12-07T13:54:34.092Z",
+   "dossierHash": "248838495",
+   "promptTokens": 33564,
+   "completionTokens": 1085,
+   "costUsd": 0.0039,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "lineup_change"
+     "key_injury"
     ],
-    "reason": "San Antonio's new starting five (Dylan Harper inserted) has the NBA's best net rating (+30.7 over 146 minutes) per S50/S57, so the market likely prices a stronger Spurs side than the model does.",
+    "reason": "Model values Memphis's absences (Boozer, Grant, GG Jackson, Pippen) at 0 pts, but Boozer is a starter/'connective tissue' and all four are double-digit scorers per S19/S25; the market prices that in, favoring the Spurs.",
     "sources": [
      {
-      "url": "https://www.espn.com/nba/story/_/id/50690481/victor-wembanyama-calls-spurs-starting-five-nba-best-nba-cup-win",
-      "label": "ESPN story: Victor Wembanyama calls Spurs' starting five NBA's best after scoring 40 in win"
+      "url": "https://dailymemphian.com/article/69222/chris-herrington-memphis-grizzlies-vs-san-antonio-spurs-nba-cup",
+      "label": "Daily Memphian: Herrington: The NBA didn’t give Grizzlies much attention. They’ve earned it instead with Cup run. - Daily Memphian"
      },
      {
-      "url": "https://www.si.com/nba/spurs/onsi/wemby-and-advanced-statistics-agree-spurs-have-nba-s-best-lineup",
-      "label": "Sports Illustrated: Wemby and Advanced Statistics Agree: Spurs Have NBA's Best Lineup - Sports Illustrated"
+      "url": "https://sports.yahoo.com/nba/articles/memphis-grizzlies-keep-finding-ways-110228405.html",
+      "label": "Yahoo Sports: Memphis Grizzlies keep finding ways to win as NBA Cup run continues - Yahoo Sports"
      }
     ],
-    "confidence": 0.7
+    "confidence": 0.6
    }
   },
   {
@@ -72,35 +72,106 @@
    "modelFairHomeSpread": 2.8,
    "marketHomeSpread": -1.5,
    "modelLeans": "Miami Heat",
-   "dossierChars": 64692,
-   "sourceCount": 83,
-   "checkedAt": "2026-12-07T02:44:11.780Z",
-   "dossierHash": "1884018186",
-   "promptTokens": 18012,
-   "completionTokens": 2553,
-   "costUsd": 0.00308,
+   "dossierChars": 155179,
+   "sourceCount": 78,
+   "checkedAt": "2026-12-07T13:56:04.305Z",
+   "dossierHash": "1171323918",
+   "promptTokens": 39610,
+   "completionTokens": 1522,
+   "costUsd": 0.00472,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury",
      "lineup_change"
     ],
-    "reason": "Model injury table omits Tyrese Haliburton (hamstring, day-to-day) and T.J. McConnell; Haliburton has returned and lifts Indiana, matching the market's home lean.",
+    "reason": "Haliburton, not in the model's injury table, is expected back Monday at home (S16, S11), lifting Indiana. Giannis is questionable with a new toe issue (S47, S54, S55); his 2.11-pt hit may be light for an MVP. Both push the line toward the home side, matching t",
     "sources": [
      {
-      "url": "http://www.espn.com/nba/preview?gameId=401937103",
-      "label": "ESPN story: Miami faces Indiana on 4-game win streak"
+      "url": "https://pacers.com/news/preview-pacers-heat-261207",
+      "label": "NBA.com: Game Preview: Pacers vs Heat on Monday, December 7 - NBA.com"
      },
      {
       "url": "https://www.espn.com/nba/story/_/id/50659339/tyrese-haliburton-returns-pacers-win-vs-cavs",
       "label": "ESPN: Tyrese Haliburton returns, plays 1st half of Pacers' win vs. Cavs"
      },
      {
-      "url": "https://www.circlecityspin.com/tyrese-haliburton-to-return-for-pacers-tuesday-against-cavaliers/",
-      "label": "www.circlecityspin.com (fan blog feed): Tyrese Haliburton to return for Pacers Tuesday against Cavaliers"
+      "url": "https://www.espn.com/nba/player/_/id/3032977/giannis-antetokounmpo",
+      "label": "Giannis Antetokounmpo injury note"
+     },
+     {
+      "url": "https://sports.yahoo.com/nba/articles/heat-announce-giannis-antetokounmpo-injury-014528412.html",
+      "label": "Yahoo Sports: Heat Announce New Giannis Antetokounmpo Injury Ahead of Pacers Game - Yahoo Sports"
+     },
+     {
+      "url": "https://basketnews.com/news-260815-miami-heat-provide-worrying-giannis-antetokounmpo-status-update.html",
+      "label": "BasketNews.com: Miami Heat provide worrying Giannis Antetokounmpo status update - BasketNews.com"
      }
     ],
-    "confidence": 0.65
+    "confidence": 0.5
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401920871",
+   "away": "NJIT Highlanders",
+   "home": "Seton Hall Pirates",
+   "startTime": "2026-12-08T00:00:00.000Z",
+   "gap": 3.89,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -30.39,
+   "marketHomeSpread": -26.5,
+   "modelLeans": "Seton Hall Pirates",
+   "dossierChars": 23577,
+   "sourceCount": 64,
+   "checkedAt": "2026-12-07T13:57:06.273Z",
+   "dossierHash": "4073424498",
+   "promptTokens": 7649,
+   "completionTokens": 472,
+   "costUsd": 0.001,
+   "explanation": {
+    "classification": "explained",
+    "categories": [
+     "key_injury"
+    ],
+    "reason": "S64 lists Seton Hall's Wilcher (ankle/foot), Del Jones (illness) and Copeland Jr. (knee) as questionable; S18 notes a shorthanded win. Missing from the model's injury table, this pushes toward NJIT, matching the market.",
+    "sources": [
+     {
+      "url": "https://www.capperspicks.com/free-picks/ai/njit-highlanders-vs-seton-hall-pirates-pick-ncaa-basketball-prediction-preview-odds-12-7-2026/",
+      "label": "www.capperspicks.com (fan blog feed): NJIT Highlanders at Seton Hall Pirates AI Computer Pick &#038; NCAA Basketball Prediction 12/7/26"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQMEdPTXFGQ1g5ZjF5ZnB4SHNXSmlpVGtGcUg1X0xXZ1U0YzZWWDNtSVZ0bklDdkNNRUxvMlM5Z0xGUWUzSzFEa2JrTlFwbG9GdDkwUDhVeno1c3UzX0NRTkFvX0tveXpoaFhvdXdhajRNM0tyb3c1ZkZLaEVrcElzeU11ejNQT1V6VGt1c21LbDRvekVwTXlsUW9YQUhVNzh6Umd0ZDJYdkJNWHd1ZGNVN2liN1c4dndNb2UtVldvSzdnTnFwVTFkWllR?oc=5",
+      "label": "Asbury Park Press: Seton Hall basketball guts out shorthanded win over Kansas State - Asbury Park Press"
+     }
+    ],
+    "confidence": 0.62
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401920821",
+   "away": "Houston Christian Huskies",
+   "home": "SE Louisiana Lions",
+   "startTime": "2026-12-08T00:00:00.000Z",
+   "gap": 3.82,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -1.32,
+   "marketHomeSpread": 2.5,
+   "modelLeans": "SE Louisiana Lions",
+   "dossierChars": 20158,
+   "sourceCount": 59,
+   "checkedAt": "2026-12-07T13:57:29.447Z",
+   "dossierHash": "4132561101",
+   "promptTokens": 6243,
+   "completionTokens": 502,
+   "costUsd": 0.00088,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No injury, suspension, lineup, coach, travel, weather, or motivation news in the dossier explains the market gap; both teams' recent results are already reflected.",
+    "sources": [],
+    "confidence": 0.72
    }
   },
   {
@@ -114,30 +185,26 @@
    "modelFairHomeSpread": -6.1,
    "marketHomeSpread": -2.5,
    "modelLeans": "Iowa Hawkeyes",
-   "dossierChars": 37102,
+   "dossierChars": 36004,
    "sourceCount": 82,
-   "checkedAt": "2026-12-07T02:45:05.664Z",
-   "dossierHash": "744737853",
-   "promptTokens": 10757,
-   "completionTokens": 651,
-   "costUsd": 0.0014,
+   "checkedAt": "2026-12-07T13:57:45.340Z",
+   "dossierHash": "1285741638",
+   "promptTokens": 10555,
+   "completionTokens": 1795,
+   "costUsd": 0.00195,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Iowa’s center availability is uncertain and McCollum provided injury updates (S24, S27); with no injury adjustment in the model, that plausibly shades the market toward Indiana.",
+    "reason": "S77's availability report lists Iowa's only two players over 6-foot-9 as questionable. Missing bigs would hurt Iowa and push the line toward Indiana, matching the market's less-Iowa number than the model's.",
     "sources": [
      {
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQRERPSlJ1TFpNY29vQ21TcGhWY1NFZ0g1UUdxSmF0aU9YcDQzWk12UmpQRXZ0U0hDeDVmbTdXcWduZV9DUV95dGdaamlmNHB2MTRBRWpiRVdzNlREZ2hDb2RsUWtDRERKRUwzWkJSa0Q5VnM2T1JzTHVhNEF4RkhOMjltZ2pOTVFHak85NkVqLU5oV2xod0ZJZ2RMMTFWYlQ1WS0xeXE3eWlWRHAyNXF2UkpwbXRlY2dPc3N2UXZreEdxU0ZiX1JZaEo5ZzRqOVgwV2JFUmswNTdoTzltMTJtWE5RdThKUEJwVHM2WjNTRWN4azZ0S3ItbFRnaFBSOVRuMGc?oc=5",
-      "label": "The Gazette: Iowa preps for Indiana with uncertainty surroundings its centers - The Gazette"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOcHFmR2JoMFkxZkp0WWFnTHdkeFFYUzI5N0t3OUhYcGpKbWwwZzNoY3h2dGZUdjIxQjlwbEt0QTNPanhxbThZVlBGbTZUUVY4TEhUdzdJdEtfS1ZDR3BCbHVXSXJ5UFNrNktpSzZpbmRKM0J4aDA1VFhIQ3EtanM3b0QwSzFnOVNxZ0NYVjRfTDR6dWJTSHFZWUtxV2JHay1IVkV0TWFaQkFhUV9Cckp4bA?oc=5",
-      "label": "Yahoo Sports: Ben McCollum Previews Iowa Basketball's Showdown With Indiana, Provides Injury Updates - Yahoo Sports"
+      "url": "https://www.thedailyhoosier.com/iu-basketball-gameday-essentials-hoosiers-face-first-true-road-test-at-iowa/",
+      "label": "www.thedailyhoosier.com (fan blog feed): IU basketball gameday essentials: Hoosiers face first true road test at Iowa"
      }
     ],
-    "confidence": 0.62
+    "confidence": 0.5
    }
   },
   {
@@ -146,25 +213,25 @@
    "away": "Dallas Cowboys",
    "home": "Seattle Seahawks",
    "startTime": "2026-12-08T01:15:00.000Z",
-   "gap": -3.18,
+   "gap": -2.93,
    "threshold": 2,
-   "modelFairHomeSpread": -3.82,
+   "modelFairHomeSpread": -3.57,
    "marketHomeSpread": -6.5,
    "modelLeans": "Dallas Cowboys",
-   "dossierChars": 153053,
-   "sourceCount": 138,
-   "checkedAt": "2026-12-07T02:45:27.294Z",
-   "dossierHash": "815194852",
-   "promptTokens": 38899,
-   "completionTokens": 1628,
-   "costUsd": 0.0047,
+   "dossierChars": 185765,
+   "sourceCount": 133,
+   "checkedAt": "2026-12-07T13:58:48.332Z",
+   "dossierHash": "1657547328",
+   "promptTokens": 46081,
+   "completionTokens": 1823,
+   "costUsd": 0.00552,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury",
      "lineup_change"
     ],
-    "reason": "Dallas is missing Turpin (S86) and Bass (S87) beyond the model table, while Seattle gets Quenton Nelson back (S12/S47); these recent starter/lineup changes plausibly move the line toward Seattle.",
+    "reason": "Dallas has material outs not in the model injury table (Turpin S84, Bass S85), and Seattle gets Quenton Nelson back (S12). Those favor Seattle and can account for a meaningful share of the 2.9-pt gap.",
     "sources": [
      {
       "url": "https://www.espn.com/nfl/player/_/id/3676833/kavontae-turpin",
@@ -177,13 +244,9 @@
      {
       "url": "https://www.espn.com/nfl/player/_/id/3129308/quenton-nelson",
       "label": "Quenton Nelson injury note"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQblRuWFlDWTJvS3FOS08tdlZxSFRGZC1NZldtb2YzN2FMU0NOZnhsSVZqSmxmT3VBYktURkRFX1NHSTlFeHlteXVTMEUweXFkWHNoUmp5MGM0NnFzVDJCZVRadGFEbDNyc0ZXY2prT1hkeC1mREtzTnBMS3FNYlUtdmZaeklzVzNZYWt3dFNzRWFVcHFlaGRPRXR2S0JLRVlsbFc2ZUxNMVZRM293RUE?oc=5",
-      "label": "Seattle Seahawks: Quenton Nelson Back For Seahawks; Jadarian Price, Anthony Bradford Out For Season - Seattle Seahawks"
      }
     ],
-    "confidence": 0.62
+    "confidence": 0.6
    }
   },
   {
@@ -197,35 +260,34 @@
    "modelFairHomeSpread": 0.27,
    "marketHomeSpread": 1.5,
    "modelLeans": "New York Rangers",
-   "dossierChars": 179037,
-   "sourceCount": 97,
-   "checkedAt": "2026-12-07T02:45:56.925Z",
-   "dossierHash": "4062827865",
-   "promptTokens": 47143,
-   "completionTokens": 1194,
-   "costUsd": 0.00531,
+   "dossierChars": 188934,
+   "sourceCount": 102,
+   "checkedAt": "2026-12-07T13:59:57.250Z",
+   "dossierHash": "1012646251",
+   "promptTokens": 49769,
+   "completionTokens": 690,
+   "costUsd": 0.00532,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "key_injury",
-     "lineup_change"
+     "key_injury"
     ],
-    "reason": "Rangers are without Fox (leading scorer, day-to-day), Dorofeyev, Shesterkin (season) and others; the market prices a depleted NYR while the model has no injury adjustment.",
+    "reason": "Rangers' leading scorer Adam Fox (upper body, day-to-day) missed Saturday and his Monday status is unannounced; the market prices his possible absence, which the model's no-injury adjustment ignores.",
     "sources": [
      {
-      "url": "http://www.espn.com/nhl/preview?gameId=401892879",
-      "label": "ESPN story: Devils take win streak into matchup against the Rangers"
+      "url": "https://newjerseyhockeynow.com/devils-game-31-projected-lines-how-to-watch-vs-rangers/",
+      "label": "newjerseyhockeynow.com (fan blog feed): Devils Game 31, Seven-Game Streak: Lines &#038; How to Watch vs. Rangers"
      },
      {
       "url": "https://www.espn.com/nhl/story/_/id/50699606/rangers-sign-tarasenko-bolster-injury-depleted-lineup",
       "label": "ESPN story: Rangers sign Vladimir Tarasenko to bolster injury-depleted lineup"
      },
      {
-      "url": "https://newjerseyhockeynow.com/devils-game-31-projected-lines-how-to-watch-vs-rangers/",
-      "label": "newjerseyhockeynow.com (fan blog feed): Devils Game 31, Seven-Game Streak: Lines &#038; How to Watch vs. Rangers"
+      "url": "http://www.espn.com/nhl/recap?gameId=401892865",
+      "label": "ESPN story: Nazem Kadri scores in overtime to give the Avalanche a 4-3 win over the Rangers"
      }
     ],
-    "confidence": 0.78
+    "confidence": 0.72
    }
   }
  ],
