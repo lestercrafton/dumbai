@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-07T00:38:21.013Z",
+ "generatedAt": "2026-12-07T08:58:16.489Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -33,9 +33,9 @@
      "replacement": "Kedon Slovis",
      "starterEpaPerPlay": -0.04,
      "starterPlays": 24,
-     "backupEpaPerPlay": -0.076,
-     "backupPlays": 14,
-     "gapEpaPerPlay": 0.04,
+     "backupEpaPerPlay": -0.07,
+     "backupPlays": 44,
+     "gapEpaPerPlay": 0.03,
      "fullPoints": 2,
      "alreadyInRatings": 0.5,
      "points": 1
@@ -396,7 +396,7 @@
   },
   "HOU": {
    "team": "HOU",
-   "loss": 1.15,
+   "loss": 1.3,
    "starter": {
     "name": "C.J. Stroud",
     "espnId": "4432577",
@@ -422,6 +422,16 @@
      "reported": "2026-12-06T23:56Z",
      "weight": 1,
      "points": 0.25
+    },
+    {
+     "group": "lt",
+     "position": "LT",
+     "player": "Aireontae Ersery",
+     "espnId": "4429693",
+     "status": "Questionable",
+     "reported": "2026-12-07T03:55Z",
+     "weight": 0.25,
+     "points": 0.15
     },
     {
      "group": "rt",
@@ -733,7 +743,7 @@
   },
   "MIA": {
    "team": "MIA",
-   "loss": 6.03,
+   "loss": 4.67,
    "starter": {
     "name": "Malik Willis",
     "espnId": "4242512",
@@ -752,22 +762,12 @@
      "replacement": "Kyle McCord",
      "starterEpaPerPlay": 0.02,
      "starterPlays": 300,
-     "backupEpaPerPlay": -0.156,
-     "backupPlays": 120,
-     "gapEpaPerPlay": 0.18,
-     "fullPoints": 5.37,
-     "alreadyInRatings": 0.24,
-     "points": 4.08
-    },
-    {
-     "group": "wr1",
-     "position": "WR",
-     "player": "Malik Washington",
-     "espnId": "4569603",
-     "status": "Injured Reserve",
-     "reported": "2026-12-01T21:10Z",
-     "weight": 1,
-     "points": 0.8
+     "backupEpaPerPlay": -0.149,
+     "backupPlays": 150,
+     "gapEpaPerPlay": 0.17,
+     "fullPoints": 5.18,
+     "alreadyInRatings": 0.32,
+     "points": 3.52
     },
     {
      "group": "lb",
@@ -848,7 +848,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 6.83,
+   "loss": 5.86,
    "starter": {
     "name": "Drake Maye",
     "espnId": "4431452",
@@ -867,12 +867,12 @@
      "replacement": "Tommy DeVito",
      "starterEpaPerPlay": 0.118,
      "starterPlays": 751,
-     "backupEpaPerPlay": -0.089,
-     "backupPlays": 67,
-     "gapEpaPerPlay": 0.21,
-     "fullPoints": 6.33,
-     "alreadyInRatings": 0.08,
-     "points": 5.83
+     "backupEpaPerPlay": -0.071,
+     "backupPlays": 104,
+     "gapEpaPerPlay": 0.19,
+     "fullPoints": 5.78,
+     "alreadyInRatings": 0.16,
+     "points": 4.86
     },
     {
      "group": "edge",
@@ -1014,7 +1014,7 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 2.97,
+   "loss": 2.91,
    "starter": {
     "name": "Jalen Hurts",
     "espnId": "4040715",
@@ -1034,11 +1034,11 @@
      "starterEpaPerPlay": 0.035,
      "starterPlays": 506,
      "backupEpaPerPlay": -0.073,
-     "backupPlays": 133,
+     "backupPlays": 167,
      "gapEpaPerPlay": 0.11,
-     "fullPoints": 3.29,
-     "alreadyInRatings": 0.48,
-     "points": 1.71
+     "fullPoints": 3.31,
+     "alreadyInRatings": 0.5,
+     "points": 1.65
     },
     {
      "group": "te1",
