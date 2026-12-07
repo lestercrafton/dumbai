@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-07T08:58:22.129Z",
+ "generatedAt": "2026-12-07T23:17:08.073Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -12,6 +12,13 @@
   "1": {
    "loss": 0,
    "items": [
+    {
+     "player": "Luguentz Dort",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 24
+    },
     {
      "player": "Asa Newell",
      "position": "F",
@@ -48,11 +55,33 @@
   },
   "3": {
    "loss": 0,
-   "items": []
+   "items": [
+    {
+     "player": "Karlo Matkovic",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 11.8
+    },
+    {
+     "player": "Bennedict Mathurin",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 6
+    }
+   ]
   },
   "4": {
-   "loss": 1.25,
+   "loss": 1.57,
    "items": [
+    {
+     "player": "Josh Giddey",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.32,
+     "minutes": 28.3
+    },
     {
      "player": "Norman Powell",
      "position": "G",
@@ -106,6 +135,13 @@
    "loss": 1.22,
    "items": [
     {
+     "player": "Dereck Lively II",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Marcus Sasser",
      "position": "G",
      "status": "Out",
@@ -127,13 +163,6 @@
      "minutes": 0
     },
     {
-     "player": "Dereck Lively II",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
      "player": "Sergio de Larrea",
      "position": "F",
      "status": "Out",
@@ -143,8 +172,15 @@
    ]
   },
   "7": {
-   "loss": 0,
+   "loss": 0.3,
    "items": [
+    {
+     "player": "Jamal Murray",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.3,
+     "minutes": 36.2
+    },
     {
      "player": "Spencer Jones",
      "position": "F",
@@ -197,6 +233,13 @@
   "9": {
    "loss": 0,
    "items": [
+    {
+     "player": "Gary Payton II",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 14.9
+    },
     {
      "player": "Stephen Curry",
      "position": "G",
@@ -288,13 +331,13 @@
    "items": []
   },
   "14": {
-   "loss": 2.11,
+   "loss": 5.28,
    "items": [
     {
      "player": "Giannis Antetokounmpo",
      "position": "F",
-     "status": "Questionable",
-     "points": 2.11,
+     "status": "Out",
+     "points": 5.28,
      "minutes": 32.1
     }
    ]
@@ -315,6 +358,20 @@
    "loss": 2.21,
    "items": [
     {
+     "player": "Donte DiVincenzo",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
+     "player": "Jaylen Clark",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Jaden McDaniels",
      "position": "F",
      "status": "Out",
@@ -327,20 +384,6 @@
      "status": "Out",
      "points": 0.29,
      "minutes": 31.4
-    },
-    {
-     "player": "Jaylen Clark",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Donte DiVincenzo",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Anthony Edwards",
@@ -655,18 +698,18 @@
    "loss": 1.88,
    "items": [
     {
-     "player": "Trayce Jackson-Davis",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 10.7
-    },
-    {
      "player": "RJ Barrett",
      "position": "F",
      "status": "Out",
      "points": 1.88,
      "minutes": 37.7
+    },
+    {
+     "player": "Trayce Jackson-Davis",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 10.7
     },
     {
      "player": "Kawhi Leonard",
@@ -678,8 +721,15 @@
    ]
   },
   "29": {
-   "loss": 0,
+   "loss": 0.09,
    "items": [
+    {
+     "player": "Ty Jerome",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.09,
+     "minutes": 27.1
+    },
     {
      "player": "Scotty Pippen Jr.",
      "position": "G",
