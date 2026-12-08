@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-08T08:34:56.109Z",
+ "generatedAt": "2026-12-08T20:50:58.913Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -414,13 +414,13 @@
    ]
   },
   "18": {
-   "loss": 1.28,
+   "loss": 0.13,
    "items": [
     {
      "player": "OG Anunoby",
      "position": "F",
-     "status": "Out",
-     "points": 1.28,
+     "status": "Day-To-Day",
+     "points": 0.13,
      "minutes": 35.2
     },
     {
@@ -570,8 +570,15 @@
    ]
   },
   "24": {
-   "loss": 0,
+   "loss": 0.35,
    "items": [
+    {
+     "player": "Luke Kornet",
+     "position": "C",
+     "status": "Out",
+     "points": 0.35,
+     "minutes": 15.3
+    },
     {
      "player": "Tobias Harris",
      "position": "F",
@@ -632,20 +639,6 @@
    "loss": 0.61,
    "items": [
     {
-     "player": "Svi Mykhailiuk",
-     "position": "G",
-     "status": "Out",
-     "points": 0.61,
-     "minutes": 30
-    },
-    {
-     "player": "Josh Green",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 21
-    },
-    {
      "player": "Lauri Markkanen",
      "position": "F",
      "status": "Out",
@@ -658,6 +651,20 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Svi Mykhailiuk",
+     "position": "G",
+     "status": "Out",
+     "points": 0.61,
+     "minutes": 30
+    },
+    {
+     "player": "Josh Green",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 21
     }
    ]
   },
@@ -721,8 +728,15 @@
    ]
   },
   "29": {
-   "loss": 0.87,
+   "loss": 1.41,
    "items": [
+    {
+     "player": "Ty Jerome",
+     "position": "G",
+     "status": "Out",
+     "points": 0.9,
+     "minutes": 27.1
+    },
     {
      "player": "Cedric Coward",
      "position": "F",
@@ -743,13 +757,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Ty Jerome",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.36,
-     "minutes": 27.1
     },
     {
      "player": "Cameron Boozer",
