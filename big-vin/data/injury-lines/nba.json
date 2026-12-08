@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-07T23:17:08.073Z",
+ "generatedAt": "2026-12-08T03:06:29.544Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -73,13 +73,13 @@
    ]
   },
   "4": {
-   "loss": 1.57,
+   "loss": 2.06,
    "items": [
     {
      "player": "Josh Giddey",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.32,
+     "status": "Out",
+     "points": 0.81,
      "minutes": 28.3
     },
     {
@@ -241,13 +241,6 @@
      "minutes": 14.9
     },
     {
-     "player": "Stephen Curry",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 6
-    },
-    {
      "player": "Kristaps Porzingis",
      "position": "C",
      "status": "Out",
@@ -275,7 +268,7 @@
    "items": []
   },
   "11": {
-   "loss": 0.49,
+   "loss": 0.62,
    "items": [
     {
      "player": "Johnny Furphy",
@@ -288,7 +281,7 @@
      "player": "Quenton Jackson",
      "position": "G",
      "status": "Out",
-     "points": 0.49,
+     "points": 0.62,
      "minutes": 20.1
     },
     {
@@ -337,8 +330,15 @@
      "player": "Giannis Antetokounmpo",
      "position": "F",
      "status": "Out",
-     "points": 5.28,
-     "minutes": 32.1
+     "points": 5.19,
+     "minutes": 32.3
+    },
+    {
+     "player": "Klay Thompson",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.09,
+     "minutes": 24.6
     }
    ]
   },
@@ -721,14 +721,21 @@
    ]
   },
   "29": {
-   "loss": 0.09,
+   "loss": 0.87,
    "items": [
     {
-     "player": "Ty Jerome",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.09,
-     "minutes": 27.1
+     "player": "Cedric Coward",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.51,
+     "minutes": 29.2
+    },
+    {
+     "player": "Jerami Grant",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 12.5
     },
     {
      "player": "Scotty Pippen Jr.",
@@ -738,18 +745,18 @@
      "minutes": 0
     },
     {
+     "player": "Ty Jerome",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.36,
+     "minutes": 27.1
+    },
+    {
      "player": "Cameron Boozer",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 27.5
-    },
-    {
-     "player": "Jerami Grant",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 12.5
     },
     {
      "player": "GG Jackson",
@@ -768,15 +775,8 @@
    ]
   },
   "30": {
-   "loss": 0.86,
+   "loss": 0,
    "items": [
-    {
-     "player": "Coby White",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.86,
-     "minutes": 25.7
-    },
     {
      "player": "Kon Knueppel",
      "position": "G",
