@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-08T20:50:58.913Z",
+ "generatedAt": "2026-12-09T00:13:46.096Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -320,8 +320,23 @@
    ]
   },
   "13": {
-   "loss": 0,
-   "items": []
+   "loss": 0.43,
+   "items": [
+    {
+     "player": "Luka Doncic",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.33,
+     "minutes": 37.1
+    },
+    {
+     "player": "Austin Reaves",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.1,
+     "minutes": 38
+    }
+   ]
   },
   "14": {
    "loss": 5.28,
