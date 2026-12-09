@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-09T15:34:45.272Z",
+ "generatedAt": "2026-12-09T21:41:11.635Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -73,21 +73,14 @@
    ]
   },
   "4": {
-   "loss": 1.85,
+   "loss": 0.09,
    "items": [
     {
      "player": "Josh Giddey",
      "position": "G",
-     "status": "Out",
-     "points": 0.9,
+     "status": "Day-To-Day",
+     "points": 0.09,
      "minutes": 28.6
-    },
-    {
-     "player": "Norman Powell",
-     "position": "G",
-     "status": "Out",
-     "points": 0.95,
-     "minutes": 30.7
     },
     {
      "player": "Caleb Wilson",
@@ -339,21 +332,21 @@
    ]
   },
   "14": {
-   "loss": 5.28,
+   "loss": 2.45,
    "items": [
-    {
-     "player": "Giannis Antetokounmpo",
-     "position": "F",
-     "status": "Out",
-     "points": 5.19,
-     "minutes": 32.3
-    },
     {
      "player": "Klay Thompson",
      "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.09,
+     "status": "Questionable",
+     "points": 0.37,
      "minutes": 24.6
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "position": "F",
+     "status": "Questionable",
+     "points": 2.08,
+     "minutes": 32.3
     }
    ]
   },
@@ -432,18 +425,18 @@
    "loss": 0.13,
    "items": [
     {
-     "player": "OG Anunoby",
-     "position": "F",
-     "status": "Day-To-Day",
-     "points": 0.13,
-     "minutes": 35.2
-    },
-    {
      "player": "Jordan Clarkson",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 7.5
+    },
+    {
+     "player": "OG Anunoby",
+     "position": "F",
+     "status": "Day-To-Day",
+     "points": 0.13,
+     "minutes": 35.2
     }
    ]
   },
@@ -484,18 +477,18 @@
    "loss": 2.23,
    "items": [
     {
-     "player": "Dean Wade",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 28.7
-    },
-    {
      "player": "Jaylen Brown",
      "position": "G",
      "status": "Out",
      "points": 2.23,
      "minutes": 26.3
+    },
+    {
+     "player": "Dean Wade",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 28.7
     },
     {
      "player": "Ariel Hukporti",
@@ -509,13 +502,6 @@
   "21": {
    "loss": 0,
    "items": [
-    {
-     "player": "Dejounte Murray",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
     {
      "player": "Mark Williams",
      "position": "C",
@@ -727,6 +713,13 @@
    "loss": 0,
    "items": [
     {
+     "player": "Kawhi Leonard",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "RJ Barrett",
      "position": "F",
      "status": "Out",
@@ -739,13 +732,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 10.7
-    },
-    {
-     "player": "Kawhi Leonard",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     }
    ]
   },
