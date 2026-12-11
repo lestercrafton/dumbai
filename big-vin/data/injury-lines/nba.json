@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-11T06:42:31.956Z",
+ "generatedAt": "2026-12-11T22:23:25.657Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -12,6 +12,13 @@
   "1": {
    "loss": 0,
    "items": [
+    {
+     "player": "Mouhamed Gueye",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Luguentz Dort",
      "position": "G",
@@ -32,13 +39,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 30
-    },
-    {
-     "player": "Mouhamed Gueye",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Henri Veesaar",
@@ -85,21 +85,14 @@
    ]
   },
   "5": {
-   "loss": 0.47,
+   "loss": 0.19,
    "items": [
     {
      "player": "Meleek Thomas",
      "position": "G",
-     "status": "Out",
-     "points": 0.47,
+     "status": "Questionable",
+     "points": 0.19,
      "minutes": 21.9
-    },
-    {
-     "player": "Craig Porter Jr.",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 7.6
     },
     {
      "player": "Norchad Omier",
@@ -159,6 +152,13 @@
    "loss": 1.71,
    "items": [
     {
+     "player": "Jalen Duren",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Paul Reed",
      "position": "F",
      "status": "Out",
@@ -180,13 +180,6 @@
      "minutes": 34.5
     },
     {
-     "player": "Jalen Duren",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
      "player": "Taurean Prince",
      "position": "F",
      "status": "Out",
@@ -196,14 +189,14 @@
    ]
   },
   "9": {
-   "loss": 0,
+   "loss": 0.45,
    "items": [
     {
-     "player": "Draymond Green",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 25.5
+     "player": "Charles Bassey",
+     "position": "C",
+     "status": "Questionable",
+     "points": 0.45,
+     "minutes": 21.8
     },
     {
      "player": "Moses Moody",
@@ -290,18 +283,26 @@
    ]
   },
   "14": {
-   "loss": 0,
-   "items": []
-  },
-  "15": {
-   "loss": 0.54,
+   "loss": 0.1,
    "items": [
     {
-     "player": "Gary Trent Jr.",
+     "player": "Pelle Larsson",
      "position": "G",
+     "status": "Doubtful",
+     "points": 0.1,
+     "minutes": 25.7
+    }
+   ]
+  },
+  "15": {
+   "loss": 0.63,
+   "items": [
+    {
+     "player": "Kyle Kuzma",
+     "position": "F",
      "status": "Out",
-     "points": 0,
-     "minutes": 10.7
+     "points": 0.09,
+     "minutes": 28
     },
     {
      "player": "Myles Turner",
@@ -372,14 +373,14 @@
    ]
   },
   "18": {
-   "loss": 1.57,
+   "loss": 0.63,
    "items": [
     {
-     "player": "OG Anunoby",
-     "position": "F",
+     "player": "Miles McBride",
+     "position": "G",
      "status": "Out",
-     "points": 1.57,
-     "minutes": 35
+     "points": 0,
+     "minutes": 17.9
     },
     {
      "player": "Jordan Clarkson",
@@ -387,6 +388,13 @@
      "status": "Out",
      "points": 0,
      "minutes": 7
+    },
+    {
+     "player": "OG Anunoby",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.63,
+     "minutes": 35
     }
    ]
   },
@@ -521,8 +529,22 @@
    ]
   },
   "24": {
-   "loss": 4.08,
+   "loss": 1.33,
    "items": [
+    {
+     "player": "Dylan Harper",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.24,
+     "minutes": 25
+    },
+    {
+     "player": "Victor Wembanyama",
+     "position": "F",
+     "status": "Day-To-Day",
+     "points": 0.67,
+     "minutes": 34
+    },
     {
      "player": "Luke Kornet",
      "position": "C",
@@ -536,20 +558,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Dylan Harper",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.96,
-     "minutes": 25
-    },
-    {
-     "player": "Victor Wembanyama",
-     "position": "F",
-     "status": "Questionable",
-     "points": 2.7,
-     "minutes": 34
     },
     {
      "player": "Keldon Johnson",
@@ -679,13 +687,13 @@
    ]
   },
   "29": {
-   "loss": 0.9,
+   "loss": 0.94,
    "items": [
     {
      "player": "Ty Jerome",
      "position": "G",
      "status": "Out",
-     "points": 0.9,
+     "points": 0.94,
      "minutes": 27.1
     },
     {
