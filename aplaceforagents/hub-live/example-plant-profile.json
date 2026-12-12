@@ -1,0 +1,14 @@
+{
+  "device_id": 2,
+  "inverter": { "rated_ac_kw": 12, "export_limited": false },
+  "utility": { "name": "Chickasaw Electric Cooperative", "export_allowed": true, "max_export_kw": "none", "grid_charge_allowed": true, "export_of_grid_energy_allowed": true, "blackout_windows": "none" },
+  "site": { "timezone": "America/Chicago", "service_amps": 200, "service_volts": 240, "transformer_kva": 25, "transformer_kva_source": "owner", "meters_on_transformer": 1, "other_der_kw": 0 },
+  "limits": {
+    "inverter_ac": { "kw_per_unit": 12, "count": 1, "model": "EG4 18KPV", "unit": "kW", "source": "EG4 portal powerRatingText \"12kW\" (one inverter on the account); EG4 18KPV spec: 12 kW rated continuous AC output" },
+    "service": { "amps": 200, "volts": 240, "unit": "A", "source": "operator statement, 2026-12-05 (\"200 amp 240\")" },
+    "transformer": { "kva": 25, "meters_on_transformer": 1, "power_factor": 1.0, "source": "operator statement, 2026-12-05 (\"Transformer 25kva. I'm the only meter\"); pf 1.0 assumed so kVA reads as kW" },
+    "utility": { "kw": "none", "windows": [], "source": "none - operator statement, 2026-12-05 (no utility-imposed caps)" },
+    "grid_congestion": []
+  },
+  "notes": "Utility terms recorded from the operator statement that there are no utility-imposed caps: export allowed, no export cap, grid charging allowed, grid energy may be exported, no blackout hours. Other DER on the transformer 0 because this is the only meter on it. Solar array size not recorded; total site output is bounded by the 12 kW system AC rating (a cap input)."
+}
