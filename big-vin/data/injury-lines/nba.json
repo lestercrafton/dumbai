@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-13T05:16:11.367Z",
+ "generatedAt": "2026-12-13T20:20:38.395Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -10,14 +10,14 @@
  ],
  "teams": {
   "1": {
-   "loss": 2.04,
+   "loss": 0.31,
    "items": [
     {
      "player": "Jalen Johnson",
      "position": "F",
-     "status": "Out",
-     "points": 2.04,
-     "minutes": 34.2
+     "status": "Day-To-Day",
+     "points": 0.21,
+     "minutes": 31.6
     },
     {
      "player": "Mouhamed Gueye",
@@ -30,8 +30,8 @@
      "player": "Luguentz Dort",
      "position": "G",
      "status": "Out",
-     "points": 0,
-     "minutes": 24.4
+     "points": 0.1,
+     "minutes": 25.3
     },
     {
      "player": "Asa Newell",
@@ -45,7 +45,7 @@
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 30
+     "minutes": 0
     },
     {
      "player": "Henri Veesaar",
@@ -57,21 +57,28 @@
    ]
   },
   "2": {
-   "loss": 0.3,
+   "loss": 0.76,
    "items": [
-    {
-     "player": "Paul George",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.12,
-     "minutes": 32.9
-    },
     {
      "player": "Neemias Queta",
      "position": "C",
-     "status": "Questionable",
-     "points": 0.18,
+     "status": "Out",
+     "points": 0.46,
      "minutes": 25.2
+    },
+    {
+     "player": "Paul George",
+     "position": "F",
+     "status": "Out",
+     "points": 0.3,
+     "minutes": 32.9
+    },
+    {
+     "player": "Payton Pritchard",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 29.8
     }
    ]
   },
@@ -97,6 +104,13 @@
   "4": {
    "loss": 0.01,
    "items": [
+    {
+     "player": "Leonard Miller",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 9.3
+    },
     {
      "player": "Norman Powell",
      "position": "G",
@@ -257,6 +271,13 @@
   "11": {
    "loss": 1.8,
    "items": [
+    {
+     "player": "Johnny Furphy",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Tyrese Haliburton",
      "position": "G",
@@ -449,13 +470,13 @@
    ]
   },
   "19": {
-   "loss": 3.14,
+   "loss": 0.31,
    "items": [
     {
      "player": "Franz Wagner",
      "position": "F",
-     "status": "Out",
-     "points": 3.14,
+     "status": "Day-To-Day",
+     "points": 0.31,
      "minutes": 33.9
     },
     {
@@ -541,20 +562,20 @@
    ]
   },
   "22": {
-   "loss": 3.03,
+   "loss": 2.35,
    "items": [
     {
      "player": "Damian Lillard",
      "position": "G",
      "status": "Out",
-     "points": 2.22,
-     "minutes": 32.8
+     "points": 1.92,
+     "minutes": 32
     },
     {
      "player": "Jrue Holiday",
      "position": "G",
      "status": "Out",
-     "points": 0.81,
+     "points": 0.43,
      "minutes": 30.9
     },
     {
@@ -633,8 +654,15 @@
    ]
   },
   "25": {
-   "loss": 0,
+   "loss": 0.1,
    "items": [
+    {
+     "player": "Isaiah Hartenstein",
+     "position": "C",
+     "status": "Out",
+     "points": 0.1,
+     "minutes": 28.9
+    },
     {
      "player": "Jalen Williams",
      "position": "G",
@@ -711,13 +739,13 @@
    ]
   },
   "28": {
-   "loss": 0.3,
+   "loss": 0.75,
    "items": [
     {
      "player": "Collin Murray-Boyles",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.3,
+     "status": "Out",
+     "points": 0.75,
      "minutes": 22.3
     },
     {
