@@ -1,6 +1,6 @@
 {
  "schema": "gap-watch-v1",
- "generatedAt": "2026-12-14T01:10:53.180Z",
+ "generatedAt": "2026-12-14T19:43:47.642Z",
  "llm": "subq-savant-1.4",
  "thresholds": {
   "nba": 2.5,
@@ -12,443 +12,245 @@
   "mlb": 0.5
  },
  "sourcesStatus": {
-  "espn_injuries_nba": 96,
-  "espn_injuries_cbb": 0,
   "espn_injuries_nfl": 800,
-  "espn_injuries_nhl": 110,
-  "espn_full_stories": 201,
-  "espn_team_news": 22,
-  "google_news_rss": 22,
-  "full_articles_read": 59,
-  "reddit_or_blog_headlines": 166
+  "espn_injuries_nhl": 89,
+  "espn_full_stories": 120,
+  "espn_team_news": 10,
+  "google_news_rss": 10,
+  "full_articles_read": 62,
+  "reddit_or_blog_headlines": 109
  },
- "costUsd": 0.05083,
+ "costUsd": 0.03414,
  "games": [
-  {
-   "sport": "nba",
-   "gameId": "401910100",
-   "away": "Detroit Pistons",
-   "home": "Indiana Pacers",
-   "startTime": "2026-12-13T22:00:00.000Z",
-   "gap": -7.31,
-   "threshold": 2.5,
-   "modelFairHomeSpread": 4.81,
-   "marketHomeSpread": -2.5,
-   "modelLeans": "Detroit Pistons",
-   "dossierChars": 155854,
-   "sourceCount": 86,
-   "checkedAt": "2026-12-14T01:12:12.389Z",
-   "dossierHash": "31308167",
-   "promptTokens": 38880,
-   "completionTokens": 3136,
-   "costUsd": 0.00546,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "Haliburton is confirmed OUT (S1,S13,S18), which helps Detroit, opposite the market's Indiana lean. No dossier item pushes toward Indiana; Detroit's stars are already listed (though valued 0). Likely model error/misvaluation, not missing news.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nba/player/_/id/4396993/tyrese-haliburton",
-      "label": "Tyrese Haliburton injury note"
-     },
-     {
-      "url": "https://sports.yahoo.com/nba/articles/pacers-rick-carlisle-reveals-tyrese-003927191.html",
-      "label": "Yahoo Sports: Pacers’ Rick Carlisle Reveals Tyrese Haliburton Injury Update - Yahoo Sports"
-     },
-     {
-      "url": "https://sports.yahoo.com/nba/articles/detroit-pistons-vs-indiana-pacers-211016622.html",
-      "label": "Yahoo Sports: Detroit Pistons Vs. Indiana Pacers Injury Report: Haliburton Out - Yahoo Sports"
-     }
-    ],
-    "confidence": 0.42
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401920729",
-   "away": "Western Illinois Leathernecks",
-   "home": "Iowa Hawkeyes",
-   "startTime": "2026-12-13T23:00:00.000Z",
-   "gap": 3.97,
-   "threshold": 3.5,
-   "modelFairHomeSpread": -35.47,
-   "marketHomeSpread": -31.5,
-   "modelLeans": "Iowa Hawkeyes",
-   "dossierChars": 29663,
-   "sourceCount": 70,
-   "checkedAt": "2026-12-14T01:13:16.811Z",
-   "dossierHash": "227185934",
-   "promptTokens": 9230,
-   "completionTokens": 672,
-   "costUsd": 0.00126,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No injury, lineup, coach, travel or weather item explains why the market sits 4 pts lower on Iowa than the model. Injury table is empty; several dossier items are Iowa women's games or a post-game recap, not relevant.",
-    "sources": [],
-    "confidence": 0.5
-   }
-  },
-  {
-   "sport": "nfl",
-   "gameId": "401873121",
-   "away": "New York Giants",
-   "home": "Seattle Seahawks",
-   "startTime": "2026-12-13T21:25:00.000Z",
-   "gap": -3.79,
-   "threshold": 2,
-   "modelFairHomeSpread": -5.71,
-   "marketHomeSpread": -7,
-   "modelLeans": "New York Giants",
-   "dossierChars": 215482,
-   "sourceCount": 129,
-   "checkedAt": "2026-12-14T01:13:41.473Z",
-   "dossierHash": "2576073625",
-   "promptTokens": 52736,
-   "completionTokens": 4778,
-   "costUsd": 0.00766,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Malik Nabers is absent from the model injury table; S89/S117 report a heel injury, missed Friday practice and uncertain availability. A limited star WR materially favors Seattle, matching the market's side.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nfl/player/_/id/4595348/malik-nabers",
-      "label": "Malik Nabers injury note"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFl3ZHFHd1Q2N2ZyQVBram5xS3RGWEs2OUxram9Hemh2cjgtNnRxNjFOVEgtUlFpaDVXdG9kWldyc3hLcmhWMkIwSzkwaUh3SXZNR05aQThxOFpzaElocF96OWZtSTQyVHR4SlpQbEVJQjJnbllaMVg1SmFZUFBDUEltWExJSDZYb0wtM1ZKRDFWMFROV1RRVVZ0YnJ3cXEwS2szaFBVMWc?oc=5",
-      "label": "A to Z Sports: John Harbaugh delivers injury update on Malik Nabers and 3 other Giants ahead of massive Seahawks matchup - A to Z Sports"
-     }
-    ],
-    "confidence": 0.55
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401927376",
-   "away": "North Dakota State Bison",
-   "home": "Illinois State Redbirds",
-   "startTime": "2026-12-13T22:00:00.000Z",
-   "gap": -3.6,
-   "threshold": 3.5,
-   "modelFairHomeSpread": -9.9,
-   "marketHomeSpread": -13.5,
-   "modelLeans": "North Dakota State Bison",
-   "dossierChars": 17733,
-   "sourceCount": 64,
-   "checkedAt": "2026-12-14T01:15:58.528Z",
-   "dossierHash": "916118594",
-   "promptTokens": 5924,
-   "completionTokens": 608,
-   "costUsd": 0.0009,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No injury, suspension, lineup, coach, travel, weather, or motivation news in the dossier; both injury tables are empty. Pregame line was already Redbirds -12.5 (S2), with nothing material explaining the market's extra lean over the model.",
-    "sources": [
-     {
-      "url": "http://www.espn.com/ncb/preview?gameId=401927376",
-      "label": "ESPN story: North Dakota State visits Illinois State after Walker's 23-point performance"
-     }
-    ],
-    "confidence": 0.72
-   }
-  },
-  {
-   "sport": "nfl",
-   "gameId": "401873118",
-   "away": "Los Angeles Chargers",
-   "home": "Las Vegas Raiders",
-   "startTime": "2026-12-13T21:05:00.000Z",
-   "gap": 3.35,
-   "threshold": 2,
-   "modelFairHomeSpread": -6.35,
-   "marketHomeSpread": -3.5,
-   "modelLeans": "Las Vegas Raiders",
-   "dossierChars": 178987,
-   "sourceCount": 120,
-   "checkedAt": "2026-12-14T01:16:23.962Z",
-   "dossierHash": "444841140",
-   "promptTokens": 43698,
-   "completionTokens": 657,
-   "costUsd": 0.0047,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "coach_change"
-    ],
-    "reason": "Chargers fired OC Mike McDaniel (Dec 7) and promoted Shane Day, who restored Herbert's shotgun offense. The market likely already prices L.A.'s offensive upgrade, which the model appears to miss.",
-    "sources": [
-     {
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMlg5ODI3dFExZ1JPNTJsVVFaNlljdWRIdlhYMVRoelU4bW9MbDZUWElYVFRGR0ZfaEhvVUc2U1BWRndXY3VZdkhfdVlkOXE1N19DTUx5emFDQUlXQU5zX19RTEZJMVBSSGMzTTVGOV83MS1ZX3FxOC1JZk5GX0NCeA?oc=5",
-      "label": "Los Angeles Chargers: Why the Chargers Parted Ways With Mike McDaniel & Named Shane Day Interim Offensive Coordinator - Los Angeles Chargers"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNl9JLWdJMUtybmtCQ3VDY1RwQkFQQ3F4V0VyUW1BdTVzb25veW9WRHM1T0JiM3doSHpkMnR1MTlWeUFGT3Eybjk1RGEwaGR4ckhGS09LR3pqcXB1Y1ZXUVYxbDl0VDBHNDcxV2ZzSWtLV2ItT3o3LWR5d1JwQ2ZFODk0c0RCYW9MbERHTVlwYkZDaDl5TVM4WWlCN05sRWZlMXpGNWIxcTZ1dw?oc=5",
-      "label": "Los Angeles Times: Chargers fire offensive coordinator Mike McDaniel amid their worst season in decades - Los Angeles Times"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdVdKZlR2Rll1LTFYWkdFTzlvSmo2NTVGcWpaRU9jeW1EeWJucFNfaTJDSGNoYjBpM2wyYmZ6VW5kMTAtMWdxRzN6R2JfRTQ4ODhvRVkyU1dQWVBjNHJqazUwUmpIYmZhMkZWTVVFbW5PdGhtWTFfR2x0aDRWS3pocnFLZzdUV0RzcnB2VVkwaXlMZ0k?oc=5",
-      "label": "Los Angeles Chargers: How Chargers Interim OC Shane Day Plans to Help Justin Herbert in Final Month of Season - Los Angeles Chargers"
-     }
-    ],
-    "confidence": 0.55
-   }
-  },
   {
    "sport": "nfl",
    "gameId": "401873123",
    "away": "Pittsburgh Steelers",
    "home": "Jacksonville Jaguars",
    "startTime": "2026-12-15T01:15:00.000Z",
-   "gap": -2.57,
+   "gap": -2.07,
    "threshold": 2,
    "modelFairHomeSpread": -3.93,
    "marketHomeSpread": -6.5,
    "modelLeans": "Pittsburgh Steelers",
-   "dossierChars": 181123,
-   "sourceCount": 131,
-   "checkedAt": "2026-12-14T01:16:51.417Z",
-   "dossierHash": "1769844901",
-   "promptTokens": 44922,
-   "completionTokens": 1872,
-   "costUsd": 0.00543,
+   "dossierChars": 340695,
+   "sourceCount": 126,
+   "checkedAt": "2026-12-14T19:45:00.461Z",
+   "dossierHash": "2902863538",
+   "promptTokens": 81304,
+   "completionTokens": 3568,
+   "costUsd": 0.00991,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Steelers injury news absent from model table: Kent, Sawyer and Echols ruled out, Elliott on IR, Dowdle questionable (S70-S72,S74,S94), favoring Jaguars and matching market's move away from Pittsburgh.",
+    "reason": "Model's away injury table is empty, yet Pittsburgh has starting G Mason McCormick and S DeShon Elliott on IR, RB Rico Dowdle questionable and Sawyer/Echols out (S73,S92,S72,S111), all weakening the Steelers and pushing the line toward Jacksonville.",
     "sources": [
      {
-      "url": "https://www.espn.com/nfl/player/_/id/4608004/donte-kent",
-      "label": "Donte Kent injury note"
+      "url": "https://www.espn.com/nfl/player/_/id/4368304/mason-mccormick",
+      "label": "Mason McCormick injury note"
      },
      {
-      "url": "https://www.espn.com/nfl/player/_/id/4431590/jack-sawyer",
-      "label": "Jack Sawyer injury note"
-     },
-     {
-      "url": "https://www.espn.com/nfl/player/_/id/4567979/brandin-echols",
-      "label": "Brandin Echols injury note"
+      "url": "https://www.espn.com/nfl/player/_/id/3929846/deshon-elliott",
+      "label": "DeShon Elliott injury note"
      },
      {
       "url": "https://www.espn.com/nfl/player/_/id/4038815/rico-dowdle",
       "label": "Rico Dowdle injury note"
      },
      {
-      "url": "https://www.espn.com/nfl/player/_/id/3929846/deshon-elliott",
-      "label": "DeShon Elliott injury note"
+      "url": "https://sports.yahoo.com/nfl/articles/pittsburgh-steelers-rule-three-players-101745397.html",
+      "label": "Yahoo Sports: Pittsburgh Steelers rule out three players for Jaguars game, including former Ohio State star - Yahoo Sports"
+     }
+    ],
+    "confidence": 0.55
+   }
+  },
+  {
+   "sport": "nhl",
+   "gameId": "401892928",
+   "away": "Edmonton Oilers",
+   "home": "Montreal Canadiens",
+   "startTime": "2026-12-15T00:30:00.000Z",
+   "gap": -1.67,
+   "threshold": 0.75,
+   "modelFairHomeSpread": 0.17,
+   "marketHomeSpread": -1.5,
+   "modelLeans": "Edmonton Oilers",
+   "dossierChars": 162710,
+   "sourceCount": 86,
+   "checkedAt": "2026-12-14T19:46:02.078Z",
+   "dossierHash": "2468514228",
+   "promptTokens": 42167,
+   "completionTokens": 2994,
+   "costUsd": 0.00571,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No recent, material, directionally consistent item explains Montreal being -1.5: Montreal's injury/news items mostly hurt it, Edmonton's injuries are not shown to be worth 1.7 pts, and home/road splits point toward Edmonton.",
+    "sources": [],
+    "confidence": 0.65
+   }
+  },
+  {
+   "sport": "nhl",
+   "gameId": "401892927",
+   "away": "Florida Panthers",
+   "home": "Philadelphia Flyers",
+   "startTime": "2026-12-15T00:00:00.000Z",
+   "gap": 1.22,
+   "threshold": 0.75,
+   "modelFairHomeSpread": 0.28,
+   "marketHomeSpread": 1.5,
+   "modelLeans": "Philadelphia Flyers",
+   "dossierChars": 232456,
+   "sourceCount": 93,
+   "checkedAt": "2026-12-14T19:46:44.048Z",
+   "dossierHash": "3923093969",
+   "promptTokens": 58630,
+   "completionTokens": 1826,
+   "costUsd": 0.00675,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "Nothing outside the injury table explains Florida being favored: Tkachuk is out and Schmid starts, which if anything helps Philadelphia; the rest is team-form context already captured by ratings. Possible model edge or model error.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/4024854",
+      "label": "Matthew Tkachuk injury note"
+     },
+     {
+      "url": "https://floridahockeynow.com/florida-panthers-at-philadelphia-flyers-dec-14-2026-game-preview-no-tkachuk-how-to-watch-stream-odds-lines-starting-goalies/",
+      "label": "floridahockeynow.com (fan blog feed): No Matthew Tkachuk for Panthers at Flyers: How to Watch, Stream; Goalies, Lines, Odds"
      }
     ],
     "confidence": 0.62
    }
   },
   {
-   "sport": "nba",
-   "gameId": "401910102",
-   "away": "LA Clippers",
-   "home": "San Antonio Spurs",
-   "startTime": "2026-12-14T00:00:00.000Z",
-   "gap": 2.51,
-   "threshold": 2.5,
-   "modelFairHomeSpread": -10.01,
-   "marketHomeSpread": -7.5,
-   "modelLeans": "San Antonio Spurs",
-   "dossierChars": 95426,
-   "sourceCount": 87,
-   "checkedAt": "2026-12-14T01:17:27.760Z",
-   "dossierHash": "3335332245",
-   "promptTokens": 24019,
-   "completionTokens": 1697,
-   "costUsd": 0.00323,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Spurs' injury news exceeds the table's tiny values: Fox is out several weeks (S5), Harper was ruled out (S1) after questionable, and Keldon Johnson remains out (S3). This supports the market being lower on San Antonio.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nba/player/_/id/5037871/dylan-harper",
-      "label": "Dylan Harper injury note"
-     },
-     {
-      "url": "https://www.espn.com/nba/player/_/id/4395723/keldon-johnson",
-      "label": "Keldon Johnson injury note"
-     },
-     {
-      "url": "https://www.espn.com/nba/story/_/id/50773886/sourcesspurs-fox-hamstring-strain-miss-several-weeks",
-      "label": "ESPN story: Sources: Spurs' De'Aaron Fox to miss several weeks with hamstring strain"
-     }
-    ],
-    "confidence": 0.72
-   }
-  },
-  {
-   "sport": "nfl",
-   "gameId": "401873120",
-   "away": "Los Angeles Rams",
-   "home": "San Francisco 49ers",
-   "startTime": "2026-12-13T21:25:00.000Z",
-   "gap": -2.11,
-   "threshold": 2,
-   "modelFairHomeSpread": -2.39,
-   "marketHomeSpread": -4.5,
-   "modelLeans": "Los Angeles Rams",
-   "dossierChars": 186208,
-   "sourceCount": 118,
-   "checkedAt": "2026-12-14T01:18:18.109Z",
-   "dossierHash": "758075702",
-   "promptTokens": 45481,
-   "completionTokens": 248,
-   "costUsd": 0.00467,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Model's injury table omits Rams QB Matthew Stafford's UCL elbow sprain and top WR Puka Nacua's season-ending knee injury, plus Adams on IR; these hurt LA and push the line toward SF, matching the market's extra 2.1 pts.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nfl/story/_/id/50768782/rams-matthew-stafford-dealing-ucl-sprain-sources-say",
-      "label": "ESPN story: Sources: Rams QB Matthew Stafford dealing with UCL sprain"
-     },
-     {
-      "url": "https://www.espn.com/nfl/player/_/id/16800/davante-adams",
-      "label": "Davante Adams injury note"
-     },
-     {
-      "url": "http://www.espn.com/nfl/recap?gameId=401873120",
-      "label": "ESPN story: The 49ers clinch the NFC West with a 27-12 victory over the Rams"
-     }
-    ],
-    "confidence": 0.72
-   }
-  },
-  {
    "sport": "nhl",
-   "gameId": "401892924",
-   "away": "Anaheim Ducks",
-   "home": "Toronto Maple Leafs",
-   "startTime": "2026-12-14T00:00:00.000Z",
-   "gap": -1.65,
+   "gameId": "401892926",
+   "away": "Buffalo Sabres",
+   "home": "Ottawa Senators",
+   "startTime": "2026-12-14T19:00:00.000Z",
+   "gap": -1.12,
    "threshold": 0.75,
-   "modelFairHomeSpread": 0.15,
+   "modelFairHomeSpread": -0.38,
    "marketHomeSpread": -1.5,
-   "modelLeans": "Anaheim Ducks",
-   "dossierChars": 197514,
-   "sourceCount": 90,
-   "checkedAt": "2026-12-14T01:18:30.988Z",
-   "dossierHash": "2045998155",
-   "promptTokens": 49055,
-   "completionTokens": 3065,
-   "costUsd": 0.00644,
+   "modelLeans": "Buffalo Sabres",
+   "dossierChars": 170204,
+   "sourceCount": 82,
+   "checkedAt": "2026-12-14T19:47:08.792Z",
+   "dossierHash": "3546369216",
+   "promptTokens": 42322,
+   "completionTokens": 3360,
+   "costUsd": 0.00591,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "key_injury",
      "lineup_change"
     ],
-    "reason": "Ducks' Troy Terry is out (lower body), and Toronto has star rookie Gavin McKenna back; both are recent, material lineup/injury tilts toward the Leafs that the model does not adjust for.",
+    "reason": "Buffalo sent top-six C Ryan McLeod to NYR for D Braden Schneider just before this game; multiple trade grades called it lopsided against Buffalo. That lineup downgrade pushes the line toward Ottawa, matching the market.",
     "sources": [
      {
-      "url": "https://www.espn.com/nhl/player/_/id/3942905",
-      "label": "Troy Terry injury note"
+      "url": "https://www.espn.com/nhl/story/_/id/50748500/sabres-rangers-trade-braden-schneider-ryan-mcleod",
+      "label": "ESPN story: Sabres trade Ryan McLeod to Rangers, get back Braden Schneider"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNamcwdFFYR1U5MkVhak9ybGRnN3ctSFNqQ0RjWUV1eWI4c3ROWUdvVHN6N05qU3E3UzV5YjlNQmgxbkRqRlFtZUREUzVSSjNMZG0tZ01sRVJHUlQwSDloVjBYdWhjSUMxZmdUak5aanhESi1DMzVKTWVDV1BnQ0tBVkV5b1NjM0tVQXBBSmtXalB0MkVp?oc=5",
-      "label": "Yahoo Sports: Ducks make disappointing Troy Terry injury announcement - Yahoo Sports"
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdFpSaVItVnUyZ01MYlNOZkNkcWtZT29uWWZwX0RqWlFkOHUtby14M0VVN3pweEMxUWhydE1wcjlJbV9DUjdfUHpBbDBCYU1pelhXSkd4SHVUQnhSQ1JQcmFuM2otTkdVUjJTTUI3WlpKM1F2Z09EM09TTVRBTUtVc3pkR3l1RzN6SXRZODhWNS05NDhWYjh6V2FSc3lZcUVD?oc=5",
+      "label": "Reddit: [The Athletic] NHL trade grades: Sabres on wrong end of lopsided McLeod-Schneider deal with Rangers - Reddit"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcTNJX25MU3kxZENtT3hBbFkzd3BUNmplSjZSaDdkcUo1cHhqcTFvVW02TV9INS1fQ2lZdkJtTWVldlEyZnlhWWFSeWNIN3ZzTDU5cW55U0FmM2NqTDBVWWhsME5rcU1XRE5xaXYtcHZTZEM1RzJlbWhrYU9mMTAtc252N09HeHYzWUNvLVZ6NA?oc=5",
-      "label": "NHL.com: McKenna back for Maple Leafs against Golden Knights - NHL.com"
-     },
-     {
-      "url": "http://www.espn.com/nhl/recap?gameId=401892914",
-      "label": "ESPN story: Tavares scores at 3:51 of OT, Maple Leafs beat Golden Knights 4-3"
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdnpXT0NEQUxNUnRvamxHYWJTdG9fN0xiQi01bGs1LXBRbGhuUExxcDRyXzJzVE5UR2N4NlFqV0stbk5jSklMREhzRWpDdFZVZm5jWnlIUHRYOUo0U0pndTdHOGxjY3RabDJ2UnVUUXRqVU5IdDFVSGNxWFBGd1V0REw3cnRwUnVRLVRYeGRJZmxYSnJKUzZDcTBFQUFsM3h5bUhr?oc=5",
+      "label": "The New York Times: NHL trade grades: Sabres on wrong end of lopsided McLeod-Schneider deal with Rangers - The New York Times"
      }
     ],
-    "confidence": 0.6
+    "confidence": 0.62
    }
   },
   {
    "sport": "nhl",
-   "gameId": "401892925",
-   "away": "Tampa Bay Lightning",
-   "home": "St. Louis Blues",
-   "startTime": "2026-12-14T01:00:00.000Z",
-   "gap": 1.39,
+   "gameId": "401892930",
+   "away": "Vancouver Canucks",
+   "home": "San Jose Sharks",
+   "startTime": "2026-12-15T03:00:00.000Z",
+   "gap": -0.91,
    "threshold": 0.75,
-   "modelFairHomeSpread": 0.11,
-   "marketHomeSpread": 1.5,
-   "modelLeans": "St. Louis Blues",
-   "dossierChars": 186032,
-   "sourceCount": 85,
-   "checkedAt": "2026-12-14T01:20:10.564Z",
-   "dossierHash": "1543195843",
-   "promptTokens": 46640,
-   "completionTokens": 1377,
-   "costUsd": 0.00535,
+   "modelFairHomeSpread": -0.59,
+   "marketHomeSpread": -1.5,
+   "modelLeans": "Vancouver Canucks",
+   "dossierChars": 208044,
+   "sourceCount": 95,
+   "checkedAt": "2026-12-14T19:48:16.914Z",
+   "dossierHash": "2329027058",
+   "promptTokens": 52503,
+   "completionTokens": 1191,
+   "costUsd": 0.00585,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Robert Thomas, Blues' captain and leading scorer, is day-to-day/out with a lower-body injury (S5, S41, S42) - a star absence a model with no injury adjustment can't price. It pushes the line toward Tampa Bay, where the market sits.",
+    "reason": "Market prices Vancouver's key injuries the model can't (no injury adjustment): No. 1 goalie Thatcher Demko out (hip), plus Chytil, Buium, DeBrusk on IR. These hurt Vancouver and push the line toward San Jose, matching the market's -1.5 vs model -0.6.",
     "sources": [
      {
-      "url": "http://www.espn.com/nhl/preview?gameId=401892925",
-      "label": "ESPN story: Lightning head into matchup against the Blues on losing streak"
+      "url": "http://www.espn.com/nhl/preview?gameId=401892930",
+      "label": "ESPN story: Sharks bring home winning streak into matchup with the Canucks"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQ3JfZVlpdGlEY1ZKckp3a3BFcWdoQS1zSkFXQ28yeVRvYldBTDI2UXJnN1NBclJ1Rkw0TkFhelZBTnczWFU0VWFQcldrTGZ5TVg1RXlDMzhaNU9LUHpDRmQ0SWJzbVdKMEFGV29UeWkyaTcwbDY0b0V3ZllBVW40d09Kd205dW1Ra1Y2LURFZFgwbTAz?oc=5",
-      "label": "Sportsnet.ca: Blues' Thomas exits vs. Mammoth with lower-body injury - Sportsnet.ca"
+      "url": "https://www.espn.com/nhl/player/_/id/3900240",
+      "label": "Jake DeBrusk injury note"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNN2plOVoyYWRLZlJ0YTFYMmxGOHFwTXp2UjlWZ0FZdnJPdVhPaXlySTZBRTFySF9oelc3eVJBZHREUGJDN21mcE1QdE44aGp4S0lSdk5PMG41bDJfc2ZueGdnVVFNdmstYWE3bm5lMm82QjlKTU10c2lpbGE4X1ZfQmJ2TEoyQzNMdG9zUnR6RHdfbC1oRHNJVXBQZjhmS0JvQnMwbw?oc=5",
-      "label": "Reddit: Robert Thomas sustained a lower-body injury and will not return to tonight's game - Reddit"
+      "url": "https://www.espn.com/nhl/player/_/id/5206642",
+      "label": "Zeev Buium injury note"
      }
     ],
-    "confidence": 0.5
-   }
-  },
-  {
-   "sport": "nhl",
-   "gameId": "401892923",
-   "away": "Columbus Blue Jackets",
-   "home": "New York Rangers",
-   "startTime": "2026-12-13T23:00:00.000Z",
-   "gap": -1.26,
-   "threshold": 0.75,
-   "modelFairHomeSpread": -0.24,
-   "marketHomeSpread": -1.5,
-   "modelLeans": "Columbus Blue Jackets",
-   "dossierChars": 204013,
-   "sourceCount": 89,
-   "checkedAt": "2026-12-14T01:20:49.471Z",
-   "dossierHash": "231614535",
-   "promptTokens": 51526,
-   "completionTokens": 1176,
-   "costUsd": 0.00574,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "travel_rest"
-    ],
-    "reason": "S10 flags fatigue for the Blue Jackets, who played Saturday in Columbus then traveled to NY; the Rangers last played Friday. That rest edge favors the home Rangers, matching the market's -1.5 vs the model's -0.2.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nhl/story/_/id/50761305/nhl-2026-27-tonight-games-schedule-matchups-stats-top-players-betting",
-      "label": "ESPN story: NHL Tonight: What to watch in each of Sunday's four games"
-     }
-    ],
-    "confidence": 0.72
+    "confidence": 0.55
    }
   }
  ],
- "skipped": []
+ "skipped": [
+  {
+   "sport": "cfb",
+   "date": "2026-12-16",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "nba",
+   "date": "2026-12-14",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "nba",
+   "date": "2026-12-15",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "nba",
+   "date": "2026-12-16",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "wnba",
+   "date": "2026-12-14",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "wnba",
+   "date": "2026-12-16",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "cbb",
+   "date": "2026-12-14",
+   "why": "slate unavailable: HTTP 503"
+  },
+  {
+   "sport": "cbb",
+   "date": "2026-12-16",
+   "why": "slate unavailable: HTTP 503"
+  }
+ ]
 }
