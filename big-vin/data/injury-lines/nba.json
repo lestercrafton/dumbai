@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-16T21:47:06.749Z",
+ "generatedAt": "2026-12-16T22:47:40.443Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -107,6 +107,13 @@
   "6": {
    "loss": 1.08,
    "items": [
+    {
+     "player": "Tobi Lawal",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Jett Howard",
      "position": "G",
@@ -249,21 +256,21 @@
    ]
   },
   "11": {
-   "loss": 1.5,
+   "loss": 0.53,
    "items": [
+    {
+     "player": "Tyrese Haliburton",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.32,
+     "minutes": 21
+    },
     {
      "player": "Johnny Furphy",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Tyrese Haliburton",
-     "position": "G",
-     "status": "Questionable",
-     "points": 1.29,
-     "minutes": 21
     },
     {
      "player": "Quenton Jackson",
@@ -506,18 +513,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Labaron Philon Jr.",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 10
-    },
-    {
      "player": "Jaylen Brown",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 23
+    },
+    {
+     "player": "Dean Wade",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 27
     },
     {
      "player": "Ariel Hukporti",
@@ -565,13 +572,6 @@
    "loss": 0.21,
    "items": [
     {
-     "player": "Damian Lillard",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 31.5
-    },
-    {
      "player": "Yang Hansen",
      "position": "C",
      "status": "Out",
@@ -584,6 +584,13 @@
      "status": "Out",
      "points": 0.21,
      "minutes": 30.8
+    },
+    {
+     "player": "Damian Lillard",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 31.5
     },
     {
      "player": "Vit Krejci",
