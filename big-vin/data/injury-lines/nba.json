@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-16T14:52:16.063Z",
+ "generatedAt": "2026-12-16T15:45:15.021Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -211,8 +211,15 @@
    ]
   },
   "9": {
-   "loss": 0,
+   "loss": 2.14,
    "items": [
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Questionable",
+     "points": 2.14,
+     "minutes": 30.3
+    },
     {
      "player": "Moses Moody",
      "position": "G",
@@ -341,6 +348,13 @@
   "15": {
    "loss": 1.8,
    "items": [
+    {
+     "player": "Kasparas Jakucionis",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 7.7
+    },
     {
      "player": "Jaime Jaquez Jr.",
      "position": "F",
@@ -611,18 +625,18 @@
    "loss": 1.87,
    "items": [
     {
-     "player": "Dylan Harper",
-     "position": "G",
-     "status": "Out",
-     "points": 1.83,
-     "minutes": 26.2
-    },
-    {
      "player": "Luke Kornet",
      "position": "C",
      "status": "Out",
      "points": 0,
      "minutes": 13.7
+    },
+    {
+     "player": "Dylan Harper",
+     "position": "G",
+     "status": "Out",
+     "points": 1.83,
+     "minutes": 26.2
     },
     {
      "player": "Jayden Quaintance",
