@@ -78,18 +78,35 @@ test('renderer retries when a successful response body times out while being rea
  }finally{globalThis.fetch=realFetch;if(prev===undefined)delete process.env.BV_RENDER_TOKEN_FILE;else process.env.BV_RENDER_TOKEN_FILE=prev;}
 });
 
-test('renderer still stops at once on a rejected renderer authorization',async()=>{
+test('renderer retries a rejected identity token with a new one, but stops at once on other 4xx',async()=>{
  const {Remote}=await import('./render-read-cache.mjs');
  const realFetch=globalThis.fetch;
- let calls=0;
- globalThis.fetch=async()=>{calls++;return {ok:false,status:401,json:async()=>({}),text:async()=>'{"error":"Renderer authorization required."}'};};
  const file=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'bv-render-token-')),'token');
  fs.writeFileSync(file,'test-token');
  const prev=process.env.BV_RENDER_TOKEN_FILE;process.env.BV_RENDER_TOKEN_FILE=file;
+ const waits=[];const sleep=async ms=>{waits.push(ms);};
  try{
-  const remote=new Remote('https://example.invalid');
-  await assert.rejects(remote.get({op:'rows'}),/GET rows failed: 401/);
+  // One intermittent 401, then the same request succeeds.
+  let calls=0;
+  globalThis.fetch=async()=>{calls++;if(calls===1)return {ok:false,status:401,json:async()=>({}),text:async()=>'{"error":"Renderer authorization required."}'};return {ok:true,status:200,json:async()=>([{__rowid:1}]),text:async()=>''};};
+  assert.deepEqual(await new Remote('https://example.invalid',{sleep}).get({op:'rows'}),[{__rowid:1}]);
+  assert.equal(calls,2);assert.deepEqual(waits,[2000]);
+  // A 401 that never clears still fails after the bounded retries.
+  calls=0;globalThis.fetch=async()=>{calls++;return {ok:false,status:401,json:async()=>({}),text:async()=>'{"error":"Renderer authorization required."}'};};
+  await assert.rejects(new Remote('https://example.invalid',{sleep}).get({op:'rows'}),/GET rows failed: 401/);
+  assert.equal(calls,4);
+  // Other client errors are final at once.
+  calls=0;globalThis.fetch=async()=>{calls++;return {ok:false,status:400,json:async()=>({}),text:async()=>'{"error":"Choose op"}'};};
+  await assert.rejects(new Remote('https://example.invalid',{sleep}).get({op:'rows'}),/GET rows failed: 400/);
   assert.equal(calls,1);
  }finally{globalThis.fetch=realFetch;if(prev===undefined)delete process.env.BV_RENDER_TOKEN_FILE;else process.env.BV_RENDER_TOKEN_FILE=prev;}
+});
+
+test('keys without a renderer (bankroll reads) are left live instead of failing',async()=>{
+ const {renderable}=await import('./render-read-cache.mjs');
+ assert.equal(renderable('api:/api/bankroll'),false);
+ assert.equal(renderable('api:/api/bankroll?archive=1&sport=cbb'),false);
+ assert.equal(renderable('api:/api/slate?sport=nba&date=2026-12-17&days=1'),true);
+ assert.equal(renderable('api:/api/learning'),true);
 });
 

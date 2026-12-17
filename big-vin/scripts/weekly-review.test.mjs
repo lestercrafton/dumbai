@@ -16,8 +16,11 @@ for(const apply of [false,true])test(`weekly review ${apply?'publishes with auth
 import fs from 'node:fs';
 const calls=[];
 const token='header.'+Buffer.from(JSON.stringify({exp:Date.now()/1000+300})).toString('base64url')+'.signature';
+let flaked=false;
 globalThis.fetch=async(url,options={})=>{
  const parsed=new URL(url),method=options.method||'GET';
+ // The first results read answers like the Site's "temporarily unavailable" 503.
+ if(parsed.pathname==='/api/results'&&!flaked){flaked=true;return{ok:false,status:503,json:async()=>({error:'Results are temporarily unavailable. Your saved forecasts are preserved.'})};}
  const authorization=options.headers?.Authorization??null;
  calls.push({path:parsed.pathname,method,authorization});fs.writeFileSync(process.env.WEEKLY_TEST_CAPTURE,JSON.stringify(calls));
  if(parsed.hostname==='token.actions.githubusercontent.com')return{ok:true,json:async()=>({value:token})};
@@ -38,7 +41,7 @@ globalThis.fetch=async(url,options={})=>{
  throw new Error('Unexpected request');
 };
 `);
-  const env={...process.env,HOME:root,GITHUB_ACTIONS:'true',WEEKLY_TEST_CAPTURE:capture};
+  const env={...process.env,HOME:root,GITHUB_ACTIONS:'true',WEEKLY_TEST_CAPTURE:capture,BIG_VIN_RETRY_BASE_MS:'0'};
   delete env.ACTIONS_ID_TOKEN_REQUEST_URL;delete env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
   if(apply){env.ACTIONS_ID_TOKEN_REQUEST_URL='https://token.actions.githubusercontent.com/request';env.ACTIONS_ID_TOKEN_REQUEST_TOKEN='fake-request-token';}
   const child=spawnSync(process.execPath,['--import',preload,fileURLToPath(new URL('./weekly-review.mjs',import.meta.url)),...(apply?['--apply']:[])],{env,encoding:'utf8',timeout:10000});

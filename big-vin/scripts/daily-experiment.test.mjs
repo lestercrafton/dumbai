@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {runDailyExperiment,collectionSucceeded} from './daily-experiment.mjs';
+import {runDailyExperiment,collectionSucceeded,childErrorTail} from './daily-experiment.mjs';
 import {EXPERIMENT_SPORTS,dayAt,previousDay,summarizeExperimentSport} from '../lib/daily-experiment.mjs';
 
 const now=new Date('2026-09-18T12:00:00Z');
@@ -73,4 +73,13 @@ test('report rejects pooled cohorts and uses Eastern dates and unresolved bankro
  const identities={reports:[{coverage:[{id:'a',startTime:'2026-09-18T02:00:00Z'},{id:'b',startTime:'2026-09-18T02:00:00Z'}]}]};
  assert.equal(summarizeExperimentSport('wnba',[distinct],identities,'2026-09-17','2026-09-18').versions[0].missingCaptures,1);
  assert.equal(dayAt('2026-09-18T02:00:00Z'),'2026-09-17');assert.equal(dayAt('2026-11-01T06:30:00Z','America/Chicago'),'2026-11-01');assert.equal(previousDay('2026-03-09'),'2026-03-08');
+});
+
+test('a failed baseball refresh logs the end of its own error output',()=>{
+ const stderr=Array.from({length:40},(_,i)=>'line '+i).join('\n')+'\nError: Public state request failed (503); publishing remains blocked.\n';
+ const tail=childErrorTail(stderr);
+ assert.match(tail,/Public state request failed \(503\)/);
+ assert.equal(tail.split('\n').length,20);
+ assert.equal(childErrorTail(''),'(no error output)');
+ assert.ok(childErrorTail('x'.repeat(10000)).length<=3000);
 });

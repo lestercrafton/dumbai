@@ -5,6 +5,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {withRetry,httpError} from '../lib/retry.mjs';
 import {EXPERIMENT_ID,EXPERIMENT_SPORTS,dayAt,previousDay,summarizeExperimentSport,dailyLearningEntry} from '../lib/daily-experiment.mjs';
 
 const checkout=fileURLToPath(new URL('..',import.meta.url));
@@ -36,8 +37,13 @@ function defaultDependencies({config,runDir,onChild,signal}){
  const site=process.env.BIG_VIN_SITE_URL||config.url;
  const redact=text=>config.token?String(text).split(config.token).join('[redacted]'):String(text);
  async function api(route,body){
-  const r=await fetch(site+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{Authorization:await collectorAuthorization(config)}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.any([signal,AbortSignal.timeout(120000)])});
-  const value=await r.json();if(!r.ok)throw new Error(`Site request failed (${r.status}).`);return value;
+  // A 502/503 or dropped connection from the Site is retried; the journal POST is
+  // idempotent (same ID, ON CONFLICT DO NOTHING), so a retry never duplicates it.
+  return withRetry(async()=>{
+   const r=await fetch(site+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{Authorization:await collectorAuthorization(config)}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.any([signal,AbortSignal.timeout(120000)])});
+   let value;try{value=await r.json();}catch(e){if(!r.ok)throw httpError(`Site request failed (${r.status}).`,r.status);throw e;}
+   if(!r.ok)throw httpError(`Site request failed (${r.status}).`,r.status);return value;
+  },{signal,label:'Site '+route.split('?')[0]});
  }
  async function child(script,args,env,name,timeout=900000){
   return new Promise((resolve,reject)=>{
@@ -47,7 +53,7 @@ function defaultDependencies({config,runDir,onChild,signal}){
    p.stdout.on('data',b=>{output=(output+b).slice(-limit)});p.stderr.on('data',b=>{errors=(errors+b).slice(-limit)});
    const timer=setTimeout(()=>{timedOut=true;p.kill('SIGTERM');killTimer=setTimeout(()=>p.kill('SIGKILL'),5000);},timeout);
    p.on('error',e=>{errors+='\n'+e.message;});
-   p.on('close',code=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(killTimer);onChild(null);fs.writeFileSync(path.join(runDir,name+'.log'),redact(output+'\n'+errors),{mode:0o600});resolve({code:timedOut?124:code,output:redact(output)});});
+   p.on('close',code=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(killTimer);onChild(null);fs.writeFileSync(path.join(runDir,name+'.log'),redact(output+'\n'+errors),{mode:0o600});resolve({code:timedOut?124:code,output:redact(output),errors:redact(errors)});});
   });
  }
  return {
@@ -58,9 +64,17 @@ function defaultDependencies({config,runDir,onChild,signal}){
    return report;
   },
   async collectBaseball(){
-   const r=await child('collect-mlb-stats.mjs',[],{},'baseball-research',process.env.GITHUB_ACTIONS==='true'?70*60000:660000);
-   if(r.code!==0)throw new Error('Baseball research refresh failed; forecast collection is preserved.');
-   const value=JSON.parse(r.output.trim().split('\n').at(-1));if(value.completedThrough===undefined)throw new Error('Missing baseball research summary.');return value;
+   for(let attempt=1;;attempt++){
+    const started=Date.now();
+    const r=await child('collect-mlb-stats.mjs',[],{},attempt===1?'baseball-research':'baseball-research-retry',process.env.GITHUB_ACTIONS==='true'?70*60000:660000);
+    if(r.code===0){const value=JSON.parse(r.output.trim().split('\n').at(-1));if(value.completedThrough===undefined)throw new Error('Missing baseball research summary.');return value;}
+    // The child's own error goes to the run log (the journal keeps the short message).
+    const seconds=Math.round((Date.now()-started)/1000);
+    console.error(`Baseball research refresh exited ${r.code} after ${seconds} s (attempt ${attempt}):\n`+childErrorTail(r.errors||r.output));
+    // A quick failure is usually a Site or source hiccup; try once more after a pause.
+    if(attempt<2&&r.code!==124&&seconds<300&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,Number(process.env.BIG_VIN_BASEBALL_RETRY_MS??60000)));continue;}
+    throw new Error('Baseball research refresh failed; forecast collection is preserved.');
+   }
   },
   async readSport(sport){
    const first=await api(`/api/results?sport=${sport}&cohort=live`);
@@ -71,6 +85,9 @@ function defaultDependencies({config,runDir,onChild,signal}){
   async publish(entry){return api('/api/learning',entry);},
  };
 }
+
+/** The last lines of a child's stderr, short enough for a log line. */
+export function childErrorTail(text,lines=20,chars=3000){return String(text||'').trim().split('\n').slice(-lines).join('\n').slice(-chars)||'(no error output)';}
 
 export function collectionSucceeded(report,sport){return report?.finished===true&&Array.isArray(report.failures)&&!report.failures.length&&report.reports?.some(r=>r.sport===sport);}
 

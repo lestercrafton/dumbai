@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {baseballDataStatus} from '../lib/baseball-data-status.mjs';
+import {withRetry,httpError} from '../lib/retry.mjs';
 const exec=promisify(execFile);
 const dataDir=process.env.BIG_VIN_MLB_DATA_DIR||path.join(os.homedir(),'.local/share/big-vin/baseball-stats');
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
@@ -26,7 +27,10 @@ if(!process.argv.includes('--no-publish')){
  await verifyBaseball({dataDir,siteUrl:process.env.BIG_VIN_SITE_URL});
  await verifyStatcastCoverage({dataDir,siteUrl:process.env.BIG_VIN_SITE_URL});
  const config=collectorConfig();
- const response=await fetch((process.env.BIG_VIN_SITE_URL||config.url)+'/api/baseball-data',{method:'POST',headers:{'Content-Type':'application/json',Authorization:await collectorAuthorization(config)},body:JSON.stringify(status),signal:AbortSignal.timeout(30000)});
- if(!response.ok)throw new Error(`Baseball status publication failed: HTTP ${response.status}`);
+ // The status POST replaces one row, so repeating it after a 5xx is safe.
+ await withRetry(async()=>{
+  const response=await fetch((process.env.BIG_VIN_SITE_URL||config.url)+'/api/baseball-data',{method:'POST',headers:{'Content-Type':'application/json',Authorization:await collectorAuthorization(config)},body:JSON.stringify(status),signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw httpError(`Baseball status publication failed: HTTP ${response.status}`,response.status);
+ },{label:'Site /api/baseball-data'});
 }
 console.log(JSON.stringify(status));

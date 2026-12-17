@@ -2,11 +2,14 @@ import {collectorConfig,collectorAuthorization} from '../lib/collector-access.mj
 import fs from 'node:fs';
 import {SPORT_PATHS} from '../lib/feeds/adapter.mjs';
 import os from 'node:os';
+import {withRetry,httpError} from '../lib/retry.mjs';
 import path from 'node:path';
 const config=collectorConfig();
 const site=process.env.BIG_VIN_SITE_URL||config.url;
 const apply=process.argv.includes('--apply');
-async function api(route,body){const r=await fetch(site+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{Authorization:await collectorAuthorization(config)}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60000)});const v=await r.json();if(!r.ok)throw new Error(v.error||`Site error ${r.status}`);return v;}
+// "Results are temporarily unavailable" (503), 502s and dropped connections are retried;
+// review POSTs carry a fixed ID and the Site ignores a repeat, so a retry never duplicates one.
+async function api(route,body){return withRetry(async()=>{const r=await fetch(site+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{Authorization:await collectorAuthorization(config)}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60000)});let v;try{v=await r.json();}catch(e){if(!r.ok)throw httpError(`Site error ${r.status}`,r.status);throw e;}if(!r.ok)throw httpError(v?.error||`Site error ${r.status}`,r.status);return v;},{label:'Site '+route.split('?')[0]});}
 const fmt=(v,n=2)=>typeof v==='number'?v.toFixed(n):'unavailable';
 const today=new Date().toISOString().slice(0,10);const log=(await api('/api/learning')).entries;
 const output=[];const allPaired=[];

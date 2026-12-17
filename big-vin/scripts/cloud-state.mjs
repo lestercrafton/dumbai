@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {withRetry,httpError} from '../lib/retry.mjs';
 
 const checkout=fileURLToPath(new URL('..',import.meta.url));
 const defaultRoot=()=>path.join(os.homedir(),'.local/share/big-vin');
@@ -53,9 +54,12 @@ export function normalizeRestoredState({stateRoot=defaultRoot()}={}){
 }
 
 async function publicJson(siteUrl,route,fetchImpl=fetch){
- const response=await fetchImpl(siteUrl.replace(/\/$/,'')+route,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)});
- if(!response.ok)throw new Error(`Public state request failed (${response.status}); publishing remains blocked.`);
- return response.json();
+ // One 503 from the Site used to fail the whole baseball refresh within a second.
+ return withRetry(async()=>{
+  const response=await fetchImpl(siteUrl.replace(/\/$/,'')+route,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw httpError(`Public state request failed (${response.status}); publishing remains blocked.`,response.status);
+  return response.json();
+ },{label:'Site '+route});
 }
 
 export async function recoverTodayJournal({stateRoot=defaultRoot(),siteUrl=defaultSite(),fetchImpl=fetch,now=new Date()}={}){

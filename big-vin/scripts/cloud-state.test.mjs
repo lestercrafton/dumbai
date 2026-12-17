@@ -6,6 +6,9 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {normalizeRestoredState,relocatePaths,recoverTodayJournal,verifyBaseball,ensureBaseballHistory,compactCollegeRegistry,packCheckpoint,prepareCloudState,verifyStatcastCoverage} from './cloud-state.mjs';
 
+// Retries wait 0 ms here; the waits themselves are covered in lib/retry.test.mjs.
+process.env.BIG_VIN_RETRY_BASE_MS??='0';
+
 const json=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value));};
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 function temporary(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'big-vin-cloud-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;}
@@ -68,6 +71,16 @@ test('failed bootstrap and unavailable remote floor cannot permit publication',a
  const root=temporary(t);
  await assert.rejects(ensureBaseballHistory({dataDir:root,floors,fetchImpl:response({collection:publicStatus}),runHistory:async()=>history(root,{count:2})}),/at least 3/);
  await assert.rejects(ensureBaseballHistory({dataDir:root,floors,fetchImpl:async()=>({ok:false,status:503}),runHistory:()=>assert.fail('network failure is not missing history')}),/publishing remains blocked/);
+});
+test('a 503 from the Site is retried before the baseball refresh gives up',async t=>{
+ const root=temporary(t);let calls=0;
+ const warmFetch=async()=>{calls++;return calls<3?{ok:false,status:calls===1?503:502}:{ok:true,status:200,json:async()=>({collection:publicStatus})};};
+ history(root);
+ const warm=await ensureBaseballHistory({dataDir:root,floors,fetchImpl:warmFetch,runHistory:()=>assert.fail('a valid history is not rebuilt')});
+ assert.equal(warm.bootstrapped,false);assert.equal(calls,3,'retried past a 503 and a 502');
+ let forbidden=0;
+ await assert.rejects(ensureBaseballHistory({dataDir:root,floors,fetchImpl:async()=>{forbidden++;return {ok:false,status:403};},runHistory:()=>assert.fail('not missing history')}),/403/);
+ assert.equal(forbidden,1,'a 403 is not retried');
 });
 test('a cold rebuild includes new seasons after the migration year',async t=>{
  const root=temporary(t);let args;

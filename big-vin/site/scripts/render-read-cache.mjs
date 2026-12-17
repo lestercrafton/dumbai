@@ -79,7 +79,7 @@ export function planKeys(remote,base,now=Date.now(),today=easternDay(now)){
 }
 
 export class Remote{
- constructor(origin){this.origin=origin;this.token=null;this.tokenAt=0;}
+ constructor(origin,{sleep=ms=>new Promise(res=>setTimeout(res,ms))}={}){this.origin=origin;this.token=null;this.tokenAt=0;this.sleep=sleep;}
  async auth(){
   if(process.env.BV_RENDER_TOKEN_FILE)return fs.readFileSync(process.env.BV_RENDER_TOKEN_FILE,'utf8').trim();
   if(this.token&&Date.now()-this.tokenAt<240_000)return this.token;
@@ -97,14 +97,21 @@ export class Remote{
     const r=await fetch(url,{method,headers:{authorization:'Bearer '+await this.auth(),...headers},body,signal:AbortSignal.timeout(60000)});
     if(r.ok)return await r.json();
     const text=await r.text();
-    if(attempt>=4||(r.status>=400&&r.status<500&&r.status!==429))throw Object.assign(new Error(`${method} ${params.op} failed: ${r.status} ${text.slice(0,300)}`),{final:true});
+    // The Worker checks each GitHub identity token against GitHub's published keys, and
+    // that check now and then fails for a token it accepted a moment earlier (runs died
+    // on "GET rows failed: 401" seconds after "GET max" passed). A 401 is retried with a
+    // newly issued token; other 4xx answers are still final.
+    const retryable=r.status===401||r.status===429||r.status>=500;
+    if(attempt>=4||!retryable)throw Object.assign(new Error(`${method} ${params.op} failed: ${r.status} ${text.slice(0,300)}`),{final:true});
+    if(r.status===401){this.token=null;this.tokenAt=0;}
     failure=`${r.status}`;
+    log(`${method} ${params.op} got ${r.status}; retry ${attempt}/3${r.status===401?' with a new identity token':''}`);
    }catch(e){
     if(e?.final)throw e;
     failure=String(e);
    }
    if(attempt>=4)throw new Error(`${method} ${params.op} failed: 0 ${failure}`);
-   await new Promise(res=>setTimeout(res,1000*attempt*attempt));
+   await this.sleep(2000*attempt*attempt);
   }
  }
  get(params){return this.call('GET',params);}
@@ -178,7 +185,9 @@ async function loadHandlers(){
   banner:{js:"import {createRequire as __cr} from 'node:module';const require=__cr(import.meta.url);"}});
  return import(pathToFileURL(out).href+'?t='+Date.now());
 }
-const HANDLERS={'/api/slate':'slate','/api/results':'results','/api/learning':'learning','/api/college-experiment':'collegeExperiment','/api/playbook':'playbook'};
+export const HANDLERS={'/api/slate':'slate','/api/results':'results','/api/learning':'learning','/api/college-experiment':'collegeExperiment','/api/playbook':'playbook'};
+/** Whether this renderer has a handler for a cache key's path. */
+export function renderable(key){try{return Object.hasOwn(HANDLERS,new URL(keyUrl(key,'https://x')).pathname);}catch{return false;}}
 export async function render(handlers,key,origin){
  const url=new URL(keyUrl(key,origin));
  const renderedAt=new Date().toISOString();
@@ -199,6 +208,10 @@ export async function main(){
  const remoteKeys=await remote.get({op:'keys'});
  const today=easternDay();
  const plan=planKeys(remoteKeys,[...baseKeys(today),...weekSlateKeys(today)]);
+ // Visitor-registered keys this renderer has no handler for (the bankroll reads) stay
+ // live on the Worker, as they always have; skip them instead of logging a failure each.
+ const unrenderable=plan.render.filter(key=>!renderable(key));
+ if(unrenderable.length){plan.render=plan.render.filter(renderable);log(`left live (no renderer): ${unrenderable.length} keys under ${[...new Set(unrenderable.map(k=>new URL(keyUrl(k,'https://x')).pathname))].join(', ')}`);}
  const remoteByKey=new Map(remoteKeys.map(r=>[r.key,r]));
  // Until the writes below reach the site, this copy may hold rows the site lacks.
  setState(d1,'sync',{...getState(d1,'sync'),dirty:true});

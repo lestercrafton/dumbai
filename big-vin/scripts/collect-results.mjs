@@ -33,7 +33,7 @@ async function send(body){
 async function post(body){const r=await send(body);const text=await r.text();let value;try{value=JSON.parse(text)}catch{throw new Error(`Site response ${r.status} was not JSON.`)}if(!r.ok)throw new Error(value.error+': '+(value.detail||r.status));return value;}
 async function read(url){
  for(let attempt=0;attempt<3;attempt++){
-  try{const {stdout}=await exec('curl',['--fail','--silent','--show-error','--max-time','30','--retry','1',url],{maxBuffer:32*1024*1024});return JSON.parse(stdout);}
+  try{const {stdout}=await exec('curl',['--fail','--silent','--show-error','--max-time','30','--retry','3','--retry-max-time','90',url],{maxBuffer:32*1024*1024});return JSON.parse(stdout);}
   catch(e){
    // curl's normal retry list omits TLS handshake failures. Keep certificate
    // verification enabled and let exhausted failures reach the source audit.
