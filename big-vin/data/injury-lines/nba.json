@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-16T22:47:40.443Z",
+ "generatedAt": "2026-12-17T03:31:53.483Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -50,14 +50,28 @@
    ]
   },
   "2": {
-   "loss": 1.31,
+   "loss": 2.03,
    "items": [
+    {
+     "player": "Payton Pritchard",
+     "position": "G",
+     "status": "Out",
+     "points": 0.49,
+     "minutes": 29.7
+    },
+    {
+     "player": "Paul George",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 31.1
+    },
     {
      "player": "Derrick White",
      "position": "G",
      "status": "Out",
-     "points": 1.31,
-     "minutes": 31.3
+     "points": 1.54,
+     "minutes": 31.4
     }
    ]
   },
@@ -105,8 +119,15 @@
    ]
   },
   "6": {
-   "loss": 1.08,
+   "loss": 0.52,
    "items": [
+    {
+     "player": "P.J. Washington",
+     "position": "F",
+     "status": "Out",
+     "points": 0.52,
+     "minutes": 29.9
+    },
     {
      "player": "Tobi Lawal",
      "position": "F",
@@ -127,13 +148,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "P.J. Washington",
-     "position": "F",
-     "status": "Out",
-     "points": 1.08,
-     "minutes": 29.3
     },
     {
      "player": "Dereck Lively II",
@@ -164,42 +178,35 @@
    ]
   },
   "8": {
-   "loss": 1.86,
+   "loss": 2.57,
    "items": [
     {
      "player": "Isaiah Joe",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.6,
-     "minutes": 31.3
+     "status": "Out",
+     "points": 1.41,
+     "minutes": 31.9
     },
     {
      "player": "Paul Reed",
      "position": "F",
      "status": "Out",
-     "points": 1.26,
-     "minutes": 22.7
+     "points": 1.16,
+     "minutes": 22
     },
     {
      "player": "Javonte Green",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 17.4
-    },
-    {
-     "player": "Jalen Duren",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
+     "minutes": 17.3
     },
     {
      "player": "Cade Cunningham",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 33
+     "minutes": 0
     },
     {
      "player": "Taurean Prince",
@@ -211,8 +218,15 @@
    ]
   },
   "9": {
-   "loss": 5.36,
+   "loss": 6.18,
    "items": [
+    {
+     "player": "De'Anthony Melton",
+     "position": "G",
+     "status": "Out",
+     "points": 0.82,
+     "minutes": 25.8
+    },
     {
      "player": "Stephen Curry",
      "position": "G",
@@ -244,26 +258,18 @@
    ]
   },
   "10": {
-   "loss": 1.44,
-   "items": [
-    {
-     "player": "Alperen Sengun",
-     "position": "C",
-     "status": "Questionable",
-     "points": 1.44,
-     "minutes": 34.2
-    }
-   ]
+   "loss": 0,
+   "items": []
   },
   "11": {
-   "loss": 0.53,
+   "loss": 0.77,
    "items": [
     {
      "player": "Tyrese Haliburton",
      "position": "G",
      "status": "Day-To-Day",
-     "points": 0.32,
-     "minutes": 21
+     "points": 0.28,
+     "minutes": 20.5
     },
     {
      "player": "Johnny Furphy",
@@ -276,7 +282,7 @@
      "player": "Quenton Jackson",
      "position": "G",
      "status": "Out",
-     "points": 0.21,
+     "points": 0.49,
      "minutes": 18.2
     },
     {
@@ -296,7 +302,7 @@
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 13
+     "minutes": 12
     },
     {
      "player": "Bradley Beal",
@@ -315,21 +321,21 @@
    ]
   },
   "13": {
-   "loss": 1.25,
+   "loss": 0,
    "items": [
+    {
+     "player": "Cameron Carr",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 8
+    },
     {
      "player": "Bronny James",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 2
-    },
-    {
-     "player": "Luka Doncic",
-     "position": "G",
-     "status": "Questionable",
-     "points": 1.25,
-     "minutes": 36.6
     }
    ]
   },
@@ -338,21 +344,21 @@
    "items": []
   },
   "15": {
-   "loss": 1.91,
+   "loss": 2.13,
    "items": [
+    {
+     "player": "Kyle Kuzma",
+     "position": "F",
+     "status": "Out",
+     "points": 0.37,
+     "minutes": 27.3
+    },
     {
      "player": "Nate Ament",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 20.1
-    },
-    {
-     "player": "Kyle Kuzma",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.15,
-     "minutes": 27.3
     },
     {
      "player": "Kasparas Jakucionis",
@@ -378,8 +384,15 @@
    ]
   },
   "16": {
-   "loss": 2.67,
+   "loss": 4.08,
    "items": [
+    {
+     "player": "Bones Hyland",
+     "position": "G",
+     "status": "Out",
+     "points": 2.34,
+     "minutes": 24.4
+    },
     {
      "player": "Terrence Shannon Jr.",
      "position": "G",
@@ -388,25 +401,11 @@
      "minutes": 27.9
     },
     {
-     "player": "Bones Hyland",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.93,
-     "minutes": 24.4
-    },
-    {
      "player": "Joan Beringer",
      "position": "F",
      "status": "Out",
      "points": 1.07,
      "minutes": 19
-    },
-    {
-     "player": "Jaylen Clark",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Donte DiVincenzo",
@@ -432,7 +431,7 @@
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 9
+     "minutes": 4
     },
     {
      "player": "Nolan Traore",
@@ -447,18 +446,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Mohamed Diawara",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 10.7
-    },
-    {
      "player": "Jordan Clarkson",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 7
+    },
+    {
+     "player": "Mohamed Diawara",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 10.7
     },
     {
      "player": "Miles McBride",
@@ -470,7 +469,7 @@
    ]
   },
   "19": {
-   "loss": 2.86,
+   "loss": 2.62,
    "items": [
     {
      "player": "Noah Penda",
@@ -497,8 +496,8 @@
      "player": "Franz Wagner",
      "position": "F",
      "status": "Out",
-     "points": 2.86,
-     "minutes": 33.7
+     "points": 2.62,
+     "minutes": 33.4
     },
     {
      "player": "Izaiyah Nelson",
@@ -536,14 +535,14 @@
    ]
   },
   "21": {
-   "loss": 0.65,
+   "loss": 0.58,
    "items": [
     {
      "player": "Luke Kennard",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 17
+     "minutes": 17.5
     },
     {
      "player": "Koa Peat",
@@ -556,8 +555,8 @@
      "player": "Collin Gillespie",
      "position": "G",
      "status": "Out",
-     "points": 0.65,
-     "minutes": 27.5
+     "points": 0.58,
+     "minutes": 27.2
     },
     {
      "player": "Mark Williams",
@@ -621,14 +620,14 @@
    ]
   },
   "24": {
-   "loss": 3.3,
+   "loss": 0.04,
    "items": [
     {
      "player": "Luke Kornet",
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 13.7
+     "minutes": 13.8
     },
     {
      "player": "Tobias Harris",
@@ -636,20 +635,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 18.5
-    },
-    {
-     "player": "Dylan Harper",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.73,
-     "minutes": 26.2
-    },
-    {
-     "player": "Victor Wembanyama",
-     "position": "F",
-     "status": "Questionable",
-     "points": 2.53,
-     "minutes": 35.1
     },
     {
      "player": "Jayden Quaintance",
@@ -670,13 +655,27 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 21.3
+     "minutes": 19.3
     }
    ]
   },
   "25": {
-   "loss": 0,
+   "loss": 0.07,
    "items": [
+    {
+     "player": "Alex Caruso",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.07,
+     "minutes": 24.8
+    },
+    {
+     "player": "Isaiah Hartenstein",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 29.3
+    },
     {
      "player": "Jalen Williams",
      "position": "G",
@@ -708,21 +707,21 @@
    ]
   },
   "26": {
-   "loss": 0.3,
+   "loss": 0.56,
    "items": [
     {
      "player": "Darryn Peterson",
      "position": "G",
      "status": "Out",
-     "points": 0.3,
-     "minutes": 30.6
+     "points": 0.56,
+     "minutes": 31.2
     },
     {
      "player": "Josh Green",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 19.6
+     "minutes": 18.8
     }
    ]
   },
@@ -753,20 +752,20 @@
    ]
   },
   "28": {
-   "loss": 0.66,
+   "loss": 1.66,
    "items": [
     {
      "player": "Jamison Battle",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.22,
-     "minutes": 22.6
+     "status": "Out",
+     "points": 0.55,
+     "minutes": 22.9
     },
     {
      "player": "Collin Murray-Boyles",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.44,
+     "status": "Out",
+     "points": 1.11,
      "minutes": 23.3
     },
     {
@@ -781,13 +780,20 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 9.4
+     "minutes": 7.8
     }
    ]
   },
   "29": {
    "loss": 0.95,
    "items": [
+    {
+     "player": "Quinten Post",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 6.3
+    },
     {
      "player": "Karim Lopez",
      "position": "F",
