@@ -61,3 +61,35 @@ test('the renderer also prepares the week boards and the record views the home p
  // Summary record views bypass the read cache so the board strip grades live; nothing to prerender.
  assert.deepEqual(keys,[]);
 });
+
+test('renderer retries when a successful response body times out while being read',async()=>{
+ const {Remote}=await import('./render-read-cache.mjs');
+ const realFetch=globalThis.fetch;
+ const timeout=()=>Object.assign(new Error('The operation was aborted due to timeout'),{name:'TimeoutError'});
+ let calls=0;
+ globalThis.fetch=async()=>{calls++;if(calls===1)return {ok:true,status:200,json:async()=>{throw timeout();},text:async()=>''};return {ok:true,status:200,json:async()=>({ok:calls}),text:async()=>''};};
+ const file=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'bv-render-token-')),'token');
+ fs.writeFileSync(file,'test-token');
+ const prev=process.env.BV_RENDER_TOKEN_FILE;process.env.BV_RENDER_TOKEN_FILE=file;
+ try{
+  const remote=new Remote('https://example.invalid');
+  assert.deepEqual(await remote.get({op:'max'}),{ok:2});
+  assert.equal(calls,2);
+ }finally{globalThis.fetch=realFetch;if(prev===undefined)delete process.env.BV_RENDER_TOKEN_FILE;else process.env.BV_RENDER_TOKEN_FILE=prev;}
+});
+
+test('renderer still stops at once on a rejected renderer authorization',async()=>{
+ const {Remote}=await import('./render-read-cache.mjs');
+ const realFetch=globalThis.fetch;
+ let calls=0;
+ globalThis.fetch=async()=>{calls++;return {ok:false,status:401,json:async()=>({}),text:async()=>'{"error":"Renderer authorization required."}'};};
+ const file=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'bv-render-token-')),'token');
+ fs.writeFileSync(file,'test-token');
+ const prev=process.env.BV_RENDER_TOKEN_FILE;process.env.BV_RENDER_TOKEN_FILE=file;
+ try{
+  const remote=new Remote('https://example.invalid');
+  await assert.rejects(remote.get({op:'rows'}),/GET rows failed: 401/);
+  assert.equal(calls,1);
+ }finally{globalThis.fetch=realFetch;if(prev===undefined)delete process.env.BV_RENDER_TOKEN_FILE;else process.env.BV_RENDER_TOKEN_FILE=prev;}
+});
+

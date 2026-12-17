@@ -78,7 +78,7 @@ export function planKeys(remote,base,now=Date.now(),today=easternDay(now)){
  return {render:[...render],drop};
 }
 
-class Remote{
+export class Remote{
  constructor(origin){this.origin=origin;this.token=null;this.tokenAt=0;}
  async auth(){
   if(process.env.BV_RENDER_TOKEN_FILE)return fs.readFileSync(process.env.BV_RENDER_TOKEN_FILE,'utf8').trim();
@@ -91,10 +91,19 @@ class Remote{
  async call(method,params,{body,headers={}}={}){
   const url=new URL('/api/render',this.origin);for(const [k,v] of Object.entries(params))url.searchParams.set(k,String(v));
   for(let attempt=1;;attempt++){
-   const r=await fetch(url,{method,headers:{authorization:'Bearer '+await this.auth(),...headers},body,signal:AbortSignal.timeout(60000)}).catch(e=>({ok:false,status:0,text:async()=>String(e)}));
-   if(r.ok)return r.json();
-   const text=await r.text();
-   if(attempt>=4||(r.status>=400&&r.status<500&&r.status!==429))throw new Error(`${method} ${params.op} failed: ${r.status} ${text.slice(0,300)}`);
+   // The 60 s limit also covers reading the body, so a slow body is retried like a slow request.
+   let failure;
+   try{
+    const r=await fetch(url,{method,headers:{authorization:'Bearer '+await this.auth(),...headers},body,signal:AbortSignal.timeout(60000)});
+    if(r.ok)return await r.json();
+    const text=await r.text();
+    if(attempt>=4||(r.status>=400&&r.status<500&&r.status!==429))throw Object.assign(new Error(`${method} ${params.op} failed: ${r.status} ${text.slice(0,300)}`),{final:true});
+    failure=`${r.status}`;
+   }catch(e){
+    if(e?.final)throw e;
+    failure=String(e);
+   }
+   if(attempt>=4)throw new Error(`${method} ${params.op} failed: 0 ${failure}`);
    await new Promise(res=>setTimeout(res,1000*attempt*attempt));
   }
  }
