@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-17T18:30:37.687Z",
+ "generatedAt": "2026-12-17T21:31:03.491Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -76,8 +76,15 @@
    ]
   },
   "3": {
-   "loss": 0,
+   "loss": 0.27,
    "items": [
+    {
+     "player": "Bennedict Mathurin",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 6
+    },
     {
      "player": "Karlo Matkovic",
      "position": "F",
@@ -86,11 +93,11 @@
      "minutes": 9
     },
     {
-     "player": "Bennedict Mathurin",
+     "player": "Bryce McGowens",
      "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 6
+     "status": "Questionable",
+     "points": 0.27,
+     "minutes": 18
     }
    ]
   },
@@ -122,6 +129,13 @@
    "loss": 1.05,
    "items": [
     {
+     "player": "Sergio de Larrea",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Jett Howard",
      "position": "G",
      "status": "Out",
@@ -136,25 +150,11 @@
      "minutes": 30.9
     },
     {
-     "player": "Tobi Lawal",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
      "player": "P.J. Washington",
      "position": "F",
      "status": "Out",
      "points": 0.52,
      "minutes": 29.9
-    },
-    {
-     "player": "Sergio de Larrea",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Dereck Lively II",
@@ -175,6 +175,27 @@
   "7": {
    "loss": 0,
    "items": [
+    {
+     "player": "Rui Hachimura",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
+     "player": "Derrick Jones Jr.",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
+     "player": "Kris Dunn",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Spencer Jones",
      "position": "F",
@@ -759,28 +780,21 @@
    ]
   },
   "28": {
-   "loss": 2.14,
+   "loss": 6.11,
    "items": [
     {
      "player": "Jamison Battle",
      "position": "F",
-     "status": "Out",
-     "points": 0.55,
+     "status": "Questionable",
+     "points": 0.22,
      "minutes": 22.9
     },
     {
      "player": "Scottie Barnes",
      "position": "F",
-     "status": "Day-To-Day",
-     "points": 0.48,
-     "minutes": 36.1
-    },
-    {
-     "player": "Collin Murray-Boyles",
-     "position": "F",
      "status": "Out",
-     "points": 1.11,
-     "minutes": 23.3
+     "points": 4.78,
+     "minutes": 36.1
     },
     {
      "player": "Kawhi Leonard",
@@ -788,6 +802,13 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "position": "F",
+     "status": "Out",
+     "points": 1.11,
+     "minutes": 23.3
     },
     {
      "player": "Trayce Jackson-Davis",
