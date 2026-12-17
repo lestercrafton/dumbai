@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-17T10:30:59.340Z",
+ "generatedAt": "2026-12-17T15:44:49.488Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -53,11 +53,11 @@
    "loss": 2.03,
    "items": [
     {
-     "player": "Payton Pritchard",
+     "player": "Derrick White",
      "position": "G",
      "status": "Out",
-     "points": 0.49,
-     "minutes": 29.7
+     "points": 1.54,
+     "minutes": 31.4
     },
     {
      "player": "Paul George",
@@ -67,11 +67,11 @@
      "minutes": 31.1
     },
     {
-     "player": "Derrick White",
+     "player": "Payton Pritchard",
      "position": "G",
      "status": "Out",
-     "points": 1.54,
-     "minutes": 31.4
+     "points": 0.49,
+     "minutes": 29.7
     }
    ]
   },
@@ -119,15 +119,8 @@
    ]
   },
   "6": {
-   "loss": 0.52,
+   "loss": 0.57,
    "items": [
-    {
-     "player": "P.J. Washington",
-     "position": "F",
-     "status": "Out",
-     "points": 0.52,
-     "minutes": 29.9
-    },
     {
      "player": "Tobi Lawal",
      "position": "F",
@@ -136,11 +129,18 @@
      "minutes": 0
     },
     {
-     "player": "Jett Howard",
+     "player": "Kyrie Irving",
      "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.05,
+     "minutes": 30.9
+    },
+    {
+     "player": "P.J. Washington",
+     "position": "F",
      "status": "Out",
-     "points": 0,
-     "minutes": 5
+     "points": 0.52,
+     "minutes": 29.9
     },
     {
      "player": "Sergio de Larrea",
@@ -324,18 +324,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Cameron Carr",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 11
-    },
-    {
      "player": "Bronny James",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Cameron Carr",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 11
     }
    ]
   },
@@ -347,13 +347,6 @@
    "loss": 1.72,
    "items": [
     {
-     "player": "Kyle Kuzma",
-     "position": "F",
-     "status": "Out",
-     "points": 0.29,
-     "minutes": 26.5
-    },
-    {
      "player": "Nate Ament",
      "position": "F",
      "status": "Out",
@@ -361,18 +354,18 @@
      "minutes": 19.6
     },
     {
-     "player": "Kasparas Jakucionis",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 8
-    },
-    {
      "player": "Jaime Jaquez Jr.",
      "position": "F",
      "status": "Out",
      "points": 1.43,
      "minutes": 29.8
+    },
+    {
+     "player": "Kyle Kuzma",
+     "position": "F",
+     "status": "Out",
+     "points": 0.29,
+     "minutes": 26.5
     },
     {
      "player": "Myles Turner",
@@ -446,18 +439,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Jordan Clarkson",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 7
-    },
-    {
      "player": "Mohamed Diawara",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 11
+    },
+    {
+     "player": "Jordan Clarkson",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 7
     },
     {
      "player": "Miles McBride",
@@ -469,7 +462,7 @@
    ]
   },
   "19": {
-   "loss": 2.62,
+   "loss": 2.64,
    "items": [
     {
      "player": "Noah Penda",
@@ -496,7 +489,7 @@
      "player": "Franz Wagner",
      "position": "F",
      "status": "Out",
-     "points": 2.62,
+     "points": 2.64,
      "minutes": 33.4
     },
     {
@@ -663,18 +656,18 @@
    "loss": 0.07,
    "items": [
     {
-     "player": "Alex Caruso",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.07,
-     "minutes": 24.8
-    },
-    {
      "player": "Isaiah Hartenstein",
      "position": "C",
      "status": "Out",
      "points": 0,
      "minutes": 29.3
+    },
+    {
+     "player": "Alex Caruso",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.07,
+     "minutes": 24.8
     },
     {
      "player": "Jalen Williams",
@@ -752,7 +745,7 @@
    ]
   },
   "28": {
-   "loss": 1.66,
+   "loss": 2.14,
    "items": [
     {
      "player": "Jamison Battle",
@@ -760,6 +753,13 @@
      "status": "Out",
      "points": 0.55,
      "minutes": 22.9
+    },
+    {
+     "player": "Scottie Barnes",
+     "position": "F",
+     "status": "Day-To-Day",
+     "points": 0.48,
+     "minutes": 36.1
     },
     {
      "player": "Collin Murray-Boyles",
