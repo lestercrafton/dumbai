@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-17T16:56:20.448Z",
+ "generatedAt": "2026-12-17T18:30:37.687Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -119,21 +119,28 @@
    ]
   },
   "6": {
-   "loss": 0.57,
+   "loss": 1.05,
    "items": [
+    {
+     "player": "Jett Howard",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 5
+    },
+    {
+     "player": "Kyrie Irving",
+     "position": "G",
+     "status": "Out",
+     "points": 0.53,
+     "minutes": 30.9
+    },
     {
      "player": "Tobi Lawal",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Kyrie Irving",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.05,
-     "minutes": 30.9
     },
     {
      "player": "P.J. Washington",
@@ -262,21 +269,28 @@
    "items": []
   },
   "11": {
-   "loss": 0.77,
+   "loss": 3.63,
    "items": [
-    {
-     "player": "Tyrese Haliburton",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.28,
-     "minutes": 20.5
-    },
     {
      "player": "Johnny Furphy",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Tyrese Haliburton",
+     "position": "G",
+     "status": "Out",
+     "points": 2.78,
+     "minutes": 20.5
+    },
+    {
+     "player": "T.J. McConnell",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.36,
+     "minutes": 16
     },
     {
      "player": "Quenton Jackson",
