@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-17T21:31:03.491Z",
+ "generatedAt": "2026-12-18T01:00:37.131Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -50,21 +50,14 @@
    ]
   },
   "2": {
-   "loss": 2.03,
+   "loss": 0.84,
    "items": [
     {
-     "player": "Derrick White",
+     "player": "Baylor Scheierman",
      "position": "G",
-     "status": "Out",
-     "points": 1.54,
-     "minutes": 31.4
-    },
-    {
-     "player": "Paul George",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 31.1
+     "status": "Questionable",
+     "points": 0.35,
+     "minutes": 21.6
     },
     {
      "player": "Payton Pritchard",
@@ -128,6 +121,13 @@
   "6": {
    "loss": 1.05,
    "items": [
+    {
+     "player": "Tobi Lawal",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Sergio de Larrea",
      "position": "F",
@@ -206,21 +206,21 @@
    ]
   },
   "8": {
-   "loss": 2.57,
+   "loss": 1.72,
    "items": [
-    {
-     "player": "Isaiah Joe",
-     "position": "G",
-     "status": "Out",
-     "points": 1.41,
-     "minutes": 31.9
-    },
     {
      "player": "Paul Reed",
      "position": "F",
      "status": "Out",
      "points": 1.16,
      "minutes": 22
+    },
+    {
+     "player": "Isaiah Joe",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.56,
+     "minutes": 31.9
     },
     {
      "player": "Javonte Green",
@@ -246,20 +246,20 @@
    ]
   },
   "9": {
-   "loss": 6.18,
+   "loss": 2.47,
    "items": [
     {
      "player": "De'Anthony Melton",
      "position": "G",
-     "status": "Out",
-     "points": 0.82,
+     "status": "Questionable",
+     "points": 0.33,
      "minutes": 25.8
     },
     {
      "player": "Stephen Curry",
      "position": "G",
-     "status": "Out",
-     "points": 5.36,
+     "status": "Questionable",
+     "points": 2.14,
      "minutes": 30.3
     },
     {
@@ -290,7 +290,7 @@
    "items": []
   },
   "11": {
-   "loss": 3.63,
+   "loss": 3.27,
    "items": [
     {
      "player": "Johnny Furphy",
@@ -305,13 +305,6 @@
      "status": "Out",
      "points": 2.78,
      "minutes": 20.5
-    },
-    {
-     "player": "T.J. McConnell",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.36,
-     "minutes": 16
     },
     {
      "player": "Quenton Jackson",
@@ -333,11 +326,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Yanic Konan Niederhauser",
-     "position": "C",
+     "player": "Zeke Nnaji",
+     "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 12
+     "minutes": 0
+    },
+    {
+     "player": "Aaron Gordon",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     },
     {
      "player": "Bradley Beal",
@@ -356,21 +356,21 @@
    ]
   },
   "13": {
-   "loss": 0,
+   "loss": 1.43,
    "items": [
+    {
+     "player": "Luka Doncic",
+     "position": "G",
+     "status": "Questionable",
+     "points": 1.43,
+     "minutes": 36.4
+    },
     {
      "player": "Bronny James",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Cameron Carr",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 11
     }
    ]
   },
@@ -379,21 +379,14 @@
    "items": []
   },
   "15": {
-   "loss": 1.72,
+   "loss": 1.9,
    "items": [
     {
-     "player": "Nate Ament",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 19.6
-    },
-    {
-     "player": "Jaime Jaquez Jr.",
-     "position": "F",
-     "status": "Out",
-     "points": 1.43,
-     "minutes": 29.8
+     "player": "Tyler Herro",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.18,
+     "minutes": 32.7
     },
     {
      "player": "Kyle Kuzma",
@@ -401,6 +394,13 @@
      "status": "Out",
      "points": 0.29,
      "minutes": 26.5
+    },
+    {
+     "player": "Jaime Jaquez Jr.",
+     "position": "F",
+     "status": "Out",
+     "points": 1.43,
+     "minutes": 29.8
     },
     {
      "player": "Myles Turner",
@@ -412,21 +412,21 @@
    ]
   },
   "16": {
-   "loss": 3.84,
+   "loss": 2.49,
    "items": [
-    {
-     "player": "Bones Hyland",
-     "position": "G",
-     "status": "Out",
-     "points": 2.26,
-     "minutes": 25.3
-    },
     {
      "player": "Terrence Shannon Jr.",
      "position": "G",
      "status": "Out",
      "points": 0.46,
      "minutes": 28.4
+    },
+    {
+     "player": "Bones Hyland",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.91,
+     "minutes": 25.3
     },
     {
      "player": "Joan Beringer",
@@ -540,18 +540,11 @@
    "loss": 0,
    "items": [
     {
-     "player": "Jaylen Brown",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 23
-    },
-    {
-     "player": "Dean Wade",
+     "player": "Jabari Walker",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 27
+     "minutes": 15.4
     },
     {
      "player": "Ariel Hukporti",
@@ -599,18 +592,18 @@
    "loss": 0.21,
    "items": [
     {
-     "player": "Yang Hansen",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 4
-    },
-    {
      "player": "Jrue Holiday",
      "position": "G",
      "status": "Out",
      "points": 0.21,
      "minutes": 30.8
+    },
+    {
+     "player": "Yang Hansen",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 4
     },
     {
      "player": "Damian Lillard",
@@ -639,6 +632,13 @@
    "loss": 0,
    "items": [
     {
+     "player": "Keegan Murray",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 32.1
+    },
+    {
      "player": "Ben Simmons",
      "position": "G",
      "status": "Out",
@@ -650,20 +650,6 @@
   "24": {
    "loss": 0.04,
    "items": [
-    {
-     "player": "Luke Kornet",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 13.8
-    },
-    {
-     "player": "Tobias Harris",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 18.5
-    },
     {
      "player": "Jayden Quaintance",
      "position": "F",
@@ -688,20 +674,13 @@
    ]
   },
   "25": {
-   "loss": 0.07,
+   "loss": 0.74,
    "items": [
-    {
-     "player": "Isaiah Hartenstein",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 29.3
-    },
     {
      "player": "Alex Caruso",
      "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.07,
+     "status": "Out",
+     "points": 0.74,
      "minutes": 24.8
     },
     {
@@ -783,6 +762,13 @@
    "loss": 6.11,
    "items": [
     {
+     "player": "Collin Murray-Boyles",
+     "position": "F",
+     "status": "Out",
+     "points": 1.11,
+     "minutes": 23.3
+    },
+    {
      "player": "Jamison Battle",
      "position": "F",
      "status": "Questionable",
@@ -804,13 +790,6 @@
      "minutes": 0
     },
     {
-     "player": "Collin Murray-Boyles",
-     "position": "F",
-     "status": "Out",
-     "points": 1.11,
-     "minutes": 23.3
-    },
-    {
      "player": "Trayce Jackson-Davis",
      "position": "F",
      "status": "Out",
@@ -822,13 +801,6 @@
   "29": {
    "loss": 0.6,
    "items": [
-    {
-     "player": "Quinten Post",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 7
-    },
     {
      "player": "Karim Lopez",
      "position": "F",
@@ -867,8 +839,15 @@
    ]
   },
   "30": {
-   "loss": 0,
+   "loss": 2,
    "items": [
+    {
+     "player": "Coby White",
+     "position": "G",
+     "status": "Out",
+     "points": 2,
+     "minutes": 30
+    },
     {
      "player": "Kon Knueppel",
      "position": "G",
