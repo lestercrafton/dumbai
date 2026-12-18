@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-18T18:13:16.431Z",
+ "generatedAt": "2026-12-18T19:16:35.181Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -69,8 +69,15 @@
    ]
   },
   "3": {
-   "loss": 0.27,
+   "loss": 0.67,
    "items": [
+    {
+     "player": "Bryce McGowens",
+     "position": "G",
+     "status": "Out",
+     "points": 0.67,
+     "minutes": 18
+    },
     {
      "player": "Bennedict Mathurin",
      "position": "G",
@@ -84,13 +91,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 9
-    },
-    {
-     "player": "Bryce McGowens",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.27,
-     "minutes": 18
     }
    ]
   },
@@ -209,6 +209,13 @@
    "loss": 1.72,
    "items": [
     {
+     "player": "Javonte Green",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 17.3
+    },
+    {
      "player": "Paul Reed",
      "position": "F",
      "status": "Out",
@@ -221,13 +228,6 @@
      "status": "Questionable",
      "points": 0.56,
      "minutes": 31.9
-    },
-    {
-     "player": "Javonte Green",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 17.3
     },
     {
      "player": "Cade Cunningham",
@@ -401,21 +401,21 @@
    ]
   },
   "15": {
-   "loss": 1.9,
+   "loss": 1.61,
    "items": [
+    {
+     "player": "Nate Ament",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 19.6
+    },
     {
      "player": "Tyler Herro",
      "position": "G",
      "status": "Questionable",
      "points": 0.18,
      "minutes": 32.7
-    },
-    {
-     "player": "Kyle Kuzma",
-     "position": "F",
-     "status": "Out",
-     "points": 0.29,
-     "minutes": 26.5
     },
     {
      "player": "Jaime Jaquez Jr.",
