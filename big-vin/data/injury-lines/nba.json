@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-18T01:00:37.131Z",
+ "generatedAt": "2026-12-18T07:10:26.375Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -10,7 +10,7 @@
  ],
  "teams": {
   "1": {
-   "loss": 2.1,
+   "loss": 1.83,
    "items": [
     {
      "player": "Mouhamed Gueye",
@@ -30,8 +30,8 @@
      "player": "Jalen Johnson",
      "position": "F",
      "status": "Out",
-     "points": 2.1,
-     "minutes": 31.3
+     "points": 1.83,
+     "minutes": 30.8
     },
     {
      "player": "Asa Newell",
@@ -119,17 +119,10 @@
    ]
   },
   "6": {
-   "loss": 1.05,
+   "loss": 0.88,
    "items": [
     {
      "player": "Tobi Lawal",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Sergio de Larrea",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -146,8 +139,15 @@
      "player": "Kyrie Irving",
      "position": "G",
      "status": "Out",
-     "points": 0.53,
-     "minutes": 30.9
+     "points": 0.36,
+     "minutes": 30.3
+    },
+    {
+     "player": "Sergio de Larrea",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     },
     {
      "player": "P.J. Washington",
@@ -176,14 +176,14 @@
    "loss": 0,
    "items": [
     {
-     "player": "Rui Hachimura",
+     "player": "Derrick Jones Jr.",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
     },
     {
-     "player": "Derrick Jones Jr.",
+     "player": "Rui Hachimura",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -201,7 +201,7 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 17.5
+     "minutes": 16.7
     }
    ]
   },
@@ -290,15 +290,8 @@
    "items": []
   },
   "11": {
-   "loss": 3.27,
+   "loss": 3.52,
    "items": [
-    {
-     "player": "Johnny Furphy",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
     {
      "player": "Tyrese Haliburton",
      "position": "G",
@@ -307,11 +300,18 @@
      "minutes": 20.5
     },
     {
+     "player": "Johnny Furphy",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Quenton Jackson",
      "position": "G",
      "status": "Out",
-     "points": 0.49,
-     "minutes": 18.2
+     "points": 0.74,
+     "minutes": 18.5
     },
     {
      "player": "Ben Sheppard",
@@ -544,7 +544,7 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 15.4
+     "minutes": 14.9
     },
     {
      "player": "Ariel Hukporti",
@@ -589,28 +589,28 @@
    ]
   },
   "22": {
-   "loss": 0.21,
+   "loss": 0,
    "items": [
     {
      "player": "Jrue Holiday",
      "position": "G",
      "status": "Out",
-     "points": 0.21,
-     "minutes": 30.8
+     "points": 0,
+     "minutes": 31.4
     },
     {
      "player": "Yang Hansen",
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 4
+     "minutes": 5
     },
     {
      "player": "Damian Lillard",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 31.5
+     "minutes": 34
     },
     {
      "player": "Vit Krejci",

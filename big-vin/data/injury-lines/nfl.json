@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-18T01:00:33.209Z",
+ "generatedAt": "2026-12-18T07:10:20.460Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -27,7 +27,7 @@
      "player": "Wydett Williams Jr.",
      "espnId": "5099542",
      "status": "Questionable",
-     "reported": "2026-12-17T23:00Z",
+     "reported": "2026-12-18T00:52Z",
      "weight": 0.25,
      "points": 0.08
     }
@@ -775,23 +775,13 @@
   },
   "LAC": {
    "team": "LAC",
-   "loss": 0.65,
+   "loss": 0.38,
    "starter": {
     "name": "Justin Herbert",
     "espnId": "4038941",
     "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "wr2",
-     "position": "WR",
-     "player": "Tre Harris",
-     "espnId": "4686612",
-     "status": "Out",
-     "reported": "2026-12-17T23:50Z",
-     "weight": 1,
-     "points": 0.4
-    },
     {
      "group": "lb",
      "position": "LILB",
@@ -801,6 +791,16 @@
      "reported": "2026-12-17T00:31Z",
      "weight": 1,
      "points": 0.25
+    },
+    {
+     "group": "cb",
+     "position": "RCB",
+     "player": "Donte Jackson",
+     "espnId": "3843769",
+     "status": "Questionable",
+     "reported": "2026-12-18T02:19Z",
+     "weight": 0.25,
+     "points": 0.13
     }
    ],
    "notes": []
@@ -870,7 +870,7 @@
      "player": "Trent McDuffie",
      "espnId": "4426405",
      "status": "Questionable",
-     "reported": "2026-12-17T00:59Z",
+     "reported": "2026-12-18T01:23Z",
      "weight": 0.25,
      "points": 0.13
     }
@@ -1127,7 +1127,7 @@
      "player": "Kelvin Banks Jr.",
      "espnId": "4685260",
      "status": "Questionable",
-     "reported": "2026-12-16T23:09Z",
+     "reported": "2026-12-18T01:56Z",
      "weight": 0.25,
      "points": 0.15
     }
@@ -1169,7 +1169,7 @@
      "player": "Jermaine Eluemunor",
      "espnId": "3115303",
      "status": "Questionable",
-     "reported": "2026-12-18T00:01Z",
+     "reported": "2026-12-18T06:01Z",
      "weight": 0.25,
      "points": 0.1
     }
@@ -1267,13 +1267,33 @@
   },
   "SF": {
    "team": "SF",
-   "loss": 0.5,
+   "loss": 0.8,
    "starter": {
     "name": "Brock Purdy",
     "espnId": "4361741",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "wr1",
+     "position": "WR",
+     "player": "Mike Evans",
+     "espnId": "16737",
+     "status": "Questionable",
+     "reported": "2026-12-18T04:47Z",
+     "weight": 0.25,
+     "points": 0.2
+    },
+    {
+     "group": "wr2",
+     "position": "WR",
+     "player": "Deebo Samuel Sr.",
+     "espnId": "3126486",
+     "status": "Questionable",
+     "reported": "2026-12-18T05:02Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
     {
      "group": "cb",
      "position": "RCB",
@@ -1302,7 +1322,7 @@
      "player": "Jarran Reed",
      "espnId": "3115312",
      "status": "Questionable",
-     "reported": "2026-12-17T01:33Z",
+     "reported": "2026-12-18T01:15Z",
      "weight": 0.25,
      "points": 0.13
     },
@@ -1312,7 +1332,7 @@
      "player": "DeMarcus Lawrence",
      "espnId": "16802",
      "status": "Out",
-     "reported": "2026-12-17T22:21Z",
+     "reported": "2026-12-18T01:11Z",
      "weight": 1,
      "points": 0.25
     },
@@ -1322,7 +1342,7 @@
      "player": "Ty Okada",
      "espnId": "4247808",
      "status": "Out",
-     "reported": "2026-12-15T19:44Z",
+     "reported": "2026-12-18T01:04Z",
      "weight": 1,
      "points": 0.3
     }
