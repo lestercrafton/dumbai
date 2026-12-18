@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-18T19:16:35.181Z",
+ "generatedAt": "2026-12-18T23:05:02.644Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -12,6 +12,13 @@
   "1": {
    "loss": 1.83,
    "items": [
+    {
+     "player": "Aaron Wiggins",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 24.8
+    },
     {
      "player": "Mouhamed Gueye",
      "position": "F",
@@ -122,11 +129,11 @@
    "loss": 0.88,
    "items": [
     {
-     "player": "Tobi Lawal",
-     "position": "F",
+     "player": "Kyrie Irving",
+     "position": "G",
      "status": "Out",
-     "points": 0,
-     "minutes": 0
+     "points": 0.36,
+     "minutes": 30.3
     },
     {
      "player": "Jett Howard",
@@ -134,13 +141,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 5
-    },
-    {
-     "player": "Kyrie Irving",
-     "position": "G",
-     "status": "Out",
-     "points": 0.36,
-     "minutes": 30.3
     },
     {
      "player": "Sergio de Larrea",
@@ -246,21 +246,21 @@
    ]
   },
   "9": {
-   "loss": 2.47,
+   "loss": 2.96,
    "items": [
+    {
+     "player": "De'Anthony Melton",
+     "position": "G",
+     "status": "Out",
+     "points": 0.82,
+     "minutes": 25.8
+    },
     {
      "player": "Draymond Green",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 26.6
-    },
-    {
-     "player": "De'Anthony Melton",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.33,
-     "minutes": 25.8
     },
     {
      "player": "Stephen Curry",
@@ -333,14 +333,14 @@
    "loss": 0,
    "items": [
     {
-     "player": "Zeke Nnaji",
+     "player": "Aaron Gordon",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
     },
     {
-     "player": "Aaron Gordon",
+     "player": "Zeke Nnaji",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -467,13 +467,13 @@
    ]
   },
   "17": {
-   "loss": 0.03,
+   "loss": 0.07,
    "items": [
     {
      "player": "Egor Demin",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.03,
+     "status": "Out",
+     "points": 0.07,
      "minutes": 20.4
     },
     {
@@ -486,7 +486,7 @@
    ]
   },
   "18": {
-   "loss": 0,
+   "loss": 0.15,
    "items": [
     {
      "player": "Mohamed Diawara",
@@ -494,6 +494,13 @@
      "status": "Out",
      "points": 0,
      "minutes": 11
+    },
+    {
+     "player": "Landry Shamet",
+     "position": "G",
+     "status": "Out",
+     "points": 0.15,
+     "minutes": 31
     },
     {
      "player": "Miles McBride",
@@ -614,18 +621,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Jrue Holiday",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 31.4
-    },
-    {
      "player": "Yang Hansen",
      "position": "C",
      "status": "Out",
      "points": 0,
      "minutes": 5
+    },
+    {
+     "player": "Jrue Holiday",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 31.4
     },
     {
      "player": "Damian Lillard",
@@ -755,8 +762,15 @@
    ]
   },
   "27": {
-   "loss": 0,
+   "loss": 1.5,
    "items": [
+    {
+     "player": "Anthony Davis",
+     "position": "F",
+     "status": "Questionable",
+     "points": 1.5,
+     "minutes": 35.7
+    },
     {
      "player": "Tristan Vukcevic",
      "position": "F",
@@ -781,20 +795,13 @@
    ]
   },
   "28": {
-   "loss": 6.11,
+   "loss": 5.33,
    "items": [
-    {
-     "player": "Collin Murray-Boyles",
-     "position": "F",
-     "status": "Out",
-     "points": 1.11,
-     "minutes": 23.3
-    },
     {
      "player": "Jamison Battle",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.22,
+     "status": "Out",
+     "points": 0.55,
      "minutes": 22.9
     },
     {
