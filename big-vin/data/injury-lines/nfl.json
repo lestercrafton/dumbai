@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-19T18:52:03.896Z",
+ "generatedAt": "2026-12-19T22:32:48.312Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -62,7 +62,7 @@
   },
   "BAL": {
    "team": "BAL",
-   "loss": 0.86,
+   "loss": 0.64,
    "starter": {
     "name": "Jacoby Brissett",
     "espnId": "2578570",
@@ -94,10 +94,10 @@
      "position": "PK",
      "player": "Tyler Loop",
      "espnId": "4697745",
-     "status": "Injured Reserve",
-     "reported": "2026-12-18T18:44Z",
-     "weight": 1,
-     "points": 0.3
+     "status": "Questionable",
+     "reported": "2026-12-19T21:33Z",
+     "weight": 0.25,
+     "points": 0.08
     }
    ],
    "notes": []
@@ -224,7 +224,7 @@
      "player": "Denzel Boston",
      "espnId": "4832800",
      "status": "Questionable",
-     "reported": "2026-12-18T18:25Z",
+     "reported": "2026-12-19T19:07Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -300,7 +300,7 @@
   },
   "GB": {
    "team": "GB",
-   "loss": 1.4,
+   "loss": 0.9,
    "starter": {
     "name": "Jordan Love",
     "espnId": "4036378",
@@ -318,16 +318,6 @@
      "points": 0.4
     },
     {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Karl Brooks",
-     "espnId": "4373423",
-     "status": "Out",
-     "reported": "2026-12-18T19:47Z",
-     "weight": 1,
-     "points": 0.5
-    },
-    {
      "group": "cb",
      "position": "RCB",
      "player": "Brandon Cisse",
@@ -342,7 +332,7 @@
   },
   "HOU": {
    "team": "HOU",
-   "loss": 0.45,
+   "loss": 0.75,
    "starter": {
     "name": "C.J. Stroud",
     "espnId": "4432577",
@@ -388,6 +378,16 @@
      "reported": "2026-12-19T02:34Z",
      "weight": 0.25,
      "points": 0.15
+    },
+    {
+     "group": "rg",
+     "position": "RG",
+     "player": "Ed Ingram",
+     "espnId": "4242227",
+     "status": "Out",
+     "reported": "2026-12-19T02:32Z",
+     "weight": 1,
+     "points": 0.3
     },
     {
      "group": "rt",
@@ -599,13 +599,32 @@
   },
   "MIA": {
    "team": "MIA",
-   "loss": 0.4,
+   "loss": 1.11,
    "starter": {
     "name": "Malik Willis",
     "espnId": "4242512",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Malik Willis",
+     "espnId": "4242512",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-12-19T18:20Z",
+     "weight": 0.25,
+     "replacement": "Kyle McCord",
+     "starterEpaPerPlay": 0.02,
+     "starterPlays": 300,
+     "backupEpaPerPlay": -0.134,
+     "backupPlays": 200,
+     "gapEpaPerPlay": 0.15,
+     "fullPoints": 4.7,
+     "alreadyInRatings": 0.4,
+     "points": 0.71
+    },
     {
      "group": "rb1",
      "position": "RB",
@@ -653,7 +672,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 0.88,
+   "loss": 0.45,
    "starter": {
     "name": "Tommy DeVito",
     "espnId": "4240391",
@@ -685,49 +704,9 @@
      "player": "DeMario Douglas",
      "espnId": "4427095",
      "status": "Questionable",
-     "reported": "2026-12-18T21:41Z",
+     "reported": "2026-12-19T20:29Z",
      "weight": 0.25,
      "points": 0.2
-    },
-    {
-     "group": "rb1",
-     "position": "RB",
-     "player": "Rhamondre Stevenson",
-     "espnId": "4569173",
-     "status": "Questionable",
-     "reported": "2026-12-18T21:33Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
-    {
-     "group": "lt",
-     "position": "LT",
-     "player": "Will Campbell",
-     "espnId": "4685298",
-     "status": "Questionable",
-     "reported": "2026-12-17T21:38Z",
-     "weight": 0.25,
-     "points": 0.15
-    },
-    {
-     "group": "rg",
-     "position": "RG",
-     "player": "Matt Pryor",
-     "espnId": "3055886",
-     "status": "Questionable",
-     "reported": "2026-12-17T21:40Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "rt",
-     "position": "RT",
-     "player": "Morgan Moses",
-     "espnId": "16771",
-     "status": "Questionable",
-     "reported": "2026-12-17T21:39Z",
-     "weight": 0.25,
-     "points": 0.1
     }
    ],
    "notes": [
@@ -830,7 +809,7 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 0.63,
+   "loss": 0.4,
    "starter": {
     "name": "Joe Milton III",
     "espnId": "4360698",
@@ -843,29 +822,9 @@
      "player": "Dallas Goedert",
      "espnId": "3121023",
      "status": "Out",
-     "reported": "2026-12-17T20:58Z",
+     "reported": "2026-12-19T20:32Z",
      "weight": 1,
      "points": 0.4
-    },
-    {
-     "group": "cb",
-     "position": "LCB",
-     "player": "Jonathan Jones",
-     "espnId": "2971027",
-     "status": "Questionable",
-     "reported": "2026-12-16T00:56Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "c",
-     "position": "C",
-     "player": "Drew Kendall",
-     "espnId": "4567802",
-     "status": "Questionable",
-     "reported": "2026-12-16T00:24Z",
-     "weight": 0.25,
-     "points": 0.1
     }
    ],
    "notes": [
@@ -940,7 +899,7 @@
   },
   "SEA": {
    "team": "SEA",
-   "loss": 0.68,
+   "loss": 0.55,
    "starter": {
     "name": "Sam Darnold",
     "espnId": "3912547",
@@ -948,22 +907,12 @@
    },
    "items": [
     {
-     "group": "edge",
-     "position": "RDE",
-     "player": "Jarran Reed",
-     "espnId": "3115312",
-     "status": "Questionable",
-     "reported": "2026-12-18T01:15Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
      "group": "lb",
      "position": "WLB",
      "player": "DeMarcus Lawrence",
      "espnId": "16802",
      "status": "Out",
-     "reported": "2026-12-18T01:11Z",
+     "reported": "2026-12-19T20:38Z",
      "weight": 1,
      "points": 0.25
     },
@@ -973,7 +922,7 @@
      "player": "Ty Okada",
      "espnId": "4247808",
      "status": "Out",
-     "reported": "2026-12-18T01:04Z",
+     "reported": "2026-12-19T20:38Z",
      "weight": 1,
      "points": 0.3
     }
@@ -1024,13 +973,23 @@
   },
   "TEN": {
    "team": "TEN",
-   "loss": 0.1,
+   "loss": 0.18,
    "starter": {
     "name": "Cam Ward",
     "espnId": "4688380",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "lg",
+     "position": "LG",
+     "player": "Peter Skoronski",
+     "espnId": "4429100",
+     "status": "Questionable",
+     "reported": "2026-12-19T21:03Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
     {
      "group": "rt",
      "position": "RT",
