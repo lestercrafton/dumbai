@@ -2,14 +2,14 @@
  "schema": "big-vin-totals/1",
  "version": "bv-nfl-totals-v1",
  "sport": "nfl",
- "generatedAt": "2026-12-20T18:50:05.883Z",
+ "generatedAt": "2026-12-20T22:47:33.867Z",
  "method": "Offense and defense points ratings fit to nflverse finals (ridge shrinkage, 150-day half-life, home edge, indoor edge; for basketball the ratings are points per game, so pace is inside them). Game total = both teams’ expected points. Injuries: 60% of each team’s offensive injury value comes off its own points; 60% of its defensive injury value is added to the opponent’s points. A total 4+ points from the market with no injury or weather explanation is halved toward the market and marked for review.",
  "record": {
-  "wins": 52,
-  "losses": 43,
+  "wins": 55,
+  "losses": 47,
   "pushes": 0,
-  "pending": 14,
-  "bankroll": 541.78,
+  "pending": 7,
+  "bankroll": 527.2,
   "bankrollStart": 500
  },
  "backtest": {
@@ -2682,9 +2682,12 @@
    "awayPoints": 20.8,
    "injuryEffect": 0.24,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 43,
+   "stake": {
+    "stake": 10.84,
+    "net": 9.68
+   }
   },
   "401873128": {
    "side": "over",
@@ -2706,9 +2709,12 @@
     "unshrunkTotal": 44.82,
     "note": "Gap of 5.32 points vs the market total, of which injuries and weather explain 0.11; the unexplained part is halved toward the market and marked for review."
    },
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 26,
+   "stake": {
+    "stake": 10.84,
+    "net": -10.84
+   }
   },
   "401873129": {
    "side": "under",
@@ -2730,9 +2736,12 @@
     "unshrunkTotal": 50.76,
     "note": "Gap of 4.74 points vs the market total; the unexplained part is halved toward the market and marked for review."
    },
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 65,
+   "stake": {
+    "stake": 10.84,
+    "net": -10.84
+   }
   },
   "401873130": {
    "side": null,
@@ -2766,9 +2775,12 @@
    "awayPoints": 24.2,
    "injuryEffect": 0.24,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 34,
+   "stake": {
+    "stake": 10.84,
+    "net": 9.59
+   }
   },
   "401873132": {
    "side": "over",
@@ -2784,9 +2796,12 @@
    "awayPoints": 19.6,
    "injuryEffect": -3.28,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 26,
+   "stake": {
+    "stake": 10.84,
+    "net": -10.84
+   }
   },
   "401873133": {
    "side": "over",
@@ -2802,9 +2817,12 @@
    "awayPoints": 19.9,
    "injuryEffect": 0.48,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 35,
+   "stake": {
+    "stake": 10.84,
+    "net": -10.84
+   }
   },
   "401873134": {
    "side": "over",
@@ -2820,9 +2838,12 @@
    "awayPoints": 19.7,
    "injuryEffect": -0.55,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "win",
+   "actualTotal": 52,
+   "stake": {
+    "stake": 10.84,
+    "net": 9.51
+   }
   },
   "401873135": {
    "side": "over",
