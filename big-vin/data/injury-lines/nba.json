@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-20T13:46:12.002Z",
+ "generatedAt": "2026-12-20T17:52:54.669Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -136,6 +136,13 @@
    "loss": 0.59,
    "items": [
     {
+     "player": "Kyrie Irving",
+     "position": "G",
+     "status": "Out",
+     "points": 0.07,
+     "minutes": 30.8
+    },
+    {
      "player": "Sergio de Larrea",
      "position": "F",
      "status": "Out",
@@ -155,13 +162,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 5
-    },
-    {
-     "player": "Kyrie Irving",
-     "position": "G",
-     "status": "Out",
-     "points": 0.07,
-     "minutes": 30.8
     },
     {
      "player": "P.J. Washington",
@@ -360,13 +360,6 @@
    "loss": 4.5,
    "items": [
     {
-     "player": "Matisse Thybulle",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 20.7
-    },
-    {
      "player": "Adou Thiero",
      "position": "F",
      "status": "Out",
@@ -374,11 +367,11 @@
      "minutes": 9.5
     },
     {
-     "player": "Bronny James",
+     "player": "Matisse Thybulle",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 0
+     "minutes": 20.7
     },
     {
      "player": "Luka Doncic",
@@ -386,6 +379,13 @@
      "status": "Out",
      "points": 4.5,
      "minutes": 37
+    },
+    {
+     "player": "Bronny James",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     }
    ]
   },
@@ -499,15 +499,8 @@
    ]
   },
   "19": {
-   "loss": 3.19,
+   "loss": 3.16,
    "items": [
-    {
-     "player": "Goga Bitadze",
-     "position": "C",
-     "status": "Out",
-     "points": 0.03,
-     "minutes": 27.6
-    },
     {
      "player": "Noah Penda",
      "position": "F",
@@ -546,8 +539,22 @@
    ]
   },
   "20": {
-   "loss": 0,
+   "loss": 0.35,
    "items": [
+    {
+     "player": "Dominick Barlow",
+     "position": "F",
+     "status": "Day-To-Day",
+     "points": 0.1,
+     "minutes": 19.8
+    },
+    {
+     "player": "Joel Embiid",
+     "position": "C",
+     "status": "Day-To-Day",
+     "points": 0.25,
+     "minutes": 31.4
+    },
     {
      "player": "Jabari Walker",
      "position": "F",
@@ -825,6 +832,13 @@
    "loss": 0,
    "items": [
     {
+     "player": "Cameron Boozer",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Karim Lopez",
      "position": "F",
      "status": "Out",
@@ -837,13 +851,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 5.3
-    },
-    {
-     "player": "Cameron Boozer",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Ty Jerome",
