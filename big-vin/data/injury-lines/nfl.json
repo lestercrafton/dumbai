@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-20T17:52:47.192Z",
+ "generatedAt": "2026-12-20T18:49:57.479Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -743,7 +743,7 @@
      "espnId": "4360698",
      "starterBasis": "depth chart QB1 (injured)",
      "status": "Questionable",
-     "reported": "2026-12-20T01:32Z",
+     "reported": "2026-12-20T17:53Z",
      "weight": 0.25,
      "replacement": "Tanner McKee",
      "starterEpaPerPlay": -0.024,
@@ -930,13 +930,24 @@
   },
   "TEN": {
    "team": "TEN",
-   "loss": 0,
+   "loss": 0.2,
    "starter": {
     "name": "Cam Ward",
     "espnId": "4688380",
     "basis": "depth chart QB1"
    },
-   "items": [],
+   "items": [
+    {
+     "group": "wr1",
+     "position": "WR",
+     "player": "Carnell Tate",
+     "espnId": "4871023",
+     "status": "Questionable",
+     "reported": "2026-12-20T18:34Z",
+     "weight": 0.25,
+     "points": 0.2
+    }
+   ],
    "notes": []
   },
   "WAS": {

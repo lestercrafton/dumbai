@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-20T17:52:54.669Z",
+ "generatedAt": "2026-12-20T18:50:02.908Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -194,6 +194,13 @@
   "8": {
    "loss": 1.48,
    "items": [
+    {
+     "player": "Jalen Duren",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 17
+    },
     {
      "player": "Javonte Green",
      "position": "G",
@@ -390,20 +397,26 @@
    ]
   },
   "14": {
-   "loss": 0.05,
-   "items": [
-    {
-     "player": "Davion Mitchell",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.05,
-     "minutes": 35
-    }
-   ]
+   "loss": 0,
+   "items": []
   },
   "15": {
    "loss": 1.29,
    "items": [
+    {
+     "player": "Caris LeVert",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 12.8
+    },
+    {
+     "player": "Nate Ament",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 19.4
+    },
     {
      "player": "Jaime Jaquez Jr.",
      "position": "F",
@@ -424,6 +437,13 @@
    "loss": 2.06,
    "items": [
     {
+     "player": "Donte DiVincenzo",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
      "player": "Terrence Shannon Jr.",
      "position": "G",
      "status": "Out",
@@ -436,13 +456,6 @@
      "status": "Out",
      "points": 1.26,
      "minutes": 19.5
-    },
-    {
-     "player": "Donte DiVincenzo",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Anthony Edwards",
