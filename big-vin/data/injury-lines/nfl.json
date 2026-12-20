@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-19T22:32:48.312Z",
+ "generatedAt": "2026-12-20T01:26:44.447Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -104,7 +104,7 @@
   },
   "BUF": {
    "team": "BUF",
-   "loss": 0.06,
+   "loss": 0.75,
    "starter": {
     "name": "Josh Allen",
     "espnId": "3918298",
@@ -112,14 +112,24 @@
    },
    "items": [
     {
+     "group": "edge",
+     "position": "LDE",
+     "player": "T.J. Sanders",
+     "espnId": "4684527",
+     "status": "Out",
+     "reported": "2026-12-19T23:54Z",
+     "weight": 1,
+     "points": 0.5
+    },
+    {
      "group": "lb",
      "position": "WLB",
      "player": "Greg Rousseau",
      "espnId": "4362506",
-     "status": "Questionable",
-     "reported": "2026-12-19T16:09Z",
-     "weight": 0.25,
-     "points": 0.06
+     "status": "Out",
+     "reported": "2026-12-20T00:02Z",
+     "weight": 1,
+     "points": 0.25
     }
    ],
    "notes": []
@@ -181,7 +191,7 @@
      "player": "Colston Loveland",
      "espnId": "4723086",
      "status": "Out",
-     "reported": "2026-12-15T19:44Z",
+     "reported": "2026-12-19T23:52Z",
      "weight": 1,
      "points": 0.4
     },
@@ -191,7 +201,7 @@
      "player": "Cam Lewis",
      "espnId": "3916577",
      "status": "Out",
-     "reported": "2026-12-17T19:46Z",
+     "reported": "2026-12-19T23:52Z",
      "weight": 1,
      "points": 0.3
     }
@@ -365,7 +375,7 @@
      "player": "Henry To'oTo'o",
      "espnId": "4426350",
      "status": "Questionable",
-     "reported": "2026-12-19T00:56Z",
+     "reported": "2026-12-20T00:15Z",
      "weight": 0.25,
      "points": 0.06
     },
@@ -809,13 +819,32 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 0.4,
+   "loss": 0.81,
    "starter": {
     "name": "Joe Milton III",
     "espnId": "4360698",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Joe Milton III",
+     "espnId": "4360698",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-12-20T00:47Z",
+     "weight": 0.25,
+     "replacement": "Tanner McKee",
+     "starterEpaPerPlay": -0.041,
+     "starterPlays": 190,
+     "backupEpaPerPlay": -0.106,
+     "backupPlays": 166,
+     "gapEpaPerPlay": 0.06,
+     "fullPoints": 2,
+     "alreadyInRatings": 0.5,
+     "points": 0.25
+    },
     {
      "group": "te1",
      "position": "TE",
@@ -825,6 +854,26 @@
      "reported": "2026-12-19T20:32Z",
      "weight": 1,
      "points": 0.4
+    },
+    {
+     "group": "rb1",
+     "position": "RB",
+     "player": "Saquon Barkley",
+     "espnId": "3929630",
+     "status": "Questionable",
+     "reported": "2026-12-20T00:59Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
+    {
+     "group": "lb",
+     "position": "WLB",
+     "player": "Nolan Smith Jr.",
+     "espnId": "4426331",
+     "status": "Questionable",
+     "reported": "2026-12-19T22:47Z",
+     "weight": 0.25,
+     "points": 0.06
     }
    ],
    "notes": [
@@ -899,7 +948,7 @@
   },
   "SEA": {
    "team": "SEA",
-   "loss": 0.55,
+   "loss": 0.68,
    "starter": {
     "name": "Sam Darnold",
     "espnId": "3912547",
@@ -925,6 +974,16 @@
      "reported": "2026-12-19T20:38Z",
      "weight": 1,
      "points": 0.3
+    },
+    {
+     "group": "cb",
+     "position": "RCB",
+     "player": "Josh Jobe",
+     "espnId": "4372020",
+     "status": "Questionable",
+     "reported": "2026-12-19T23:38Z",
+     "weight": 0.25,
+     "points": 0.13
     }
    ],
    "notes": []
@@ -944,7 +1003,7 @@
      "player": "Bucky Irving",
      "espnId": "4596448",
      "status": "Out",
-     "reported": "2026-12-18T16:36Z",
+     "reported": "2026-12-19T23:14Z",
      "weight": 1,
      "points": 0.4
     },
