@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-20T01:26:44.447Z",
+ "generatedAt": "2026-12-20T07:04:23.237Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -178,7 +178,7 @@
   },
   "CHI": {
    "team": "CHI",
-   "loss": 0.7,
+   "loss": 0.78,
    "starter": {
     "name": "Caleb Williams",
     "espnId": "4431611",
@@ -194,6 +194,16 @@
      "reported": "2026-12-19T23:52Z",
      "weight": 1,
      "points": 0.4
+    },
+    {
+     "group": "s",
+     "position": "SS",
+     "player": "Dillon Thieneman",
+     "espnId": "4954445",
+     "status": "Questionable",
+     "reported": "2026-12-20T03:07Z",
+     "weight": 0.25,
+     "points": 0.08
     },
     {
      "group": "s",
@@ -492,7 +502,7 @@
      "player": "Jaylon Moore",
      "espnId": "4043041",
      "status": "Questionable",
-     "reported": "2026-12-18T23:57Z",
+     "reported": "2026-12-20T01:36Z",
      "weight": 0.25,
      "points": 0.15
     }
@@ -501,13 +511,23 @@
   },
   "LV": {
    "team": "LV",
-   "loss": 0.08,
+   "loss": 0.16,
    "starter": {
     "name": "Fernando Mendoza",
     "espnId": "4837248",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "s",
+     "position": "SS",
+     "player": "Jeremy Chinn",
+     "espnId": "4043169",
+     "status": "Questionable",
+     "reported": "2026-12-20T04:14Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
     {
      "group": "rg",
      "position": "RG",
@@ -819,7 +839,7 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 0.81,
+   "loss": 0.87,
    "starter": {
     "name": "Joe Milton III",
     "espnId": "4360698",
@@ -833,17 +853,17 @@
      "espnId": "4360698",
      "starterBasis": "depth chart QB1 (injured)",
      "status": "Questionable",
-     "reported": "2026-12-20T00:47Z",
+     "reported": "2026-12-20T01:45Z",
      "weight": 0.25,
      "replacement": "Tanner McKee",
-     "starterEpaPerPlay": -0.041,
-     "starterPlays": 190,
-     "backupEpaPerPlay": -0.106,
-     "backupPlays": 166,
-     "gapEpaPerPlay": 0.06,
-     "fullPoints": 2,
+     "starterEpaPerPlay": -0.024,
+     "starterPlays": 221,
+     "backupEpaPerPlay": -0.105,
+     "backupPlays": 174,
+     "gapEpaPerPlay": 0.08,
+     "fullPoints": 2.49,
      "alreadyInRatings": 0.5,
-     "points": 0.25
+     "points": 0.31
     },
     {
      "group": "te1",
@@ -876,9 +896,7 @@
      "points": 0.06
     }
    ],
-   "notes": [
-    "Usage leader Jalen Hurts is not the resolved starter."
-   ]
+   "notes": []
   },
   "PIT": {
    "team": "PIT",
@@ -981,7 +999,7 @@
      "player": "Josh Jobe",
      "espnId": "4372020",
      "status": "Questionable",
-     "reported": "2026-12-19T23:38Z",
+     "reported": "2026-12-20T01:30Z",
      "weight": 0.25,
      "points": 0.13
     }
@@ -1045,7 +1063,7 @@
      "player": "Peter Skoronski",
      "espnId": "4429100",
      "status": "Questionable",
-     "reported": "2026-12-19T21:03Z",
+     "reported": "2026-12-20T01:40Z",
      "weight": 0.25,
      "points": 0.08
     },

@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-20T01:26:50.048Z",
+ "generatedAt": "2026-12-20T07:04:31.035Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -10,14 +10,14 @@
  ],
  "teams": {
   "1": {
-   "loss": 1.83,
+   "loss": 2.08,
    "items": [
     {
      "player": "Aaron Wiggins",
      "position": "G",
      "status": "Out",
-     "points": 0,
-     "minutes": 24.8
+     "points": 0.02,
+     "minutes": 25.4
     },
     {
      "player": "Mouhamed Gueye",
@@ -37,8 +37,8 @@
      "player": "Jalen Johnson",
      "position": "F",
      "status": "Out",
-     "points": 1.83,
-     "minutes": 30.8
+     "points": 2.06,
+     "minutes": 30.9
     },
     {
      "player": "Asa Newell",
@@ -102,7 +102,7 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 15.7
+     "minutes": 16.3
     },
     {
      "player": "Jalen Smith",
@@ -133,7 +133,7 @@
    ]
   },
   "6": {
-   "loss": 0.88,
+   "loss": 0.59,
    "items": [
     {
      "player": "Sergio de Larrea",
@@ -160,8 +160,8 @@
      "player": "Kyrie Irving",
      "position": "G",
      "status": "Out",
-     "points": 0.36,
-     "minutes": 30.3
+     "points": 0.07,
+     "minutes": 30.8
     },
     {
      "player": "P.J. Washington",
@@ -180,14 +180,14 @@
    ]
   },
   "7": {
-   "loss": 0.22,
+   "loss": 0.35,
    "items": [
     {
      "player": "Trevon Brazile",
      "position": "F",
      "status": "Out",
-     "points": 0.22,
-     "minutes": 17.8
+     "points": 0.35,
+     "minutes": 18.4
     }
    ]
   },
@@ -317,21 +317,28 @@
    ]
   },
   "12": {
-   "loss": 0.08,
+   "loss": 0.3,
    "items": [
     {
-     "player": "Zeke Nnaji",
-     "position": "F",
+     "player": "Yanic Konan Niederhauser",
+     "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 0
+     "minutes": 16
     },
     {
      "player": "Brandon Ingram",
      "position": "F",
-     "status": "Day-To-Day",
-     "points": 0.08,
+     "status": "Questionable",
+     "points": 0.3,
      "minutes": 30
+    },
+    {
+     "player": "Aaron Gordon",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     },
     {
      "player": "Bradley Beal",
@@ -350,14 +357,14 @@
    ]
   },
   "13": {
-   "loss": 4.19,
+   "loss": 4.5,
    "items": [
     {
      "player": "Matisse Thybulle",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 21.3
+     "minutes": 20.7
     },
     {
      "player": "Adou Thiero",
@@ -377,8 +384,8 @@
      "player": "Luka Doncic",
      "position": "G",
      "status": "Out",
-     "points": 4.19,
-     "minutes": 36.5
+     "points": 4.5,
+     "minutes": 37
     }
    ]
   },
@@ -492,8 +499,15 @@
    ]
   },
   "19": {
-   "loss": 2.84,
+   "loss": 3.19,
    "items": [
+    {
+     "player": "Goga Bitadze",
+     "position": "C",
+     "status": "Out",
+     "points": 0.03,
+     "minutes": 27.6
+    },
     {
      "player": "Noah Penda",
      "position": "F",
@@ -519,8 +533,8 @@
      "player": "Franz Wagner",
      "position": "F",
      "status": "Out",
-     "points": 2.84,
-     "minutes": 33.6
+     "points": 3.16,
+     "minutes": 32.8
     },
     {
      "player": "Izaiyah Nelson",
@@ -598,7 +612,7 @@
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 34
+     "minutes": 0
     },
     {
      "player": "Vit Krejci",
