@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-20T22:47:23.055Z",
+ "generatedAt": "2026-12-21T02:39:16.176Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -14,13 +14,32 @@
  "teams": {
   "ARI": {
    "team": "ARI",
-   "loss": 0.4,
+   "loss": 0.91,
    "starter": {
     "name": "Kedon Slovis",
     "espnId": "4428512",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Kedon Slovis",
+     "espnId": "4428512",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-12-20T23:04Z",
+     "weight": 0.25,
+     "replacement": "Carson Beck",
+     "starterEpaPerPlay": -0.029,
+     "starterPlays": 65,
+     "backupEpaPerPlay": -0.115,
+     "backupPlays": 47,
+     "gapEpaPerPlay": 0.09,
+     "fullPoints": 2.62,
+     "alreadyInRatings": 0.5,
+     "points": 0.33
+    },
     {
      "group": "s",
      "position": "FS",
@@ -32,12 +51,32 @@
      "points": 0.3
     },
     {
+     "group": "lg",
+     "position": "LG",
+     "player": "Isaac Seumalo",
+     "espnId": "2978247",
+     "status": "Questionable",
+     "reported": "2026-12-21T00:29Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
+    {
      "group": "c",
      "position": "C",
      "player": "Hjalte Froholdt",
      "espnId": "3886633",
      "status": "Questionable",
      "reported": "2026-12-20T21:55Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
+    {
+     "group": "rt",
+     "position": "RT",
+     "player": "Jayden Williams",
+     "espnId": "4709718",
+     "status": "Questionable",
+     "reported": "2026-12-20T22:56Z",
      "weight": 0.25,
      "points": 0.1
     }
@@ -296,18 +335,29 @@
   },
   "DAL": {
    "team": "DAL",
-   "loss": 0,
+   "loss": 0.13,
    "starter": {
     "name": "Dak Prescott",
     "espnId": "2577417",
     "basis": "depth chart QB1"
    },
-   "items": [],
+   "items": [
+    {
+     "group": "cb",
+     "position": "RCB",
+     "player": "Cobie Durant",
+     "espnId": "4384549",
+     "status": "Questionable",
+     "reported": "2026-12-20T23:55Z",
+     "weight": 0.25,
+     "points": 0.13
+    }
+   ],
    "notes": []
   },
   "DEN": {
    "team": "DEN",
-   "loss": 0.35,
+   "loss": 0.41,
    "starter": {
     "name": "Bo Nix",
     "espnId": "4426338",
@@ -325,12 +375,22 @@
      "points": 0.25
     },
     {
+     "group": "lb",
+     "position": "LILB",
+     "player": "Alex Singleton",
+     "espnId": "2612151",
+     "status": "Questionable",
+     "reported": "2026-12-20T23:56Z",
+     "weight": 0.25,
+     "points": 0.06
+    },
+    {
      "group": "rt",
      "position": "RT",
      "player": "Mike McGlinchey",
      "espnId": "3052885",
      "status": "Questionable",
-     "reported": "2026-12-20T22:08Z",
+     "reported": "2026-12-20T22:53Z",
      "weight": 0.25,
      "points": 0.1
     }
@@ -712,24 +772,13 @@
   },
   "MIN": {
    "team": "MIN",
-   "loss": 0.1,
+   "loss": 0,
    "starter": {
     "name": "Kirk Cousins",
     "espnId": "14880",
     "basis": "depth chart QB1"
    },
-   "items": [
-    {
-     "group": "te1",
-     "position": "TE",
-     "player": "T.J. Hockenson",
-     "espnId": "4036133",
-     "status": "Questionable",
-     "reported": "2026-12-20T12:20Z",
-     "weight": 0.25,
-     "points": 0.1
-    }
-   ],
+   "items": [],
    "notes": []
   },
   "NE": {
@@ -912,7 +961,7 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 0.87,
+   "loss": 1.8,
    "starter": {
     "name": "Joe Milton III",
     "espnId": "4360698",
@@ -925,9 +974,9 @@
      "player": "Joe Milton III",
      "espnId": "4360698",
      "starterBasis": "depth chart QB1 (injured)",
-     "status": "Questionable",
-     "reported": "2026-12-20T17:53Z",
-     "weight": 0.25,
+     "status": "Doubtful",
+     "reported": "2026-12-20T23:19Z",
+     "weight": 1,
      "replacement": "Tanner McKee",
      "starterEpaPerPlay": -0.024,
      "starterPlays": 221,
@@ -936,7 +985,7 @@
      "gapEpaPerPlay": 0.08,
      "fullPoints": 2.49,
      "alreadyInRatings": 0.5,
-     "points": 0.31
+     "points": 1.24
     },
     {
      "group": "te1",
