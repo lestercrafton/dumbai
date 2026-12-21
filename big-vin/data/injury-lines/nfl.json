@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-21T19:58:30.842Z",
+ "generatedAt": "2026-12-21T21:44:48.203Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -314,7 +314,7 @@
      "player": "Quincy Williams",
      "espnId": "3110565",
      "status": "Questionable",
-     "reported": "2026-12-21T17:09Z",
+     "reported": "2026-12-21T19:45Z",
      "weight": 0.25,
      "points": 0.06
     },
@@ -324,7 +324,7 @@
      "player": "Tyson Campbell",
      "espnId": "4379397",
      "status": "Questionable",
-     "reported": "2026-12-20T20:35Z",
+     "reported": "2026-12-21T20:56Z",
      "weight": 0.25,
      "points": 0.13
     },
@@ -422,7 +422,7 @@
      "player": "Amon-Ra St. Brown",
      "espnId": "4374302",
      "status": "Questionable",
-     "reported": "2026-12-21T05:03Z",
+     "reported": "2026-12-21T21:12Z",
      "weight": 0.25,
      "points": 0.2
     },
@@ -802,13 +802,34 @@
   },
   "MIN": {
    "team": "MIN",
-   "loss": 0,
+   "loss": 0.38,
    "starter": {
     "name": "Kirk Cousins",
     "espnId": "14880",
     "basis": "depth chart QB1"
    },
-   "items": [],
+   "items": [
+    {
+     "group": "lb",
+     "position": "WLB",
+     "player": "Kyle Van Noy",
+     "espnId": "16772",
+     "status": "Doubtful",
+     "reported": "2026-12-21T20:37Z",
+     "weight": 1,
+     "points": 0.25
+    },
+    {
+     "group": "cb",
+     "position": "RCB",
+     "player": "James Pierre",
+     "espnId": "4259252",
+     "status": "Questionable",
+     "reported": "2026-12-21T20:36Z",
+     "weight": 0.25,
+     "points": 0.13
+    }
+   ],
    "notes": []
   },
   "NE": {
@@ -870,7 +891,7 @@
      "espnId": "4360689",
      "starterBasis": "depth chart QB1 (injured)",
      "status": "Out",
-     "reported": "2026-12-21T17:37Z",
+     "reported": "2026-12-21T19:53Z",
      "weight": 1,
      "replacement": "Spencer Rattler",
      "starterEpaPerPlay": 0.013,
@@ -1042,7 +1063,7 @@
   },
   "PIT": {
    "team": "PIT",
-   "loss": 0.65,
+   "loss": 1.44,
    "starter": {
     "name": "Mason Rudolph",
     "espnId": "3116407",
@@ -1055,9 +1076,9 @@
      "player": "Mason Rudolph",
      "espnId": "3116407",
      "starterBasis": "depth chart QB1 (injured)",
-     "status": "Questionable",
-     "reported": "2026-12-21T01:28Z",
-     "weight": 0.25,
+     "status": "Out",
+     "reported": "2026-12-21T20:14Z",
+     "weight": 1,
      "replacement": "Will Howard",
      "starterEpaPerPlay": -0.011,
      "starterPlays": 174,
@@ -1066,7 +1087,7 @@
      "gapEpaPerPlay": 0.07,
      "fullPoints": 2.12,
      "alreadyInRatings": 0.5,
-     "points": 0.27
+     "points": 1.06
     },
     {
      "group": "dt",
@@ -1212,7 +1233,7 @@
      "player": "Tristan Wirfs",
      "espnId": "4240589",
      "status": "Questionable",
-     "reported": "2026-12-21T17:36Z",
+     "reported": "2026-12-21T20:33Z",
      "weight": 0.25,
      "points": 0.15
     }
@@ -1253,7 +1274,7 @@
   },
   "WAS": {
    "team": "WAS",
-   "loss": 0.5,
+   "loss": 0.8,
    "starter": {
     "name": "Jayden Daniels",
     "espnId": "4426348",
@@ -1269,6 +1290,16 @@
      "reported": "2026-12-21T17:46Z",
      "weight": 1,
      "points": 0.5
+    },
+    {
+     "group": "pk",
+     "position": "PK",
+     "player": "Drew Stevens",
+     "espnId": "5081335",
+     "status": "Out",
+     "reported": "2026-12-21T20:07Z",
+     "weight": 1,
+     "points": 0.3
     }
    ],
    "notes": []

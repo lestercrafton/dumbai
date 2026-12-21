@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-21T19:58:35.954Z",
+ "generatedAt": "2026-12-21T21:44:54.280Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -284,8 +284,15 @@
    ]
   },
   "11": {
-   "loss": 4.04,
+   "loss": 4.48,
    "items": [
+    {
+     "player": "T.J. McConnell",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.44,
+     "minutes": 16
+    },
     {
      "player": "Braden Smith",
      "position": "G",
@@ -317,21 +324,21 @@
    ]
   },
   "12": {
-   "loss": 0,
+   "loss": 1.09,
    "items": [
     {
-     "player": "Yanic Konan Niederhauser",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 15
-    },
-    {
-     "player": "Aaron Gordon",
+     "player": "Isaiah Jackson",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 0
+     "minutes": 14.4
+    },
+    {
+     "player": "Darius Garland",
+     "position": "G",
+     "status": "Out",
+     "points": 1.09,
+     "minutes": 31
     },
     {
      "player": "Bradley Beal",
@@ -351,7 +358,15 @@
   },
   "13": {
    "loss": 0,
-   "items": []
+   "items": [
+    {
+     "player": "Adou Thiero",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 9.5
+    }
+   ]
   },
   "14": {
    "loss": 0,
@@ -822,13 +837,20 @@
    ]
   },
   "28": {
-   "loss": 5.64,
+   "loss": 5.1,
    "items": [
+    {
+     "player": "Trayce Jackson-Davis",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 8.7
+    },
     {
      "player": "Jakob Poeltl",
      "position": "C",
-     "status": "Out",
-     "points": 0.9,
+     "status": "Questionable",
+     "points": 0.36,
      "minutes": 27.7
     },
     {
@@ -844,13 +866,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Trayce Jackson-Davis",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 8.7
     }
    ]
   },
