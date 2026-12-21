@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-21T02:39:16.176Z",
+ "generatedAt": "2026-12-21T09:41:17.982Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -399,13 +399,23 @@
   },
   "DET": {
    "team": "DET",
-   "loss": 0.3,
+   "loss": 0.5,
    "starter": {
     "name": "Jared Goff",
     "espnId": "3046779",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "wr1",
+     "position": "WR",
+     "player": "Amon-Ra St. Brown",
+     "espnId": "4374302",
+     "status": "Questionable",
+     "reported": "2026-12-21T05:03Z",
+     "weight": 0.25,
+     "points": 0.2
+    },
     {
      "group": "s",
      "position": "SS",
@@ -910,7 +920,7 @@
      "player": "Deonte Banks",
      "espnId": "4428328",
      "status": "Questionable",
-     "reported": "2026-12-20T19:17Z",
+     "reported": "2026-12-20T18:50Z",
      "weight": 0.25,
      "points": 0.13
     },
@@ -1022,13 +1032,32 @@
   },
   "PIT": {
    "team": "PIT",
-   "loss": 0.3,
+   "loss": 0.57,
    "starter": {
     "name": "Mason Rudolph",
     "espnId": "3116407",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Mason Rudolph",
+     "espnId": "3116407",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-12-21T01:28Z",
+     "weight": 0.25,
+     "replacement": "Will Howard",
+     "starterEpaPerPlay": -0.011,
+     "starterPlays": 174,
+     "backupEpaPerPlay": -0.08,
+     "backupPlays": 0,
+     "gapEpaPerPlay": 0.07,
+     "fullPoints": 2.12,
+     "alreadyInRatings": 0.5,
+     "points": 0.27
+    },
     {
      "group": "pk",
      "position": "PK",
