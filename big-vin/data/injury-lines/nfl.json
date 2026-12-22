@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-22T17:14:06.489Z",
+ "generatedAt": "2026-12-22T20:00:29.143Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -96,7 +96,7 @@
      "player": "Rashod Bateman",
      "espnId": "4360939",
      "status": "Out",
-     "reported": "2026-12-22T16:20Z",
+     "reported": "2026-12-21T23:18Z",
      "weight": 1,
      "points": 0.4
     },
@@ -221,20 +221,39 @@
   },
   "CIN": {
    "team": "CIN",
-   "loss": 0.24,
+   "loss": 1.88,
    "starter": {
     "name": "Joe Burrow",
     "espnId": "3915511",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Joe Burrow",
+     "espnId": "3915511",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-12-22T19:06Z",
+     "weight": 0.25,
+     "replacement": "Joe Flacco",
+     "starterEpaPerPlay": 0.118,
+     "starterPlays": 729,
+     "backupEpaPerPlay": -0.071,
+     "backupPlays": 233,
+     "gapEpaPerPlay": 0.19,
+     "fullPoints": 5.79,
+     "alreadyInRatings": 0,
+     "points": 1.45
+    },
     {
      "group": "rb1",
      "position": "RB",
      "player": "Chase Brown",
      "espnId": "4362238",
      "status": "Questionable",
-     "reported": "2026-12-22T15:32Z",
+     "reported": "2026-12-22T18:04Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -243,10 +262,10 @@
      "position": "SLB",
      "player": "Swayze Bozeman",
      "espnId": "4570546",
-     "status": "Questionable",
-     "reported": "2026-12-20T20:43Z",
-     "weight": 0.25,
-     "points": 0.06
+     "status": "Out",
+     "reported": "2026-12-22T18:57Z",
+     "weight": 1,
+     "points": 0.25
     },
     {
      "group": "s",
