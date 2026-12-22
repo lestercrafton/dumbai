@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-22T02:24:55.339Z",
+ "generatedAt": "2026-12-22T09:32:56.120Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -392,7 +392,7 @@
   },
   "GB": {
    "team": "GB",
-   "loss": 1,
+   "loss": 1.5,
    "starter": {
     "name": "Jordan Love",
     "espnId": "4036378",
@@ -418,6 +418,16 @@
      "reported": "2026-12-20T21:53Z",
      "weight": 0.25,
      "points": 0.1
+    },
+    {
+     "group": "edge",
+     "position": "LDE",
+     "player": "Warren Brinson",
+     "espnId": "4429136",
+     "status": "Injured Reserve",
+     "reported": "2026-12-19T02:45Z",
+     "weight": 1,
+     "points": 0.5
     },
     {
      "group": "cb",
@@ -601,13 +611,23 @@
   },
   "KC": {
    "team": "KC",
-   "loss": 0.6,
+   "loss": 1.1,
    "starter": {
     "name": "Patrick Mahomes",
     "espnId": "3139477",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "edge",
+     "position": "RDE",
+     "player": "Felix Anudike-Uzomah",
+     "espnId": "4612387",
+     "status": "Doubtful",
+     "reported": "2026-12-22T04:44Z",
+     "weight": 1,
+     "points": 0.5
+    },
     {
      "group": "lt",
      "position": "LT",
@@ -815,7 +835,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 4.87,
+   "loss": 3.97,
    "starter": {
     "name": "Drake Maye",
     "espnId": "4431452",
@@ -834,12 +854,12 @@
      "replacement": "Tommy DeVito",
      "starterEpaPerPlay": 0.118,
      "starterPlays": 751,
-     "backupEpaPerPlay": -0.091,
-     "backupPlays": 143,
-     "gapEpaPerPlay": 0.21,
-     "fullPoints": 6.41,
-     "alreadyInRatings": 0.24,
-     "points": 4.87
+     "backupEpaPerPlay": -0.073,
+     "backupPlays": 185,
+     "gapEpaPerPlay": 0.19,
+     "fullPoints": 5.84,
+     "alreadyInRatings": 0.32,
+     "points": 3.97
     }
    ],
    "notes": []
