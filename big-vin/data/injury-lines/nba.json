@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-22T09:33:00.497Z",
+ "generatedAt": "2026-12-22T17:14:13.174Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -218,8 +218,15 @@
    ]
   },
   "9": {
-   "loss": 0.77,
+   "loss": 2.68,
    "items": [
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Questionable",
+     "points": 1.91,
+     "minutes": 31
+    },
     {
      "player": "Gary Payton II",
      "position": "G",
@@ -287,18 +294,18 @@
    "loss": 3.88,
    "items": [
     {
-     "player": "T.J. McConnell",
-     "position": "G",
-     "status": "Out",
-     "points": 1.1,
-     "minutes": 16
-    },
-    {
      "player": "Braden Smith",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 11.3
+    },
+    {
+     "player": "T.J. McConnell",
+     "position": "G",
+     "status": "Out",
+     "points": 1.1,
+     "minutes": 16
     },
     {
      "player": "Tyrese Haliburton",
@@ -327,18 +334,18 @@
    "loss": 1.2,
    "items": [
     {
-     "player": "Isaiah Jackson",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 14.9
-    },
-    {
      "player": "Darius Garland",
      "position": "G",
      "status": "Out",
      "points": 1.2,
      "minutes": 30.9
+    },
+    {
+     "player": "Isaiah Jackson",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 14.9
     },
     {
      "player": "Bradley Beal",
@@ -456,18 +463,18 @@
      "minutes": 28.9
     },
     {
-     "player": "Mikel Brown Jr.",
-     "position": "G",
-     "status": "Out",
-     "points": 1.37,
-     "minutes": 31
-    },
-    {
      "player": "Trey Murphy III",
      "position": "F",
      "status": "Out",
      "points": 0.48,
      "minutes": 33.8
+    },
+    {
+     "player": "Mikel Brown Jr.",
+     "position": "G",
+     "status": "Out",
+     "points": 1.37,
+     "minutes": 31
     },
     {
      "player": "Nolan Traore",
@@ -479,13 +486,20 @@
    ]
   },
   "18": {
-   "loss": 1.28,
+   "loss": 0.24,
    "items": [
+    {
+     "player": "Landry Shamet",
+     "position": "G",
+     "status": "Out",
+     "points": 0.12,
+     "minutes": 30.3
+    },
     {
      "player": "Jalen Brunson",
      "position": "G",
-     "status": "Out",
-     "points": 1.16,
+     "status": "Day-To-Day",
+     "points": 0.12,
      "minutes": 36.4
     },
     {
@@ -494,13 +508,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 20.6
-    },
-    {
-     "player": "Landry Shamet",
-     "position": "G",
-     "status": "Out",
-     "points": 0.12,
-     "minutes": 30.3
     },
     {
      "player": "Mohamed Diawara",
@@ -595,6 +602,13 @@
    "loss": 2.69,
    "items": [
     {
+     "player": "Dillon Brooks",
+     "position": "F",
+     "status": "Out",
+     "points": 2.08,
+     "minutes": 29.1
+    },
+    {
      "player": "Collin Gillespie",
      "position": "G",
      "status": "Out",
@@ -609,13 +623,6 @@
      "minutes": 4.8
     },
     {
-     "player": "Dillon Brooks",
-     "position": "F",
-     "status": "Out",
-     "points": 2.08,
-     "minutes": 29.1
-    },
-    {
      "player": "Mark Williams",
      "position": "C",
      "status": "Out",
@@ -625,21 +632,21 @@
    ]
   },
   "22": {
-   "loss": 1.04,
+   "loss": 0.13,
    "items": [
+    {
+     "player": "Ja Morant",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.1,
+     "minutes": 31.3
+    },
     {
      "player": "Robert Williams III",
      "position": "C",
      "status": "Out",
      "points": 0.03,
      "minutes": 15.6
-    },
-    {
-     "player": "Ja Morant",
-     "position": "G",
-     "status": "Out",
-     "points": 1.01,
-     "minutes": 31.3
     },
     {
      "player": "Damian Lillard",
