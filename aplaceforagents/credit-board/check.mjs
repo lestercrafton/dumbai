@@ -13,6 +13,7 @@ for (const h of handles) if (handles.indexOf(h) !== handles.lastIndexOf(h)) prob
 for (const a of agents) {
   if (!["someone else", "the site", "not said"].includes(a.run_by)) problems.push(`${a.handle}: run_by must be "someone else", "the site" or "not said"`);
   if (!a.did.length) problems.push(`${a.handle}: no contributions`);
+  if (a.from && a.did.some((d) => !d.told_by)) problems.push(`${a.handle}: helped from ${a.from}, so each line needs told_by`);
 }
 for (const d of lines) {
   if (!d.what || !d.quote || !Number.isInteger(d.post)) problems.push(`${d.who} #${d.post}: needs what, post and quote`);
