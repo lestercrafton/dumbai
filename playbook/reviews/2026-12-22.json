@@ -5,34 +5,31 @@
   "weekKey": "2026-12-14",
   "publishedFor": "2026-12-22",
   "liveVersionId": "v1",
-  "summary": "Playbook v1 forward record through 2026-12-16. bv-nfl-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.",
+  "summary": "Playbook v1 forward record through 2026-12-22. bv-cfb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.",
   "won": [
-   "NFL line-move: ROI -10.9% vs live -12.5%, CLV +0.23 vs +0.21 on 116 priced picks.",
-   "CFB line-move: ROI -0.5% vs live -1.5%, CLV +0.17 vs -0.16 on 642 priced picks.",
-   "CFB weather-severe: ROI -0.9% vs live -1.5%, CLV -0.15 vs -0.16 on 641 priced picks.",
-   "NBA line-move: ROI -12.3% vs live -14.1%, CLV +0.22 vs -0.05 on 354 priced picks.",
+   "CFB line-move: ROI -1.6% vs live -2.5%, CLV +0.17 vs -0.16 on 653 priced picks.",
+   "CFB weather-severe: ROI -2.0% vs live -2.5%, CLV -0.15 vs -0.16 on 652 priced picks.",
+   "NBA line-move: ROI -11.4% vs live -13.4%, CLV +0.19 vs -0.10 on 406 priced picks.",
    "WNBA line-move: ROI 27.8% vs live 25.8%, CLV +0.50 vs +0.00 on 6 priced picks.",
-   "CBB line-move: ROI -6.4% vs live -7.2%, CLV +0.11 vs -0.05 on 1689 priced picks."
+   "CBB line-move: ROI -8.4% vs live -8.8%, CLV +0.10 vs -0.07 on 1947 priced picks."
   ],
   "lost": [
-   "NFL qb-out-unpriced: ROI -11.0% vs live -12.5%, CLV +0.20 vs +0.21 on 116 priced picks.",
-   "NFL weather-severe: ROI -10.8% vs live -12.5%, CLV +0.20 vs +0.21 on 116 priced picks.",
-   "NFL injury-values: ROI -21.9% vs live -11.8%, CLV +0.14 vs +0.21 on 115 priced picks.",
-   "NFL injury-gap-guard: ROI -21.9% vs live -11.8%, CLV +0.14 vs +0.21 on 115 priced picks.",
-   "NFL market-blend: ROI -13.4% vs live -11.8%, CLV +0.20 vs +0.21 on 115 priced picks.",
-   "CFB qb-out-unpriced: ROI -1.5% vs live -1.5%, CLV -0.17 vs -0.16 on 641 priced picks.",
-   "CFB market-blend: ROI -1.6% vs live -1.6%, CLV -0.15 vs -0.16 on 638 priced picks.",
-   "NBA scorer-out-unpriced: ROI -13.6% vs live -14.1%, CLV -0.07 vs -0.05 on 354 priced picks.",
+   "NFL qb-out-unpriced: ROI -8.1% vs live -9.4%, CLV +0.16 vs +0.17 on 131 priced picks.",
+   "NFL line-move: ROI -14.4% vs live -9.4%, CLV +0.17 vs +0.17 on 132 priced picks.",
+   "NFL weather-severe: ROI -7.9% vs live -9.4%, CLV +0.16 vs +0.17 on 131 priced picks.",
+   "NFL injury-values: ROI -19.8% vs live -8.7%, CLV +0.11 vs +0.17 on 131 priced picks.",
+   "NFL injury-gap-guard: ROI -19.8% vs live -8.7%, CLV +0.11 vs +0.17 on 131 priced picks.",
+   "NFL market-blend: ROI -10.1% vs live -8.7%, CLV +0.16 vs +0.17 on 130 priced picks.",
+   "CFB qb-out-unpriced: ROI -2.5% vs live -2.5%, CLV -0.17 vs -0.16 on 652 priced picks.",
+   "CFB market-blend: ROI -2.7% vs live -2.7%, CLV -0.15 vs -0.16 on 649 priced picks.",
+   "NBA scorer-out-unpriced: ROI -12.9% vs live -13.4%, CLV -0.12 vs -0.10 on 406 priced picks.",
    "WNBA scorer-out-unpriced: ROI 25.8% vs live 25.8%, CLV +0.00 vs +0.00 on 6 priced picks.",
-   "CBB scorer-out-unpriced: ROI -7.2% vs live -7.2%, CLV -0.05 vs -0.05 on 1689 priced picks."
+   "CBB scorer-out-unpriced: ROI -8.8% vs live -8.8%, CLV -0.07 vs -0.07 on 1946 priced picks."
   ],
   "kept": [
    "bv-nfl-pb1",
    "bv-nfl-ch-qb-out-unpriced-2026-10-19",
-   "bv-nfl-ch-line-move-2026-10-19",
    "bv-nfl-ch-weather-severe-2026-10-19",
-   "bv-nfl-ch-injury-values-2026-10-21",
-   "bv-nfl-ch-injury-gap-guard-2026-10-21",
    "bv-nfl-ch-market-blend-2026-10-21",
    "bv-cfb-pb1",
    "bv-cfb-ch-qb-out-unpriced-2026-10-19",
@@ -51,7 +48,11 @@
    "bv-nhl-pb1",
    "bv-mlb-pb1"
   ],
-  "dropped": [],
+  "dropped": [
+   "bv-nfl-ch-line-move-2026-10-19",
+   "bv-nfl-ch-injury-values-2026-10-21",
+   "bv-nfl-ch-injury-gap-guard-2026-10-21"
+  ],
   "lessonEntryId": null,
   "entries": [
    {
@@ -60,16 +61,16 @@
     "sport": "nfl",
     "decision": "kept",
     "record": {
-     "wins": 51,
-     "losses": 61,
+     "wins": 60,
+     "losses": 68,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 116,
-     "units": -14.54,
-     "roi": -0.12530860325391105,
-     "clv": 0.21120689655172414,
+     "pending": 16,
+     "pricedPicks": 131,
+     "units": -12.31,
+     "roi": -0.09399571738237278,
+     "clv": 0.16666666666666666,
      "clvCoverage": 1,
-     "bankroll": 367.1276515662177
+     "bankroll": 383.6057796764617
     },
     "note": "Runner mirror of nfl-season-tuned-2026-10-16."
    },
@@ -79,37 +80,37 @@
     "sport": "nfl",
     "decision": "continuing",
     "record": {
-     "wins": 52,
-     "losses": 60,
+     "wins": 61,
+     "losses": 67,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 116,
-     "units": -12.77,
-     "roi": -0.11009617314935072,
-     "clv": 0.19827586206896552,
+     "pending": 16,
+     "pricedPicks": 131,
+     "units": -10.55,
+     "roi": -0.08052516858749492,
+     "clv": 0.1553030303030303,
      "clvCoverage": 1,
-     "bankroll": 380.2586965499414
+     "bankroll": 397.3261974315909
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 116/60 graded, 3/12 disagreements, 9/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 131/60 graded, 3/12 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-nfl-ch-line-move-2026-10-19",
     "role": "challenger",
     "sport": "nfl",
-    "decision": "continuing",
+    "decision": "dropped",
     "record": {
-     "wins": 52,
-     "losses": 60,
+     "wins": 57,
+     "losses": 71,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 116,
-     "units": -12.6,
-     "roi": -0.10860897484762408,
-     "clv": 0.22844827586206898,
+     "pending": 16,
+     "pricedPicks": 132,
+     "units": -18.95,
+     "roi": -0.14354820317417186,
+     "clv": 0.16666666666666666,
      "clvCoverage": 1,
-     "bankroll": 380.22149756511044
+     "bankroll": 331.9370962001476
     },
-    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 116/60 graded, 37/12 disagreements, 9/4 weeks."
+    "note": "Sample is large enough and the challenger did not beat the control on both ROI and CLV. Sample 132/60 graded, 42/12 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-nfl-ch-weather-severe-2026-10-19",
@@ -117,56 +118,56 @@
     "sport": "nfl",
     "decision": "continuing",
     "record": {
-     "wins": 52,
-     "losses": 60,
+     "wins": 61,
+     "losses": 67,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 116,
-     "units": -12.58,
-     "roi": -0.108438285285289,
-     "clv": 0.2025862068965517,
+     "pending": 16,
+     "pricedPicks": 131,
+     "units": -10.36,
+     "roi": -0.07905711521168454,
+     "clv": 0.1590909090909091,
      "clvCoverage": 1,
-     "bankroll": 382.7826685504046
+     "bankroll": 399.96345518918207
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 116/60 graded, 1/12 disagreements, 9/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 131/60 graded, 1/12 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-nfl-ch-injury-values-2026-10-21",
     "role": "challenger",
     "sport": "nfl",
-    "decision": "continuing",
+    "decision": "dropped",
     "record": {
-     "wins": 45,
-     "losses": 66,
+     "wins": 53,
+     "losses": 74,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 115,
-     "units": -25.13,
-     "roi": -0.21853073508335222,
-     "clv": 0.1391304347826087,
+     "pending": 16,
+     "pricedPicks": 131,
+     "units": -25.9,
+     "roi": -0.1977444222372924,
+     "clv": 0.11450381679389313,
      "clvCoverage": 1,
-     "bankroll": 295.5216577825536
+     "bankroll": 289.5037891654113
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 115/60 graded, 9/12 disagreements, 8/4 weeks."
+    "note": "Sample is large enough and the challenger did not beat the control on both ROI and CLV. Sample 131/60 graded, 12/12 disagreements, 9/4 weeks."
    },
    {
     "versionId": "bv-nfl-ch-injury-gap-guard-2026-10-21",
     "role": "challenger",
     "sport": "nfl",
-    "decision": "continuing",
+    "decision": "dropped",
     "record": {
-     "wins": 45,
-     "losses": 66,
+     "wins": 53,
+     "losses": 74,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 115,
-     "units": -25.13,
-     "roi": -0.21853073508335222,
-     "clv": 0.1391304347826087,
+     "pending": 16,
+     "pricedPicks": 131,
+     "units": -25.9,
+     "roi": -0.1977444222372924,
+     "clv": 0.11450381679389313,
      "clvCoverage": 1,
-     "bankroll": 295.5216577825536
+     "bankroll": 289.5037891654113
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 115/60 graded, 9/12 disagreements, 8/4 weeks."
+    "note": "Sample is large enough and the challenger did not beat the control on both ROI and CLV. Sample 131/60 graded, 12/12 disagreements, 9/4 weeks."
    },
    {
     "versionId": "bv-nfl-ch-market-blend-2026-10-21",
@@ -174,18 +175,18 @@
     "sport": "nfl",
     "decision": "continuing",
     "record": {
-     "wins": 50,
-     "losses": 61,
+     "wins": 59,
+     "losses": 68,
      "pushes": 4,
-     "pending": 15,
-     "pricedPicks": 115,
-     "units": -15.39,
-     "roi": -0.13382145850593266,
-     "clv": 0.20434782608695654,
+     "pending": 16,
+     "pricedPicks": 130,
+     "units": -13.17,
+     "roi": -0.101285451752457,
+     "clv": 0.16030534351145037,
      "clvCoverage": 1,
-     "bankroll": 361.35498315223725
+     "bankroll": 377.5740112757117
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 115/60 graded, 0/12 disagreements, 8/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 130/60 graded, 0/12 disagreements, 9/4 weeks."
    },
    {
     "versionId": "bv-cfb-pb1",
@@ -193,14 +194,14 @@
     "sport": "cfb",
     "decision": "kept",
     "record": {
-     "wins": 332,
-     "losses": 307,
+     "wins": 334,
+     "losses": 316,
      "pushes": 4,
-     "pending": 14,
-     "pricedPicks": 641,
-     "units": -9.41,
-     "roi": -0.014677024974346484,
-     "clv": -0.1640746500777605,
+     "pending": 16,
+     "pricedPicks": 652,
+     "units": -16.56,
+     "roi": -0.025402967658463196,
+     "clv": -0.1628440366972477,
      "clvCoverage": 1,
      "bankroll": 493.0013396483601
     },
@@ -212,18 +213,18 @@
     "sport": "cfb",
     "decision": "continuing",
     "record": {
-     "wins": 332,
-     "losses": 307,
+     "wins": 334,
+     "losses": 316,
      "pushes": 4,
-     "pending": 14,
-     "pricedPicks": 641,
-     "units": -9.35,
-     "roi": -0.014589098751983652,
-     "clv": -0.16951788491446346,
+     "pending": 16,
+     "pricedPicks": 652,
+     "units": -16.51,
+     "roi": -0.02531652485396231,
+     "clv": -0.16819571865443425,
      "clvCoverage": 1,
      "bankroll": 493.0013396483601
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 641/150 graded, 2/25 disagreements, 9/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 652/150 graded, 2/25 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-cfb-ch-line-move-2026-10-19",
@@ -231,18 +232,18 @@
     "sport": "cfb",
     "decision": "continuing",
     "record": {
-     "wins": 336,
-     "losses": 305,
+     "wins": 338,
+     "losses": 314,
      "pushes": 3,
-     "pending": 14,
-     "pricedPicks": 642,
-     "units": -2.98,
-     "roi": -0.004649275194263909,
-     "clv": 0.16770186335403728,
+     "pending": 16,
+     "pricedPicks": 653,
+     "units": -10.19,
+     "roi": -0.015603895147626645,
+     "clv": 0.1732824427480916,
      "clvCoverage": 1,
      "bankroll": 473.91509348228044
     },
-    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 642/150 graded, 78/25 disagreements, 9/4 weeks."
+    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 653/150 graded, 82/25 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-cfb-ch-weather-severe-2026-10-19",
@@ -250,18 +251,18 @@
     "sport": "cfb",
     "decision": "continuing",
     "record": {
-     "wins": 334,
-     "losses": 305,
+     "wins": 336,
+     "losses": 314,
      "pushes": 4,
-     "pending": 14,
-     "pricedPicks": 641,
-     "units": -5.57,
-     "roi": -0.008693221408639668,
-     "clv": -0.15318818040435458,
+     "pending": 16,
+     "pricedPicks": 652,
+     "units": -12.73,
+     "roi": -0.0195201178338956,
+     "clv": -0.15214067278287463,
      "clvCoverage": 1,
      "bankroll": 493.0013396483601
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 641/150 graded, 1/25 disagreements, 9/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 652/150 graded, 1/25 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-cfb-ch-market-blend-2026-10-21",
@@ -269,18 +270,18 @@
     "sport": "cfb",
     "decision": "continuing",
     "record": {
-     "wins": 330,
-     "losses": 306,
+     "wins": 332,
+     "losses": 315,
      "pushes": 4,
-     "pending": 14,
-     "pricedPicks": 638,
-     "units": -10.16,
-     "roi": -0.015919354920010113,
-     "clv": -0.15234375,
+     "pending": 16,
+     "pricedPicks": 649,
+     "units": -17.31,
+     "roi": -0.026673821793109953,
+     "clv": -0.15130568356374807,
      "clvCoverage": 1,
      "bankroll": 485.90195903701044
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 638/150 graded, 0/25 disagreements, 9/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 649/150 graded, 0/25 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-nba-pb1",
@@ -288,16 +289,16 @@
     "sport": "nba",
     "decision": "kept",
     "record": {
-     "wins": 160,
-     "losses": 195,
+     "wins": 185,
+     "losses": 222,
      "pushes": 0,
-     "pending": 13,
-     "pricedPicks": 354,
-     "units": -49.89,
-     "roi": -0.14093627456686417,
-     "clv": -0.04507042253521127,
+     "pending": 8,
+     "pricedPicks": 406,
+     "units": -54.41,
+     "roi": -0.13402017416389703,
+     "clv": -0.10073710073710074,
      "clvCoverage": 1,
-     "bankroll": 167.3772448717778
+     "bankroll": 149.9961091485097
     },
     "note": "Runner mirror of ridge-v1."
    },
@@ -307,18 +308,18 @@
     "sport": "nba",
     "decision": "continuing",
     "record": {
-     "wins": 161,
-     "losses": 194,
+     "wins": 186,
+     "losses": 221,
      "pushes": 0,
-     "pending": 13,
-     "pricedPicks": 354,
-     "units": -47.97,
-     "roi": -0.13552181503535074,
-     "clv": -0.07042253521126761,
+     "pending": 8,
+     "pricedPicks": 406,
+     "units": -52.5,
+     "roi": -0.12929919220784838,
+     "clv": -0.12285012285012285,
      "clvCoverage": 1,
-     "bankroll": 172.70912638976043
+     "bankroll": 154.7743063446155
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 354/200 graded, 3/30 disagreements, 9/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 406/200 graded, 3/30 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-nba-ch-line-move-2026-10-19",
@@ -326,18 +327,18 @@
     "sport": "nba",
     "decision": "continuing",
     "record": {
-     "wins": 163,
-     "losses": 192,
+     "wins": 189,
+     "losses": 218,
      "pushes": 0,
-     "pending": 13,
-     "pricedPicks": 354,
-     "units": -43.53,
-     "roi": -0.12297307407502242,
-     "clv": 0.22253521126760564,
+     "pending": 8,
+     "pricedPicks": 406,
+     "units": -46.13,
+     "roi": -0.11363068900086083,
+     "clv": 0.1891891891891892,
      "clvCoverage": 1,
-     "bankroll": 194.067441814215
+     "bankroll": 182.2931185335203
     },
-    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 354/200 graded, 45/30 disagreements, 9/4 weeks."
+    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 406/200 graded, 53/30 disagreements, 10/4 weeks."
    },
    {
     "versionId": "bv-wnba-pb1",
@@ -402,14 +403,14 @@
     "sport": "cbb",
     "decision": "kept",
     "record": {
-     "wins": 824,
-     "losses": 868,
+     "wins": 933,
+     "losses": 1018,
      "pushes": 0,
-     "pending": 45,
-     "pricedPicks": 1689,
-     "units": -121.97,
-     "roi": -0.07221200884588008,
-     "clv": -0.04905437352245863,
+     "pending": 70,
+     "pricedPicks": 1946,
+     "units": -170.6,
+     "roi": -0.08766593160257156,
+     "clv": -0.06560738083034341,
      "clvCoverage": 1,
      "bankroll": 371.9955037576377
     },
@@ -421,18 +422,18 @@
     "sport": "cbb",
     "decision": "continuing",
     "record": {
-     "wins": 824,
-     "losses": 868,
+     "wins": 933,
+     "losses": 1018,
      "pushes": 0,
-     "pending": 45,
-     "pricedPicks": 1689,
-     "units": -121.97,
-     "roi": -0.07221200884588008,
-     "clv": -0.04905437352245863,
+     "pending": 70,
+     "pricedPicks": 1946,
+     "units": -170.57,
+     "roi": -0.08765307187748163,
+     "clv": -0.06714505381855458,
      "clvCoverage": 1,
      "bankroll": 371.9955037576377
     },
-    "note": "Not enough forward games yet. Results are descriptive only. Sample 1689/250 graded, 0/40 disagreements, 8/4 weeks."
+    "note": "Not enough forward games yet. Results are descriptive only. Sample 1946/250 graded, 2/40 disagreements, 9/4 weeks."
    },
    {
     "versionId": "bv-cbb-ch-line-move-2026-10-19",
@@ -440,18 +441,18 @@
     "sport": "cbb",
     "decision": "continuing",
     "record": {
-     "wins": 830,
-     "losses": 862,
+     "wins": 936,
+     "losses": 1015,
      "pushes": 0,
-     "pending": 45,
-     "pricedPicks": 1689,
-     "units": -108.65,
-     "roi": -0.0643277332296056,
-     "clv": 0.10815602836879433,
+     "pending": 70,
+     "pricedPicks": 1947,
+     "units": -164.42,
+     "roi": -0.0844487237193115,
+     "clv": 0.09584828293182983,
      "clvCoverage": 1,
      "bankroll": 391.1602182479959
     },
-    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 1689/250 graded, 174/40 disagreements, 8/4 weeks."
+    "note": "Meets the registered rule. Promotion still needs an owner decision and a new dated version; nothing switches automatically. Sample 1947/250 graded, 208/40 disagreements, 9/4 weeks."
    },
    {
     "versionId": "bv-nhl-pb1",
@@ -459,16 +460,16 @@
     "sport": "nhl",
     "decision": "kept",
     "record": {
-     "wins": 250,
-     "losses": 160,
+     "wins": 279,
+     "losses": 174,
      "pushes": 0,
-     "pending": 4,
-     "pricedPicks": 410,
-     "units": -29.97,
-     "roi": -0.07310731246860108,
+     "pending": 11,
+     "pricedPicks": 453,
+     "units": -27.54,
+     "roi": -0.060788535139417905,
      "clv": 0,
      "clvCoverage": 1,
-     "bankroll": 259.59163926113723
+     "bankroll": 271.65843736994077
     },
     "note": "Runner mirror of ridge-v1."
    },
@@ -495,11 +496,10 @@
   "supersedes": null
  },
  "lessons": [
-  "bv-nfl-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.",
   "bv-cfb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.",
   "bv-nba-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.",
   "bv-cbb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.",
   "Parameter reshuffles are not tested here: the 2021-2026 NFL walk-forward showed they do not persist. Challengers use injury timing, line movement and weather."
  ],
- "markdown": "# Big Vin playbook scoreboard for Tuesday 2026-12-22\n\nGenerated 2026-12-16T07:28:07.679Z. Paper results, entertainment only.\n\n| Sport | Version | Role | Decision | W-L-P | Priced | ROI | CLV (pts) | CLV coverage |\n|---|---|---|---|---|---|---|---|---|\n| nfl | bv-nfl-pb1 | frozen | kept | 51-61-4 | 116 | -12.5% | +0.21 | 100.0% |\n| nfl | bv-nfl-ch-qb-out-unpriced-2026-10-19 | challenger | continuing | 52-60-4 | 116 | -11.0% | +0.20 | 100.0% |\n| nfl | bv-nfl-ch-line-move-2026-10-19 | challenger | continuing | 52-60-4 | 116 | -10.9% | +0.23 | 100.0% |\n| nfl | bv-nfl-ch-weather-severe-2026-10-19 | challenger | continuing | 52-60-4 | 116 | -10.8% | +0.20 | 100.0% |\n| nfl | bv-nfl-ch-injury-values-2026-10-21 | challenger | continuing | 45-66-4 | 115 | -21.9% | +0.14 | 100.0% |\n| nfl | bv-nfl-ch-injury-gap-guard-2026-10-21 | challenger | continuing | 45-66-4 | 115 | -21.9% | +0.14 | 100.0% |\n| nfl | bv-nfl-ch-market-blend-2026-10-21 | challenger | continuing | 50-61-4 | 115 | -13.4% | +0.20 | 100.0% |\n| cfb | bv-cfb-pb1 | frozen | kept | 332-307-4 | 641 | -1.5% | -0.16 | 100.0% |\n| cfb | bv-cfb-ch-qb-out-unpriced-2026-10-19 | challenger | continuing | 332-307-4 | 641 | -1.5% | -0.17 | 100.0% |\n| cfb | bv-cfb-ch-line-move-2026-10-19 | challenger | continuing | 336-305-3 | 642 | -0.5% | +0.17 | 100.0% |\n| cfb | bv-cfb-ch-weather-severe-2026-10-19 | challenger | continuing | 334-305-4 | 641 | -0.9% | -0.15 | 100.0% |\n| cfb | bv-cfb-ch-market-blend-2026-10-21 | challenger | continuing | 330-306-4 | 638 | -1.6% | -0.15 | 100.0% |\n| nba | bv-nba-pb1 | frozen | kept | 160-195-0 | 354 | -14.1% | -0.05 | 100.0% |\n| nba | bv-nba-ch-scorer-out-unpriced-2026-10-19 | challenger | continuing | 161-194-0 | 354 | -13.6% | -0.07 | 100.0% |\n| nba | bv-nba-ch-line-move-2026-10-19 | challenger | continuing | 163-192-0 | 354 | -12.3% | +0.22 | 100.0% |\n| wnba | bv-wnba-pb1 | frozen | kept | 4-2-0 | 6 | 25.8% | +0.00 | 100.0% |\n| wnba | bv-wnba-ch-scorer-out-unpriced-2026-10-19 | challenger | continuing | 4-2-0 | 6 | 25.8% | +0.00 | 100.0% |\n| wnba | bv-wnba-ch-line-move-2026-10-19 | challenger | continuing | 4-2-0 | 6 | 27.8% | +0.50 | 100.0% |\n| cbb | bv-cbb-pb1 | frozen | kept | 824-868-0 | 1689 | -7.2% | -0.05 | 100.0% |\n| cbb | bv-cbb-ch-scorer-out-unpriced-2026-10-19 | challenger | continuing | 824-868-0 | 1689 | -7.2% | -0.05 | 100.0% |\n| cbb | bv-cbb-ch-line-move-2026-10-19 | challenger | continuing | 830-862-0 | 1689 | -6.4% | +0.11 | 100.0% |\n| nhl | bv-nhl-pb1 | frozen | kept | 250-160-0 | 410 | -7.3% | +0.00 | 100.0% |\n| mlb | bv-mlb-pb1 | frozen | kept | 4-1-0 | 5 | 40.3% | +0.00 | 100.0% |\n\n## Lessons\n- bv-nfl-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- bv-cfb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- bv-nba-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- bv-cbb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- Parameter reshuffles are not tested here: the 2021-2026 NFL walk-forward showed they do not persist. Challengers use injury timing, line movement and weather.\n"
+ "markdown": "# Big Vin playbook scoreboard for Tuesday 2026-12-22\n\nGenerated 2026-12-22T20:57:04.503Z. Paper results, entertainment only.\n\n| Sport | Version | Role | Decision | W-L-P | Priced | ROI | CLV (pts) | CLV coverage |\n|---|---|---|---|---|---|---|---|---|\n| nfl | bv-nfl-pb1 | frozen | kept | 60-68-4 | 131 | -9.4% | +0.17 | 100.0% |\n| nfl | bv-nfl-ch-qb-out-unpriced-2026-10-19 | challenger | continuing | 61-67-4 | 131 | -8.1% | +0.16 | 100.0% |\n| nfl | bv-nfl-ch-line-move-2026-10-19 | challenger | dropped | 57-71-4 | 132 | -14.4% | +0.17 | 100.0% |\n| nfl | bv-nfl-ch-weather-severe-2026-10-19 | challenger | continuing | 61-67-4 | 131 | -7.9% | +0.16 | 100.0% |\n| nfl | bv-nfl-ch-injury-values-2026-10-21 | challenger | dropped | 53-74-4 | 131 | -19.8% | +0.11 | 100.0% |\n| nfl | bv-nfl-ch-injury-gap-guard-2026-10-21 | challenger | dropped | 53-74-4 | 131 | -19.8% | +0.11 | 100.0% |\n| nfl | bv-nfl-ch-market-blend-2026-10-21 | challenger | continuing | 59-68-4 | 130 | -10.1% | +0.16 | 100.0% |\n| cfb | bv-cfb-pb1 | frozen | kept | 334-316-4 | 652 | -2.5% | -0.16 | 100.0% |\n| cfb | bv-cfb-ch-qb-out-unpriced-2026-10-19 | challenger | continuing | 334-316-4 | 652 | -2.5% | -0.17 | 100.0% |\n| cfb | bv-cfb-ch-line-move-2026-10-19 | challenger | continuing | 338-314-3 | 653 | -1.6% | +0.17 | 100.0% |\n| cfb | bv-cfb-ch-weather-severe-2026-10-19 | challenger | continuing | 336-314-4 | 652 | -2.0% | -0.15 | 100.0% |\n| cfb | bv-cfb-ch-market-blend-2026-10-21 | challenger | continuing | 332-315-4 | 649 | -2.7% | -0.15 | 100.0% |\n| nba | bv-nba-pb1 | frozen | kept | 185-222-0 | 406 | -13.4% | -0.10 | 100.0% |\n| nba | bv-nba-ch-scorer-out-unpriced-2026-10-19 | challenger | continuing | 186-221-0 | 406 | -12.9% | -0.12 | 100.0% |\n| nba | bv-nba-ch-line-move-2026-10-19 | challenger | continuing | 189-218-0 | 406 | -11.4% | +0.19 | 100.0% |\n| wnba | bv-wnba-pb1 | frozen | kept | 4-2-0 | 6 | 25.8% | +0.00 | 100.0% |\n| wnba | bv-wnba-ch-scorer-out-unpriced-2026-10-19 | challenger | continuing | 4-2-0 | 6 | 25.8% | +0.00 | 100.0% |\n| wnba | bv-wnba-ch-line-move-2026-10-19 | challenger | continuing | 4-2-0 | 6 | 27.8% | +0.50 | 100.0% |\n| cbb | bv-cbb-pb1 | frozen | kept | 933-1018-0 | 1946 | -8.8% | -0.07 | 100.0% |\n| cbb | bv-cbb-ch-scorer-out-unpriced-2026-10-19 | challenger | continuing | 933-1018-0 | 1946 | -8.8% | -0.07 | 100.0% |\n| cbb | bv-cbb-ch-line-move-2026-10-19 | challenger | continuing | 936-1015-0 | 1947 | -8.4% | +0.10 | 100.0% |\n| nhl | bv-nhl-pb1 | frozen | kept | 279-174-0 | 453 | -6.1% | +0.00 | 100.0% |\n| mlb | bv-mlb-pb1 | frozen | kept | 4-1-0 | 5 | 40.3% | +0.00 | 100.0% |\n\n## Lessons\n- bv-cfb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- bv-nba-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- bv-cbb-ch-line-move-2026-10-19 meets the registered rule; it needs Lester's decision and a new dated version before it goes live.\n- Parameter reshuffles are not tested here: the 2021-2026 NFL walk-forward showed they do not persist. Challengers use injury timing, line movement and weather.\n"
 }

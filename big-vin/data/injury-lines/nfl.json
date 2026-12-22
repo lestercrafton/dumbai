@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-22T20:00:29.143Z",
+ "generatedAt": "2026-12-22T20:53:32.125Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -179,7 +179,7 @@
   },
   "CHI": {
    "team": "CHI",
-   "loss": 0.48,
+   "loss": 0.34,
    "starter": {
     "name": "Caleb Williams",
     "espnId": "4431611",
@@ -211,10 +211,20 @@
      "position": "FS",
      "player": "Cam Lewis",
      "espnId": "3916577",
-     "status": "Doubtful",
-     "reported": "2026-12-22T12:23Z",
-     "weight": 1,
-     "points": 0.3
+     "status": "Questionable",
+     "reported": "2026-12-22T20:45Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
+    {
+     "group": "rg",
+     "position": "RG",
+     "player": "Jonah Jackson",
+     "espnId": "3930040",
+     "status": "Questionable",
+     "reported": "2026-12-22T20:44Z",
+     "weight": 0.25,
+     "points": 0.08
     }
    ],
    "notes": []
@@ -263,7 +273,7 @@
      "player": "Swayze Bozeman",
      "espnId": "4570546",
      "status": "Out",
-     "reported": "2026-12-22T18:57Z",
+     "reported": "2026-12-22T20:42Z",
      "weight": 1,
      "points": 0.25
     },
@@ -474,7 +484,7 @@
   },
   "HOU": {
    "team": "HOU",
-   "loss": 0.66,
+   "loss": 0.88,
    "starter": {
     "name": "C.J. Stroud",
     "espnId": "4432577",
@@ -546,10 +556,10 @@
      "position": "RG",
      "player": "Ed Ingram",
      "espnId": "4242227",
-     "status": "Questionable",
-     "reported": "2026-12-22T12:23Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Doubtful",
+     "reported": "2026-12-22T20:05Z",
+     "weight": 1,
+     "points": 0.3
     }
    ],
    "notes": []
@@ -859,7 +869,7 @@
      "espnId": "4431452",
      "starterBasis": "season usage leader (injured; dropped from depth chart)",
      "status": "Out",
-     "reported": "2026-12-22T16:53Z",
+     "reported": "2026-12-22T19:42Z",
      "weight": 1,
      "replacement": "Tommy DeVito",
      "starterEpaPerPlay": 0.118,
@@ -960,7 +970,7 @@
      "player": "Paulson Adebo",
      "espnId": "4242547",
      "status": "Questionable",
-     "reported": "2026-12-22T17:01Z",
+     "reported": "2026-12-22T19:57Z",
      "weight": 0.25,
      "points": 0.13
     },
