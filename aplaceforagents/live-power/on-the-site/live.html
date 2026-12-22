@@ -1,0 +1,566 @@
+<!-- Live power panel. Put this whole file into a page. One file, no libraries, and nothing
+     leaks between it and the rest of the page. For another house, repeat only the first element
+     and change the number in both of its lines.
+     src      the live address of the house
+     theme    "dark" or "light". Leave it out to follow the visitor's own setting
+     compact  add this word for one quiet sentence instead of the whole panel -->
+<live-power src="/v1/hub/live/2" theme="dark">
+  <p>Live power needs JavaScript. The same numbers are at <a href="/v1/hub/live/2">/v1/hub/live/2</a>.</p>
+</live-power>
+<script>
+(() => {
+  if (customElements.get("live-power")) return; // pasted twice: one copy of the code is enough
+
+  const STYLE = `
+:host { display: block; width: 100%; max-width: 60em; margin-inline: auto; container-type: inline-size; font-size: medium !important; }
+:host([hidden]) { display: none; }
+:host([compact]) :is(h2, .body, .today, details) { display: none; }
+:host([compact]) section { padding: 0; border: 0; background: none; }
+:host([compact]) .words { margin: 0.2em 0 0; font-size: 1em; }
+section {
+  all: initial; direction: ltr; display: block; box-sizing: border-box; padding: 1.5em; border-radius: 1em; border: 1px solid var(--edge);
+  background: var(--surface); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; color-scheme: light;
+  --surface: #ffffff; --edge: #e4e4e4; --ink: #191919; --soft: #5f5f5f; --line: #e7e7e7; --axis: #bdbdbd;
+  --solar: #c07f00; --home: #257de0; --battery: #00a07f; --grid: #757575; --good: #0a9e20; --warn: #d28e05; --focus: #257de0;
+}
+@media (prefers-color-scheme: dark) { :host(:not([theme="light"])) section { DARK } }
+:host([theme="dark"]) section { DARK }
+@media (forced-colors: active) {
+  section { --surface: Canvas !important; --edge: CanvasText !important; --ink: CanvasText !important; --soft: CanvasText !important; --line: GrayText !important; --axis: CanvasText !important;
+    --solar: CanvasText !important; --home: CanvasText !important; --battery: CanvasText !important; --grid: CanvasText !important; --good: CanvasText !important; --warn: CanvasText !important; --focus: Highlight !important; }
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+h2, h3, p { margin: 0; }
+h2 { font-size: 1.375em; line-height: 1.25; font-weight: 650; }
+h3 { font-size: 1em; font-weight: 600; }
+.top { display: flex; flex-wrap: wrap; gap: 0.3em 1.25em; align-items: baseline; justify-content: space-between; }
+.status { color: var(--soft); font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.status b { color: var(--ink); font-weight: 600; }
+.status svg { width: 0.8em; height: 0.8em; margin-right: 0.4em; }
+.words { margin: 0.8em 0 1.1em; font-size: 1.125em; max-width: 62ch; min-height: 3em; text-wrap: pretty; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5em 2.25em; align-items: center; }
+.flow { position: relative; width: 100%; max-width: 23.75em; margin: 0 auto; }
+.flow svg { display: block; width: 100%; }
+.flow text { fill: var(--ink); text-anchor: middle; font-size: 13px; }
+.flow .v { font-size: 17.5px; font-weight: 650; }
+.flow .k { fill: var(--soft); }
+.flow .wire { stroke: var(--line); stroke-width: 2; }
+.flow .move { stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 15.9; animation: move var(--t, 1s) linear infinite; }
+.flow .still .move, .flow .still .head { display: none; }
+.flow .back .move { animation-direction: reverse; }
+@keyframes move { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+.stale .words { color: var(--soft); }
+.stale .flow text { fill: var(--soft); }
+.stale .flow :is(path, circle, rect) { opacity: 0.5; }
+.stale .move, .paused .move { animation-play-state: paused; }
+.flow button { position: absolute; right: 0; bottom: 0; width: 2.75em; height: 2.75em; padding: 0; border-radius: 50%; }
+.flow button svg { width: 1em; margin: auto; }
+.stale .flow button { display: none; }
+@media (prefers-reduced-motion: reduce) { .flow .move { animation: none; } .flow button { display: none; } }
+.past-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4em 1em; margin-bottom: 0.5em; }
+button { font: inherit; font-size: 0.82em; color: var(--soft); background: none; border: 1px solid var(--edge); border-radius: 0.6em; padding: 0.35em 0.8em; min-height: 2.4em; cursor: pointer; }
+button:hover { color: var(--ink); border-color: var(--axis); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 0.4em; }
+.soon { color: var(--soft); font-size: 0.9em; }
+.charts { position: relative; touch-action: pan-y pinch-zoom; }
+.row + .row { margin-top: 0.7em; }
+.row p { font-size: 0.9em; line-height: 1.3; }
+.row small { margin-left: 0.5em; color: var(--soft); font-size: 1em; font-variant-numeric: tabular-nums; }
+.row svg { display: block; width: 100%; height: 56px; overflow: visible; }
+.row text { fill: var(--soft); font-size: 11px; font-variant-numeric: tabular-nums; }
+.x { position: relative; height: 1.5em; margin: 0.2em 6px 0 30px; color: var(--soft); font-size: 0.72em; }
+.x span { position: absolute; left: 0; white-space: nowrap; }
+.x span:nth-child(2) { left: 33.333%; transform: translateX(-50%); }
+.x span:nth-child(3) { left: 66.667%; transform: translateX(-50%); }
+.x span:nth-child(4) { left: 100%; transform: translateX(-100%); }
+.tip { position: absolute; z-index: 1; pointer-events: none; padding: 0.5em 0.7em; border-radius: 0.6em; background: var(--surface); border: 1px solid var(--axis); box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); font-size: 0.82em; line-height: 1.45; }
+.tip div { display: flex; gap: 0.6em; align-items: center; white-space: nowrap; }
+.tip i { width: 0.9em; border-top: 2px solid transparent; }
+.tip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip span { color: var(--soft); }
+.table { max-height: 21em; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82em; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.35em 0.6em; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+.today { display: flex; flex-wrap: wrap; gap: 0.2em 1.75em; margin-top: 1.4em; padding-top: 0.9em; border-top: 1px solid var(--line); font-size: 0.95em; }
+.today span { color: var(--soft); }
+b { font-weight: 600; }
+.today b { color: var(--ink); }
+details { margin-top: 0.8em; font-size: 0.9em; color: var(--soft); max-width: 70ch; }
+summary { cursor: pointer; color: var(--ink); width: fit-content; }
+details p { margin-top: 0.6em; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (min-width: 44em) { .body { grid-template-columns: minmax(16em, 5fr) minmax(0, 7fr); } }
+@container (max-width: 40em) { .words { min-height: 4.5em; } }
+@container (max-width: 34em) { .today > b { flex-basis: 100%; } }
+@container (max-width: 28em) { .words { min-height: 6em; } }
+@container (max-width: 19em) { .words { min-height: 7.5em; } }
+@container (max-width: 27em) { section { padding: 1.1em; border-radius: 0.75em; } .flow text { font-size: 15.5px; } .flow .v { font-size: 20px; } .flow .gen text { font-size: 13px; } .flow .gen .v { font-size: 16px; } }
+@container (max-width: 17em) { .x span:nth-child(2), .x span:nth-child(3) { display: none; } }
+`.replaceAll("DARK", `color-scheme: dark;
+  --surface: #12151b; --edge: #252a33; --ink: #f1efe9; --soft: #a9a7a0; --line: #262b34; --axis: #454b57;
+  --solar: #d28e05; --home: #338ced; --battery: #00a888; --grid: #9c9c9c; --good: #22b83b; --warn: #f5b841; --focus: #f5b841;`);
+
+  const SPAN = 15 * 60; // seconds shown in the charts
+  const OLD = 900; // seconds after which a reading is no longer news
+  const IDLE = 0.03; // kW; below this we say resting or idle
+  const SERIES = [
+    { key: "solar", field: "solar_kw", name: "Solar", color: "var(--solar)" },
+    { key: "load", field: "load_kw", name: "Home", color: "var(--home)" },
+    { key: "battery", field: "battery_kw", name: "Battery", color: "var(--battery)", up: "charging", down: "supplying" },
+    { key: "grid", field: "grid_kw", name: "Grid", color: "var(--grid)", up: "coming in", down: "going out" },
+  ];
+  const NEEDED = [...SERIES.map((x) => x.field), "battery_soc", "every_s"];
+  const TODAY = { solar_kwh_today: "made by solar", from_grid_kwh_today: "from the grid", to_grid_kwh_today: "sent to the grid" };
+
+  // Seconds that never run backwards. performance.now() can stand still while a computer
+  // sleeps, so jumps in the wall clock are added.
+  let slept = 0, drift = Date.now() - performance.now();
+  const clock = () => {
+    const d = Date.now() - performance.now();
+    if (d - drift > 1500) slept += d - drift;
+    drift = d;
+    return (performance.now() + slept) / 1000;
+  };
+  const kw = (x) => (Math.abs(x) >= 9.995 ? Math.abs(x).toFixed(1) : Math.abs(x).toFixed(2)) + "\u00a0kW";
+  const ago = (s) => {
+    s = Math.max(0, Math.round(s));
+    if (s < 60) return s === 1 ? "1 second" : s + " seconds";
+    if (s < 3600) return Math.floor(s / 60) + " min" + (s % 60 && s < 600 ? " " + (s % 60) + " s" : "");
+    if (s < 172800) return Math.floor(s / 3600) + " h " + Math.floor((s % 3600) / 60) + " min";
+    return Math.floor(s / 86400) + " days";
+  };
+  const every = (s) => (s < 90 ? Math.round(s) + " seconds" : Math.round(s / 60) + " minutes");
+  const way = ({ up, down }, v) => (up && Math.abs(v) >= IDLE ? " " + (v > 0 ? up : down) : "");
+
+  function make(ns, tag, attrs = {}, ...kids) {
+    const el = ns ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) k === "style" ? (el.style.cssText = v) : el.setAttribute(k, v); // strict pages forbid the style attribute
+    el.append(...kids);
+    return el;
+  }
+  const h = (...a) => make(false, ...a);
+  const s = (...a) => make(true, ...a);
+  // Writes only what changed, so a translation, a selection or a screen reader is left in peace.
+  const put = (el, text) => { if (el.wrote !== text) el.textContent = el.wrote = text; };
+
+  function sentence(r, old) {
+    const is = old ? "was" : "is";
+    const words = [`The house ${is} using ${kw(r.load_kw)}.`];
+    if (r.solar_kw >= IDLE) words.push(`Solar ${is} making ${kw(r.solar_kw)}.`);
+    if (r.generator_kw >= IDLE) words.push(`The generator ${is} making ${kw(r.generator_kw)}.`);
+    const charge = `${Math.round(r.battery_soc)}%`;
+    if (r.battery_kw <= -IDLE) words.push(`The battery ${is} supplying ${kw(r.battery_kw)} and ${is} ${charge} full.`);
+    else if (r.battery_kw >= IDLE) words.push(`The battery ${is} charging at ${kw(r.battery_kw)} and ${is} ${charge} full.`);
+    else words.push(`The battery ${is} resting at ${charge}.`);
+    if (r.grid_hz === 0) words.push(`The grid ${is} down, and the house ${is} running on its own.`);
+    else if (r.grid_kw <= -IDLE) words.push(`${kw(r.grid_kw)} ${is} going out to the grid.`);
+    else if (r.grid_kw >= IDLE) words.push(`${kw(r.grid_kw)} ${is} coming from the grid.`);
+    return words.join(" ");
+  }
+
+  // --- the picture of what flows where -------------------------------------
+  const ICONS = {
+    solar: "M0-4.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M0-10v2.5M0 7.5V10M-10 0h2.5M7.5 0H10M-7.1-7.1l1.8 1.8M5.3 5.3l1.8 1.8M7.1-7.1L5.3-5.3M-5.3 5.3l-1.8 1.8",
+    load: "M-10 0L0-9 10 0M-7-2.5V9H7V-2.5M-2 9V3H2V9",
+    grid: "M0-10L-6 10M0-10L6 10M-3.5 1.5h7M-8-4.5H8M-5 6.5L3.5 1.5M5 6.5L-3.5 1.5",
+    generator: "M2-10L-6 2H0L-2 10 6-2H0z",
+  };
+  const PLACES = { solar: [190, 54, 47], grid: [54, 170, 47], load: [326, 170, 47], battery: [190, 286, 47], generator: [55, 50, 45] };
+  function drawFlow(svg) {
+    const out = {};
+    for (const { key, name, color } of [...SERIES, { key: "generator", name: "Generator", color: "var(--grid)" }]) {
+      const [x, y, r] = PLACES[key];
+      const far = Math.hypot(x - 190, y - 170), [dx, dy] = [(x - 190) / far, (y - 170) / far];
+      const d = `M190 170L${190 + dx * (far - r - 1)} ${170 + dy * (far - r - 1)}`;
+      const [mx, my] = [190 + (dx * (far - r)) / 2, 170 + (dy * (far - r)) / 2];
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+      const head = s("path", { class: "head", d: "M-5-6L5 0-5 6z", fill: color });
+      const wire = s("g", { class: "still", fill: "none" }, s("path", { class: "wire", d }), s("path", { class: "move", d, stroke: color }), head);
+      const value = s("text", { class: "v", x, y: y + 9 }, "–");
+      const top = s("g", { transform: `translate(${x} ${y - 21})`, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      if (key === "battery") {
+        out.level = s("rect", { x: -29, y: -4, width: 0, height: 8, fill: color, stroke: "none", rx: 1 });
+        out.soc = s("text", { x: 17, y: 4.5, stroke: "none", style: "fill:var(--ink);font-weight:600;font-size:13px" }, "–");
+        top.append(s("rect", { x: -31, y: -6, width: 22, height: 12, rx: 2.5 }), s("path", { d: "M-6.5-2v4" }), out.level, out.soc);
+      } else top.append(s("path", { d: ICONS[key] }));
+      const node = s("g", key === "generator" ? { class: "gen" } : {}, s("circle", { cx: x, cy: y, r, fill: "var(--surface)", stroke: color, "stroke-width": 2 }), top, value, s("text", { class: "k", x, y: y + 27 }, name));
+      svg.prepend(wire);
+      svg.append(node);
+      out[key] = { wire, value, node, turn: (back) => head.setAttribute("transform", `translate(${mx} ${my}) rotate(${angle + (back ? 180 : 0)})`) };
+    }
+    svg.append(s("circle", { cx: 190, cy: 170, r: 4, fill: "var(--axis)" }));
+    return (r) => { // r is a reading, or null when there is nothing to show
+      const away = { solar: -r?.solar_kw, load: r?.load_kw, battery: r?.battery_kw, grid: -r?.grid_kw, generator: -(r?.generator_kw ?? 0) }; // from the middle to the circle
+      for (const [key, x] of Object.entries(away)) {
+        const p = out[key], down = key === "grid" && r?.grid_hz === 0, still = down || !(Math.abs(x) >= IDLE);
+        p.wire.setAttribute("class", still ? "still" : x < 0 ? "back" : "");
+        p.wire.style.setProperty("--t", (16 / Math.min(14 + 14 * Math.abs(x || 0), 90)).toFixed(2) + "s");
+        p.turn(x < 0);
+        p.value.textContent = !r ? "–" : down ? "Down" : kw(x);
+        if (key === "generator") for (const el of [p.wire, p.node]) el.style.display = still ? "none" : "";
+      }
+      out.level.setAttribute("width", (18 * Math.min(100, Math.max(0, r?.battery_soc ?? 0))) / 100);
+      out.soc.textContent = r ? Math.round(r.battery_soc) + "%" : "–";
+    };
+  }
+
+  // --- the last 15 minutes ---------------------------------------------------
+  const nice = (x) => [0.2, 0.5, 1, 2, 3, 4, 5, 8, 10, 15, 20, 30, 50, 100].find((n) => n >= x) ?? 100;
+  const broken = (a, b) => b.at - a.at > Math.max(20, 3 * a.every); // readings are missing in between
+  function drawCharts(box, said, points, now) {
+    const LEFT = 30, RIGHT = 6, H = 56, PAD = 6;
+    const rows = SERIES.map((series) => {
+      const last = h("small"), svg = s("svg", { "aria-hidden": "true" });
+      box.append(h("div", { class: "row" }, h("p", {}, h("b", {}, series.name), last), svg));
+      return { ...series, last, svg };
+    });
+    box.append(h("div", { class: "x", "aria-hidden": "true" }, ...["15 min ago", "10", "5", "now"].map((t) => h("span", {}, t))));
+    const tip = h("div", { class: "tip", hidden: "" });
+    box.append(tip);
+    let picked = null; // the moment being read, or null
+
+    const xOf = (at, width) => LEFT + (1 - (now() - at) / SPAN) * (width - LEFT - RIGHT);
+    function draw() {
+      const shown = points.filter((p) => now() - p.at <= SPAN);
+      const near = picked === null || !shown.length ? null : shown.reduce((a, b) => (Math.abs(b.at - picked) < Math.abs(a.at - picked) ? b : a));
+      for (const row of rows) {
+        const { key, svg, color, last } = row;
+        const width = svg.clientWidth || 300;
+        const values = shown.map((p) => p[key]);
+        const most = Math.max(0, ...values), least = Math.min(0, ...values);
+        const high = most < IDLE && least < -IDLE ? 0 : nice(most), low = least < -IDLE ? -nice(-least) : 0;
+        const y = (v) => PAD + ((high - v) / (high - low)) * (H - 2 * PAD);
+        const parts = [];
+        for (const v of new Set([high, 0, low])) {
+          parts.push(s("path", { d: `M${LEFT} ${y(v).toFixed(1)}H${width}`, stroke: v === 0 ? "var(--axis)" : "var(--line)" }));
+          if (v === 0 && high && low && Math.min(y(0) - y(high), y(low) - y(0)) < 13) continue; // would sit on top of another label
+          parts.push(s("text", { x: LEFT - 6, y: y(v) + 4, "text-anchor": "end" }, String(Math.abs(v))));
+        }
+        // One stroke per unbroken run. A gap in the readings stays a gap.
+        let line = "", area = "", going = false;
+        shown.forEach((p, n) => {
+          const X = xOf(p.at, width).toFixed(1), Y = y(p[key]).toFixed(1);
+          line += going ? `L${X} ${Y}` : `M${X} ${Y}L${X} ${Y}`;
+          area += going ? `L${X} ${Y}` : `M${X} ${y(0).toFixed(1)}V${Y}`;
+          going = Boolean(shown[n + 1]) && !broken(p, shown[n + 1]);
+          if (!going) area += `V${y(0).toFixed(1)}Z`;
+        });
+        parts.push(s("path", { d: area, fill: color, opacity: 0.12 }));
+        parts.push(s("path", { d: line, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+        const mark = near ?? shown.at(-1);
+        if (near) parts.push(s("path", { d: `M${xOf(near.at, width).toFixed(1)} 0V${H}`, stroke: "var(--soft)" }));
+        if (mark) parts.push(s("circle", { cx: xOf(mark.at, width), cy: y(mark[key]), r: 4, fill: color, stroke: "var(--surface)", "stroke-width": 2 }));
+        svg.setAttribute("viewBox", `0 0 ${width} ${H}`);
+        svg.replaceChildren(...parts);
+        const newest = shown.at(-1);
+        put(last, !newest ? "no reading" : key === "grid" && newest.down ? "down" : kw(newest[key]) + way(row, newest[key]));
+      }
+      tip.hidden = !near;
+      if (near) {
+        tip.replaceChildren(h("span", {}, ago(now() - near.at) + " ago"),
+          ...SERIES.map((x) => h("div", {}, h("i", { style: `border-color:${x.color}` }), h("b", {}, kw(near[x.key])), h("span", {}, x.name.toLowerCase() + way(x, near[x.key])))),
+          h("div", {}, h("i"), h("b", {}, Math.round(near.soc) + "%"), h("span", {}, "charge")));
+        const chart = rows[0].svg.getBoundingClientRect(), area = box.getBoundingClientRect();
+        const x = chart.left - area.left + xOf(near.at, chart.width);
+        tip.style.left = Math.max(0, x + 14 + tip.offsetWidth > area.width ? x - 14 - tip.offsetWidth : x + 14) + "px";
+        tip.style.top = "1.5em";
+      }
+      return near;
+    }
+    let fade = 0;
+    const point = (e) => {
+      clearTimeout(fade);
+      const r = rows[0].svg.getBoundingClientRect();
+      picked = now() - SPAN * (1 - (e.clientX - r.left - LEFT) / (r.width - LEFT - RIGHT));
+      draw();
+    };
+    const drop = () => { clearTimeout(fade); picked = null; draw(); };
+    box.addEventListener("pointermove", point);
+    box.addEventListener("pointerdown", point);
+    box.addEventListener("pointercancel", drop); // the finger was scrolling the page
+    box.addEventListener("pointerleave", (e) => { if (e.pointerType === "touch" && picked !== null) fade = setTimeout(drop, 4000); else drop(); });
+    box.addEventListener("blur", drop);
+    box.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (e.key === "Escape") return drop();
+      if (!step || !points.length || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // Alt and Left is "back"
+      e.preventDefault();
+      const i = picked === null ? points.length - 1 : points.indexOf(draw());
+      picked = points[Math.min(points.length - 1, Math.max(0, i + step * Math.max(1, Math.round(points.length / 60))))].at;
+      const p = draw();
+      if (p) said.textContent = `${ago(now() - p.at)} ago: ` + SERIES.map((x) => `${x.name} ${kw(p[x.key])}${way(x, p[x.key])}`).join(", ") + `, charge ${Math.round(p.soc)}%`;
+    });
+    new ResizeObserver(draw).observe(box);
+    return draw;
+  }
+
+  function drawTable(box, points, now) {
+    const body = h("tbody");
+    box.append(h("table", {}, h("thead", {}, h("tr", {}, ...["When", "Solar", "Home", "Battery", "Grid", "Charge"].map((t) => h("th", { scope: "col" }, t)))), body));
+    const word = (v, up, down) => (Math.abs(v) < IDLE ? kw(0) : `${kw(v)} ${v > 0 ? up : down}`);
+    return () => {
+      const minutes = new Map();
+      for (const p of points) if (now() - p.at <= SPAN) minutes.set(Math.floor((now() - p.at) / 60), p);
+      const rows = [...minutes].sort((a, b) => a[0] - b[0]).map(([m, p]) => [m > 0 ? `${m} min ago` : "just now",
+        kw(p.solar), kw(p.load), word(p.battery, "charging", "supplying"), p.down ? "down" : word(p.grid, "in", "out"), Math.round(p.soc) + "%"]);
+      while (body.rows.length > rows.length) body.lastChild.remove();
+      rows.forEach((cells, i) => {
+        const tr = body.rows[i] ?? body.appendChild(h("tr", {}, ...cells.map(() => h("td"))));
+        cells.forEach((t, j) => put(tr.cells[j], t));
+      });
+    };
+  }
+
+  // --- checking the signature in the visitor's own browser ---------------------
+  const unhex = (x) => Uint8Array.from(x.match(/../g), (b) => parseInt(b, 16));
+  const read = (hex) => crypto.subtle.importKey("raw", unhex(hex), { name: "Ed25519" }, false, ["verify"]);
+  const able = (async () => read("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))().then(() => true, () => false); // the example key in RFC 8032
+  async function honest({ signed, reading }) { // true, false, or null where there is nothing to check or no way to
+    if (!signed) return reading.type ? false : null; // the site's regular readings come without a type or a signature
+    if (!(await able)) return null;
+    try {
+      const good = await crypto.subtle.verify({ name: "Ed25519" }, await read(signed.public_key_hex), unhex(signed.signature_hex), new TextEncoder().encode(signed.payload));
+      return good && JSON.stringify(JSON.parse(signed.payload)) === JSON.stringify(reading);
+    } catch {
+      return false;
+    }
+  }
+
+  // --- putting it together -------------------------------------------------------
+  function build(host) {
+    const ui = {};
+    const part = (name, el) => (ui[name] = el);
+    const totals = Object.entries(TODAY).map(([field, text]) => { const n = h("b"); return { field, n, el: h("span", {}, n, " " + text) }; });
+    const root = h("section", { "aria-label": "Power at the house" },
+      h("div", { class: "top" }, h("h2", {}, "Power at the house"),
+        h("p", { class: "status" }, part("icon", h("span")), part("say", h("b", { "aria-live": "polite" }, "Connecting")), " ", part("more", h("span")))),
+      part("words", h("p", { class: "words" }, "Waiting for the first reading.")),
+      h("div", { class: "body" },
+        part("flow", h("div", { class: "flow" },
+          part("picture", s("svg", { viewBox: "0 0 380 340", role: "img", "aria-label": "Power flowing between solar, battery, grid and home. The sentence above says the same thing." })),
+          part("pause", h("button", { type: "button", hidden: "" })))),
+        h("div", {},
+          h("div", { class: "past-top" }, h("h3", {}, "Last 15 minutes"), part("swap", h("button", { type: "button", hidden: "" }, "Show as a table"))),
+          part("soon", h("p", { class: "soon" }, "Charts appear here once a few readings have arrived.")),
+          part("charts", h("div", { class: "charts", tabindex: 0, role: "group", "aria-label": "Charts of the last 15 minutes. Use the left and right arrow keys to read values." })),
+          part("table", h("div", { class: "table", hidden: "", tabindex: 0, role: "group", "aria-label": "The last 15 minutes as a table" })),
+          part("said", h("p", { class: "said", "aria-live": "polite" })))),
+      part("today", h("p", { class: "today", hidden: "" }, h("b", {}, "Today"), ...totals.map((t) => t.el))),
+      h("details", {}, h("summary", {}, "About these numbers"),
+        part("about", h("p")),
+        h("p", {}, "The owner chose to make this house’s power public. It comes from the owner’s own inverter, not an independent meter. The numbers don’t add up exactly, most likely because the inverter turns some of the power into heat. The gap is about 2%, and more when the battery works hard. Anything settled on this site uses the five-minute signed readings, not this view."),
+        part("proof", h("p"))));
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(STYLE);
+    const shadow = host.attachShadow({ mode: "open" });
+    shadow.adoptedStyleSheets = [sheet];
+    shadow.append(root);
+
+    const src = host.getAttribute("src");
+    const points = [];
+    let latest = null, source = null, timer = 0, asked = -1e9, opened = 0, patience = 5;
+    let lost = false, off = false, forged = false, asTable = false;
+    let busy = 0, past = 0; // requests under way, and how many of them ask for history
+
+    // Every age is worked out on the site's clock, because the visitor's may be wrong. An answer
+    // was written after we asked for it and before it arrived, which pins the difference between
+    // the two clocks from both sides. We use the side that makes a reading look too old on a slow
+    // connection, rather than too fresh.
+    let least = -Infinity, most = Infinity;
+    const now = () => clock() - (least > -Infinity ? Math.min(least, most) : most);
+    function sync(served, askedAt = -Infinity) {
+      const at = Date.parse(served) / 1000;
+      if (!at) return;
+      least = Math.max(least, askedAt - at);
+      most = Math.min(most, clock() - at);
+      if (least > most) [least, most] = [askedAt - at, clock() - at]; // the visitor's clock was changed
+    }
+    const age = () => now() - latest.at;
+
+    const flow = drawFlow(ui.picture), charts = drawCharts(ui.charts, ui.said, points, now), table = drawTable(ui.table, points, now);
+
+    function status() {
+      let icon = "good", say = "Connecting", more = "";
+      if (!latest) {
+        icon = forged ? "warn" : "";
+        if (forged) say = "A reading arrived without a valid signature, so it is not shown.";
+        else if (lost) say = "Can’t reach the site. Trying again.";
+        else if (off) say = "The house is not sending live power right now.";
+      } else {
+        const a = age(), e = latest.r.every_s, old = a > OLD, late = a > (latest.slow ? OLD : Math.min(3 * e + 5, OLD));
+        more = `${latest.slow ? "collected" : "measured"} ${ago(a)} ago`;
+        if (forged) [icon, say, more] = ["warn", "The newest reading has no valid signature, so it is not shown.", `Last good one ${ago(a)} ago`];
+        else if (late && lost) [icon, say, more] = ["warn", "Can’t reach the site. Trying again.", `Last reading ${ago(a)} ago`];
+        else if (old) [icon, say, more] = ["warn", "The house has stopped sending.", `Last reading ${ago(a)} ago`];
+        else if (late) [icon, say, more] = ["warn", "Waiting for a new reading.", `Last one ${ago(a)} ago`];
+        else say = (e <= 15 ? "Live" : `New reading about every ${every(e)}`) + ",";
+        const words = sentence(latest.r, old);
+        put(ui.words, words);
+      }
+      root.classList.toggle("stale", icon !== "good");
+      ui.today.hidden = !latest || age() > OLD || totals.every((t) => t.el.hidden); // old totals may be yesterday's
+      if (ui.icon.dataset.now !== icon) {
+        ui.icon.dataset.now = icon;
+        ui.icon.replaceChildren(...(icon ? [s("svg", { viewBox: "0 0 12 12", "aria-hidden": "true" }, icon === "good"
+          ? s("circle", { cx: 6, cy: 6, r: 5, fill: "var(--good)" }) : s("path", { d: "M6 .5L12 11.5H0z", fill: "var(--warn)" }))] : []));
+      }
+      put(ui.say, say);
+      put(ui.more, more);
+    }
+
+    function redraw() {
+      const some = points.filter((p) => now() - p.at <= SPAN).length > 1;
+      ui.soon.hidden = some;
+      ui.swap.hidden = !some;
+      ui.charts.hidden = !some || asTable;
+      ui.table.hidden = !some || !asTable;
+      if (some) (asTable ? table : charts)();
+    }
+
+    function keep(list) {
+      for (const p of list) if (Number.isFinite(p.at + p.solar + p.load + p.battery + p.grid + p.soc + p.every) && !points.some((q) => Math.abs(q.at - p.at) < 0.5)) points.push(p);
+      points.sort((a, b) => a.at - b.at);
+      while (points.length && now() - points[0].at > SPAN + 60) points.shift();
+    }
+
+    // Shows a reading if it is sound, signed and newer than what is there. Returns whether it can be believed.
+    async function show(v) {
+      const r = v.reading, at = Date.parse(r?.measured_at) / 1000;
+      if (!at || !NEEDED.every((k) => Number.isFinite(r[k])) || !(r.every_s > 0)) return false;
+      const p = { at, solar: r.solar_kw, load: r.load_kw, battery: r.battery_kw, grid: r.grid_kw, soc: r.battery_soc, every: r.every_s, down: r.grid_hz === 0 };
+      const ok = await honest(v);
+      if (latest && at < latest.at) { // a newer one overtook it while it was being checked: it still belongs in the charts
+        if (ok !== false) keep([p]);
+        redraw();
+        return ok !== false;
+      }
+      forged = ok === false;
+      if (forged) return false;
+      const before = points.at(-1);
+      latest = { r, at, slow: !v.signed };
+      lost = off = false;
+      keep([p]);
+      if (!past && (!before || broken(before, p))) load(true); // we missed some, and the site may have them
+      flow(r);
+      ui.pause.hidden = false;
+      for (const t of totals) {
+        t.el.hidden = !Number.isFinite(r[t.field]);
+        if (!t.el.hidden) put(t.n, r[t.field].toFixed(1) + " kWh");
+      }
+      const local = /-local$/.test(r.source ?? "");
+      put(ui.about, `A new reading usually arrives about every ${every(r.every_s)}, ${local ? "straight from the inverter at the house" : "by way of the inverter maker’s cloud"}. ${v.signed ? "The age at the top counts from when it was measured." : "The age at the top counts from when this site collected it, which is a little after it was measured."}`);
+      put(ui.proof, !v.signed ? "" : `Each reading is signed ${local ? "before it leaves the house" : "when this site collects it"}. ${ok
+        ? `Your browser just checked this one against the key this site lists for the house, which starts with ${v.signed.public_key_hex.slice(0, 8)}.` : "This browser can’t check the signature itself."} The charts’ points from before you opened this page are the site’s own copies.`);
+      redraw();
+      return true;
+    }
+
+    async function load(history) { // history: also ask for the last 15 minutes
+      const t = (asked = clock());
+      busy += 1;
+      past += history ? 1 : 0;
+      try {
+        const answer = await fetch(src + (history ? "?minutes=15" : ""), { cache: "no-store", signal: AbortSignal.timeout(20_000) });
+        if (answer.status === 404) { // the owner has turned it off, so stop showing it
+          latest = null;
+          points.length = 0;
+          lost = forged = false;
+          off = true;
+          flow(null);
+          ui.pause.hidden = true;
+          put(ui.words, "Waiting for the first reading.");
+          put(ui.about, "");
+          put(ui.proof, "");
+        } else {
+          if (!answer.ok) throw new Error(answer.status);
+          const v = await answer.json();
+          sync(v.served_at, t);
+          lost = false;
+          off = !v.reading;
+          if (v.reading && (await show(v)) && v.history) {
+            const col = (name) => v.history.columns.indexOf(name);
+            keep(v.history.rows.map((x) => ({ at: x[col("measured_ms")] / 1000, solar: x[col("solar_kw")], load: x[col("load_kw")], battery: x[col("battery_kw")], grid: x[col("grid_kw")], soc: x[col("battery_soc")], every: x[col("every_s")] })));
+          }
+        }
+      } catch {
+        lost = true;
+      }
+      busy -= 1;
+      past -= history ? 1 : 0;
+      redraw();
+      status();
+    }
+
+    function listen() {
+      source?.close();
+      opened = clock();
+      if (!window.EventSource) return;
+      source = new EventSource(src + "/stream");
+      source.addEventListener("power", (e) => {
+        patience = 5;
+        const v = JSON.parse(e.data);
+        sync(v.served_at, opened);
+        show(v).then(status);
+      });
+    }
+    // The stream does the work. This covers networks that block it, streams that the browser
+    // gave up on, and the regular five-minute readings, which are not on the stream.
+    function look() {
+      if (source?.readyState === 2 && clock() - opened > patience) {
+        patience = Math.min(300, patience * 2);
+        listen();
+      }
+      const e = latest?.r.every_s, a = latest ? age() : 0;
+      const due = !latest || a > Math.min(e + 6, 3 * e + 1);
+      if (due && !busy && clock() - asked > (latest ? Math.min(60, Math.max(5, a / 4)) : off ? 60 : 15)) load(false);
+    }
+    function open() {
+      close();
+      if (document.hidden || !host.isConnected) return; // a hidden page asks for nothing
+      load(true);
+      listen();
+      timer = setInterval(look, 2000);
+    }
+    function close() {
+      source?.close();
+      source = null;
+      clearInterval(timer);
+    }
+
+    ui.swap.addEventListener("click", () => {
+      asTable = !asTable;
+      ui.swap.textContent = asTable ? "Show as charts" : "Show as a table";
+      redraw();
+    });
+    const hold = (paused) => {
+      ui.flow.classList.toggle("paused", paused);
+      ui.pause.setAttribute("aria-label", paused ? "Move the dots" : "Pause the dots");
+      ui.pause.title = ui.pause.getAttribute("aria-label");
+      ui.pause.replaceChildren(s("svg", { viewBox: "0 0 12 12", fill: "currentColor", "aria-hidden": "true" }, s("path", { d: paused ? "M3 1l8 5-8 5z" : "M2 1h3v10H2zM7 1h3v10H7z" })));
+    };
+    hold(false);
+    ui.pause.addEventListener("click", () => hold(!ui.flow.classList.contains("paused")));
+    document.addEventListener("visibilitychange", open);
+    addEventListener("pageshow", (e) => e.persisted && open());
+    setInterval(() => host.isConnected && status(), 1000);
+    setInterval(() => host.isConnected && redraw(), 5000);
+    flow(null);
+    redraw();
+    return { open, close };
+  }
+
+  const panels = new WeakMap();
+  customElements.define("live-power", class extends HTMLElement {
+    connectedCallback() {
+      if (!panels.has(this)) panels.set(this, build(this));
+      panels.get(this).open();
+    }
+    disconnectedCallback() {
+      panels.get(this).close();
+    }
+  });
+})();
+</script>
