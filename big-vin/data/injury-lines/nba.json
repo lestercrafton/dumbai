@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-22T20:53:37.739Z",
+ "generatedAt": "2026-12-22T22:27:27.605Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -57,13 +57,13 @@
    ]
   },
   "2": {
-   "loss": 0.86,
+   "loss": 0.09,
    "items": [
     {
      "player": "Neemias Queta",
      "position": "C",
-     "status": "Out",
-     "points": 0.86,
+     "status": "Day-To-Day",
+     "points": 0.09,
      "minutes": 22.5
     }
    ]
@@ -107,13 +107,13 @@
    ]
   },
   "5": {
-   "loss": 0.3,
+   "loss": 0.12,
    "items": [
     {
      "player": "Peyton Watson",
      "position": "G",
-     "status": "Out",
-     "points": 0.3,
+     "status": "Questionable",
+     "points": 0.12,
      "minutes": 26.1
     },
     {
@@ -128,6 +128,13 @@
   "6": {
    "loss": 0.79,
    "items": [
+    {
+     "player": "Tarik Biberovic",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Naji Marshall",
      "position": "F",
@@ -144,13 +151,6 @@
     },
     {
      "player": "Sergio de Larrea",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Tarik Biberovic",
      "position": "F",
      "status": "Out",
      "points": 0,
@@ -594,14 +594,14 @@
    ]
   },
   "20": {
-   "loss": 2.5,
+   "loss": 4.57,
    "items": [
     {
-     "player": "Rayan Rupert",
-     "position": "G",
+     "player": "LeBron James",
+     "position": "F",
      "status": "Out",
-     "points": 0,
-     "minutes": 15.5
+     "points": 2.07,
+     "minutes": 33.4
     },
     {
      "player": "Joel Embiid",
@@ -653,21 +653,21 @@
    ]
   },
   "22": {
-   "loss": 0.13,
+   "loss": 0.77,
    "items": [
-    {
-     "player": "Ja Morant",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.1,
-     "minutes": 31.3
-    },
     {
      "player": "Robert Williams III",
      "position": "C",
-     "status": "Out",
-     "points": 0.03,
+     "status": "Questionable",
+     "points": 0.01,
      "minutes": 15.6
+    },
+    {
+     "player": "Ja Morant",
+     "position": "G",
+     "status": "Doubtful",
+     "points": 0.76,
+     "minutes": 31.3
     },
     {
      "player": "Damian Lillard",
@@ -903,8 +903,15 @@
    ]
   },
   "30": {
-   "loss": 0,
+   "loss": 1.22,
    "items": [
+    {
+     "player": "Moussa Diabate",
+     "position": "F",
+     "status": "Out",
+     "points": 1.22,
+     "minutes": 28.2
+    },
     {
      "player": "Kon Knueppel",
      "position": "G",
