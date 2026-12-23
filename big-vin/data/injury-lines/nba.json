@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-23T18:13:35.819Z",
+ "generatedAt": "2026-12-23T19:43:58.525Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -298,8 +298,15 @@
    ]
   },
   "11": {
-   "loss": 3.91,
+   "loss": 4.35,
    "items": [
+    {
+     "player": "Kelly Oubre Jr.",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.44,
+     "minutes": 29.7
+    },
     {
      "player": "T.J. McConnell",
      "position": "G",
@@ -624,21 +631,21 @@
    ]
   },
   "22": {
-   "loss": 0.77,
+   "loss": 1.02,
    "items": [
+    {
+     "player": "Ja Morant",
+     "position": "G",
+     "status": "Out",
+     "points": 1.01,
+     "minutes": 31.3
+    },
     {
      "player": "Robert Williams III",
      "position": "C",
      "status": "Questionable",
      "points": 0.01,
      "minutes": 15.6
-    },
-    {
-     "player": "Ja Morant",
-     "position": "G",
-     "status": "Doubtful",
-     "points": 0.76,
-     "minutes": 31.3
     },
     {
      "player": "Damian Lillard",
@@ -822,13 +829,20 @@
    ]
   },
   "28": {
-   "loss": 5.46,
+   "loss": 5.09,
    "items": [
+    {
+     "player": "Jamison Battle",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.24,
+     "minutes": 24.4
+    },
     {
      "player": "Jakob Poeltl",
      "position": "C",
-     "status": "Out",
-     "points": 1.02,
+     "status": "Questionable",
+     "points": 0.41,
      "minutes": 27.8
     },
     {
