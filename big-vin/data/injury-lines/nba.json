@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-23T19:43:58.525Z",
+ "generatedAt": "2026-12-23T23:31:12.678Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -105,6 +105,20 @@
    "loss": 0.25,
    "items": [
     {
+     "player": "Patrick Williams",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 19.6
+    },
+    {
+     "player": "Noa Essengue",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 16.4
+    },
+    {
      "player": "Caleb Wilson",
      "position": "F",
      "status": "Out",
@@ -121,7 +135,7 @@
    ]
   },
   "5": {
-   "loss": 0.12,
+   "loss": 0,
    "items": [
     {
      "player": "Jaylon Tyson",
@@ -129,13 +143,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 21.3
-    },
-    {
-     "player": "Peyton Watson",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.12,
-     "minutes": 26.1
     },
     {
      "player": "Nae'Qwan Tomlin",
@@ -147,7 +154,7 @@
    ]
   },
   "6": {
-   "loss": 0.7,
+   "loss": 0.85,
    "items": [
     {
      "player": "Tarik Biberovic",
@@ -162,6 +169,13 @@
      "status": "Out",
      "points": 0,
      "minutes": 5
+    },
+    {
+     "player": "Naji Marshall",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.15,
+     "minutes": 20.2
     },
     {
      "player": "Kyrie Irving",
@@ -225,21 +239,14 @@
    ]
   },
   "9": {
-   "loss": 5.53,
+   "loss": 2.77,
    "items": [
     {
-     "player": "Al Horford",
+     "player": "Charles Bassey",
      "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 15.8
-    },
-    {
-     "player": "Stephen Curry",
-     "position": "G",
-     "status": "Out",
-     "points": 4.78,
-     "minutes": 31
+     "status": "Day-To-Day",
+     "points": 0.11,
+     "minutes": 22.5
     },
     {
      "player": "De'Anthony Melton",
@@ -254,6 +261,13 @@
      "status": "Out",
      "points": 0,
      "minutes": 26.6
+    },
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Questionable",
+     "points": 1.91,
+     "minutes": 31
     },
     {
      "player": "Moses Moody",
@@ -279,15 +293,8 @@
    ]
   },
   "10": {
-   "loss": 1.6,
+   "loss": 1.06,
    "items": [
-    {
-     "player": "Tari Eason",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.54,
-     "minutes": 23.9
-    },
     {
      "player": "Jabari Smith Jr.",
      "position": "F",
@@ -471,7 +478,7 @@
    ]
   },
   "18": {
-   "loss": 0.24,
+   "loss": 0.12,
    "items": [
     {
      "player": "Miles McBride",
@@ -486,13 +493,6 @@
      "status": "Out",
      "points": 0.12,
      "minutes": 30.3
-    },
-    {
-     "player": "Jalen Brunson",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.12,
-     "minutes": 36.4
     },
     {
      "player": "Mohamed Diawara",
@@ -631,7 +631,7 @@
    ]
   },
   "22": {
-   "loss": 1.02,
+   "loss": 1.01,
    "items": [
     {
      "player": "Ja Morant",
@@ -639,13 +639,6 @@
      "status": "Out",
      "points": 1.01,
      "minutes": 31.3
-    },
-    {
-     "player": "Robert Williams III",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.01,
-     "minutes": 15.6
     },
     {
      "player": "Damian Lillard",
@@ -671,14 +664,14 @@
    ]
   },
   "23": {
-   "loss": 0.34,
+   "loss": 0,
    "items": [
     {
-     "player": "Domantas Sabonis",
+     "player": "Leaky Black",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.34,
-     "minutes": 27.4
+     "status": "Out",
+     "points": 0,
+     "minutes": 15
     },
     {
      "player": "Keegan Murray",
@@ -796,13 +789,13 @@
    ]
   },
   "27": {
-   "loss": 1.45,
+   "loss": 3.61,
    "items": [
     {
      "player": "Anthony Davis",
      "position": "F",
-     "status": "Questionable",
-     "points": 1.45,
+     "status": "Out",
+     "points": 3.61,
      "minutes": 35.4
     },
     {
