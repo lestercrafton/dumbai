@@ -2,14 +2,14 @@
  "schema": "big-vin-totals/1",
  "version": "bv-nba-totals-v1",
  "sport": "nba",
- "generatedAt": "2026-12-22T22:27:31.755Z",
+ "generatedAt": "2026-12-23T02:54:51.222Z",
  "method": "NBA: Offense and defense points ratings fit to ESPN finals (ridge shrinkage, 90-day half-life, home edge; for basketball the ratings are points per game, so pace is inside them). Game total = both teams’ expected points. No injury data for this sport yet. A total 8+ points from the market with no injury or weather explanation is halved toward the market and marked for review.",
  "record": {
   "wins": 74,
-  "losses": 78,
+  "losses": 79,
   "pushes": 0,
-  "pending": 8,
-  "bankroll": 393.83,
+  "pending": 7,
+  "bankroll": 385.95,
   "bankrollStart": 500
  },
  "backtest": {
@@ -6506,9 +6506,12 @@
    "awayPoints": 114,
    "injuryEffect": 0,
    "check": null,
-   "result": null,
-   "actualTotal": null,
-   "stake": null
+   "result": "loss",
+   "actualTotal": 211,
+   "stake": {
+    "stake": 7.88,
+    "net": -7.88
+   }
   },
   "401910170": {
    "side": "under",
