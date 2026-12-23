@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-23T10:51:58.589Z",
+ "generatedAt": "2026-12-23T18:13:35.819Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -60,6 +60,13 @@
    "loss": 0.09,
    "items": [
     {
+     "player": "Amari Williams",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 3
+    },
+    {
      "player": "Neemias Queta",
      "position": "C",
      "status": "Day-To-Day",
@@ -69,8 +76,15 @@
    ]
   },
   "3": {
-   "loss": 0,
+   "loss": 2.38,
    "items": [
+    {
+     "player": "Zion Williamson",
+     "position": "F",
+     "status": "Out",
+     "points": 2.38,
+     "minutes": 35.4
+    },
     {
      "player": "Karlo Matkovic",
      "position": "F",
@@ -109,6 +123,13 @@
   "5": {
    "loss": 0.12,
    "items": [
+    {
+     "player": "Jaylon Tyson",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 21.3
+    },
     {
      "player": "Peyton Watson",
      "position": "G",
@@ -207,13 +228,6 @@
    "loss": 5.53,
    "items": [
     {
-     "player": "De'Anthony Melton",
-     "position": "G",
-     "status": "Out",
-     "points": 0.75,
-     "minutes": 25
-    },
-    {
      "player": "Al Horford",
      "position": "C",
      "status": "Out",
@@ -221,18 +235,25 @@
      "minutes": 15.8
     },
     {
-     "player": "Draymond Green",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 26.6
-    },
-    {
      "player": "Stephen Curry",
      "position": "G",
      "status": "Out",
      "points": 4.78,
      "minutes": 31
+    },
+    {
+     "player": "De'Anthony Melton",
+     "position": "G",
+     "status": "Out",
+     "points": 0.75,
+     "minutes": 25
+    },
+    {
+     "player": "Draymond Green",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 26.6
     },
     {
      "player": "Moses Moody",
@@ -391,13 +412,13 @@
    ]
   },
   "16": {
-   "loss": 2.77,
+   "loss": 3.22,
    "items": [
     {
      "player": "Terrence Shannon Jr.",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.31,
+     "status": "Out",
+     "points": 0.76,
      "minutes": 28.8
     },
     {
@@ -431,15 +452,8 @@
    ]
   },
   "17": {
-   "loss": 0.38,
+   "loss": 0,
    "items": [
-    {
-     "player": "Day'Ron Sharpe",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.38,
-     "minutes": 28.9
-    },
     {
      "player": "Nolan Traore",
      "position": "G",
@@ -493,11 +507,11 @@
    "loss": 3.44,
    "items": [
     {
-     "player": "Paolo Banchero",
-     "position": "F",
+     "player": "Jase Richardson",
+     "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 0
+     "minutes": 5.4
     },
     {
      "player": "Franz Wagner",
@@ -505,6 +519,13 @@
      "status": "Out",
      "points": 3.26,
      "minutes": 33.4
+    },
+    {
+     "player": "Paolo Banchero",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     },
     {
      "player": "Goga Bitadze",
@@ -563,8 +584,15 @@
    ]
   },
   "21": {
-   "loss": 2.69,
+   "loss": 3.32,
    "items": [
+    {
+     "player": "Miles Bridges",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.63,
+     "minutes": 30.9
+    },
     {
      "player": "Dillon Brooks",
      "position": "F",
@@ -761,8 +789,15 @@
    ]
   },
   "27": {
-   "loss": 0,
+   "loss": 1.45,
    "items": [
+    {
+     "player": "Anthony Davis",
+     "position": "F",
+     "status": "Questionable",
+     "points": 1.45,
+     "minutes": 35.4
+    },
     {
      "player": "Tristan Vukcevic",
      "position": "F",

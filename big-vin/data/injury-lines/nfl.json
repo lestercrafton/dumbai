@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-23T10:51:51.883Z",
+ "generatedAt": "2026-12-23T18:13:31.020Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -61,7 +61,7 @@
      "player": "Drake London",
      "espnId": "4426502",
      "status": "Questionable",
-     "reported": "2026-12-21T18:29Z",
+     "reported": "2026-12-23T18:04Z",
      "weight": 0.25,
      "points": 0.2
     },
@@ -71,7 +71,7 @@
      "player": "Bijan Robinson",
      "espnId": "4430807",
      "status": "Questionable",
-     "reported": "2026-12-21T18:22Z",
+     "reported": "2026-12-23T17:59Z",
      "weight": 0.25,
      "points": 0.1
     }
@@ -192,7 +192,7 @@
      "player": "Colston Loveland",
      "espnId": "4723086",
      "status": "Questionable",
-     "reported": "2026-12-22T20:47Z",
+     "reported": "2026-12-23T17:07Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -295,7 +295,7 @@
      "player": "Quinshon Judkins",
      "espnId": "4685702",
      "status": "Questionable",
-     "reported": "2026-12-22T12:23Z",
+     "reported": "2026-12-23T17:19Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -435,7 +435,7 @@
      "player": "Christian Watson",
      "espnId": "4248528",
      "status": "Questionable",
-     "reported": "2026-12-22T21:39Z",
+     "reported": "2026-12-23T17:52Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -574,7 +574,7 @@
      "espnId": "4360310",
      "starterBasis": "depth chart QB1 (injured)",
      "status": "Questionable",
-     "reported": "2026-12-22T22:27Z",
+     "reported": "2026-12-23T16:07Z",
      "weight": 0.25,
      "replacement": "Quinn Ewers",
      "starterEpaPerPlay": 0.096,
@@ -722,7 +722,7 @@
      "player": "Davante Adams",
      "espnId": "16800",
      "status": "Injured Reserve",
-     "reported": "2026-12-23T01:14Z",
+     "reported": "2026-12-22T23:21Z",
      "weight": 1,
      "points": 0.4
     },
@@ -771,7 +771,7 @@
   },
   "MIA": {
    "team": "MIA",
-   "loss": 0.26,
+   "loss": 0.48,
    "starter": {
     "name": "Malik Willis",
     "espnId": "4242512",
@@ -784,7 +784,7 @@
      "player": "Ollie Gordon II",
      "espnId": "4711533",
      "status": "Questionable",
-     "reported": "2026-12-22T12:23Z",
+     "reported": "2026-12-23T16:46Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -803,10 +803,10 @@
      "position": "RG",
      "player": "Jonah Savaiinaea",
      "espnId": "4819257",
-     "status": "Questionable",
-     "reported": "2026-12-22T01:14Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Doubtful",
+     "reported": "2026-12-23T16:26Z",
+     "weight": 1,
+     "points": 0.3
     }
    ],
    "notes": []
@@ -1031,11 +1031,11 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 1.88,
+   "loss": 1.75,
    "starter": {
     "name": "Joe Milton III",
     "espnId": "4360698",
-    "basis": "depth chart QB1 (injured)"
+    "basis": "season usage leader (injured; dropped from depth chart)"
    },
    "items": [
     {
@@ -1043,9 +1043,9 @@
      "position": "QB",
      "player": "Joe Milton III",
      "espnId": "4360698",
-     "starterBasis": "depth chart QB1 (injured)",
+     "starterBasis": "season usage leader (injured; dropped from depth chart)",
      "status": "Doubtful",
-     "reported": "2026-12-23T00:20Z",
+     "reported": "2026-12-23T16:29Z",
      "weight": 1,
      "replacement": "Tanner McKee",
      "starterEpaPerPlay": -0.024,
@@ -1068,22 +1068,12 @@
      "points": 0.1
     },
     {
-     "group": "edge",
-     "position": "LDE",
+     "group": "dt",
+     "position": "NT",
      "player": "Jalen Carter",
      "espnId": "4685759",
      "status": "Questionable",
      "reported": "2026-12-22T00:25Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "dt",
-     "position": "NT",
-     "player": "Byron Young",
-     "espnId": "4567123",
-     "status": "Questionable",
-     "reported": "2026-12-22T00:26Z",
      "weight": 0.25,
      "points": 0.08
     },
@@ -1132,32 +1122,13 @@
   },
   "PIT": {
    "team": "PIT",
-   "loss": 1.22,
+   "loss": 0.16,
    "starter": {
-    "name": "Mason Rudolph",
-    "espnId": "3116407",
-    "basis": "depth chart QB1 (injured)"
+    "name": "Will Howard",
+    "espnId": "4429955",
+    "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "qb",
-     "position": "QB",
-     "player": "Mason Rudolph",
-     "espnId": "3116407",
-     "starterBasis": "depth chart QB1 (injured)",
-     "status": "Out",
-     "reported": "2026-12-21T20:14Z",
-     "weight": 1,
-     "replacement": "Will Howard",
-     "starterEpaPerPlay": -0.011,
-     "starterPlays": 174,
-     "backupEpaPerPlay": -0.08,
-     "backupPlays": 0,
-     "gapEpaPerPlay": 0.07,
-     "fullPoints": 2.12,
-     "alreadyInRatings": 0.5,
-     "points": 1.06
-    },
     {
      "group": "dt",
      "position": "NT",
@@ -1180,6 +1151,7 @@
     }
    ],
    "notes": [
+    "Starter Will Howard has no PIT snaps this season (usage leader Aaron Rodgers).",
     "Usage leader Aaron Rodgers is not the resolved starter."
    ]
   },
@@ -1259,7 +1231,7 @@
   },
   "TB": {
    "team": "TB",
-   "loss": 0.33,
+   "loss": 0.48,
    "starter": {
     "name": "Baker Mayfield",
     "espnId": "3052587",
@@ -1271,10 +1243,10 @@
      "position": "RB",
      "player": "Bucky Irving",
      "espnId": "4596448",
-     "status": "Questionable",
-     "reported": "2026-12-22T12:23Z",
-     "weight": 0.25,
-     "points": 0.1
+     "status": "Doubtful",
+     "reported": "2026-12-23T17:33Z",
+     "weight": 1,
+     "points": 0.4
     },
     {
      "group": "s",
@@ -1285,16 +1257,6 @@
      "reported": "2026-12-22T12:23Z",
      "weight": 0.25,
      "points": 0.08
-    },
-    {
-     "group": "lt",
-     "position": "LT",
-     "player": "Tristan Wirfs",
-     "espnId": "4240589",
-     "status": "Questionable",
-     "reported": "2026-12-23T00:49Z",
-     "weight": 0.25,
-     "points": 0.15
     }
    ],
    "notes": []
@@ -1314,7 +1276,7 @@
      "player": "Carnell Tate",
      "espnId": "4871023",
      "status": "Questionable",
-     "reported": "2026-12-21T15:18Z",
+     "reported": "2026-12-23T16:38Z",
      "weight": 0.25,
      "points": 0.2
     },
