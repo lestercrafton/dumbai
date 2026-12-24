@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-24T11:57:07.694Z",
+ "generatedAt": "2026-12-24T19:14:29.836Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -317,8 +317,15 @@
    ]
   },
   "12": {
-   "loss": 0.25,
+   "loss": 0.38,
    "items": [
+    {
+     "player": "Darius Garland",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.13,
+     "minutes": 28
+    },
     {
      "player": "Keaton Wagler",
      "position": "G",
@@ -417,13 +424,6 @@
     },
     {
      "player": "Anthony Edwards",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Donte DiVincenzo",
      "position": "G",
      "status": "Out",
      "points": 0,
