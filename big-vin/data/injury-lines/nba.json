@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-24T19:38:27.254Z",
+ "generatedAt": "2026-12-24T23:47:25.565Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -201,8 +201,15 @@
    ]
   },
   "7": {
-   "loss": 0.5,
+   "loss": 1.41,
    "items": [
+    {
+     "player": "DeMar DeRozan",
+     "position": "G",
+     "status": "Out",
+     "points": 0.91,
+     "minutes": 18.1
+    },
     {
      "player": "Trevon Brazile",
      "position": "F",
@@ -413,10 +420,10 @@
    ]
   },
   "16": {
-   "loss": 2.6,
+   "loss": 5.21,
    "items": [
     {
-     "player": "Anthony Edwards",
+     "player": "Donte DiVincenzo",
      "position": "G",
      "status": "Out",
      "points": 0,
@@ -430,11 +437,32 @@
      "minutes": 28.6
     },
     {
+     "player": "Bones Hyland",
+     "position": "G",
+     "status": "Out",
+     "points": 2.5,
+     "minutes": 24.6
+    },
+    {
      "player": "Joan Beringer",
      "position": "F",
      "status": "Out",
      "points": 1.94,
      "minutes": 20.5
+    },
+    {
+     "player": "Jonathan Kuminga",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.11,
+     "minutes": 33.6
+    },
+    {
+     "player": "Anthony Edwards",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
     }
    ]
   },
@@ -468,18 +496,18 @@
      "minutes": 30.6
     },
     {
-     "player": "Mohamed Diawara",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 14.7
-    },
-    {
      "player": "Jordan Clarkson",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Mohamed Diawara",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 14.7
     }
    ]
   },
@@ -682,7 +710,7 @@
    ]
   },
   "25": {
-   "loss": 1.62,
+   "loss": 1.09,
    "items": [
     {
      "player": "Jaylin Williams",
@@ -690,13 +718,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 17.7
-    },
-    {
-     "player": "Alex Caruso",
-     "position": "G",
-     "status": "Out",
-     "points": 0.53,
-     "minutes": 24.7
     },
     {
      "player": "Ajay Mitchell",

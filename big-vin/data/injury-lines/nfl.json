@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-24T19:38:22.174Z",
+ "generatedAt": "2026-12-24T23:47:20.144Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -14,7 +14,7 @@
  "teams": {
   "ARI": {
    "team": "ARI",
-   "loss": 0.16,
+   "loss": 0.08,
    "starter": {
     "name": "Carson Beck",
     "espnId": "4430841",
@@ -28,16 +28,6 @@
      "espnId": "5099542",
      "status": "Questionable",
      "reported": "2026-12-22T12:23Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "lg",
-     "position": "LG",
-     "player": "Isaac Seumalo",
-     "espnId": "2978247",
-     "status": "Questionable",
-     "reported": "2026-12-21T00:29Z",
      "weight": 0.25,
      "points": 0.08
     }
@@ -133,7 +123,7 @@
   },
   "BAL": {
    "team": "BAL",
-   "loss": 0.95,
+   "loss": 0.9,
    "starter": {
     "name": "Jacoby Brissett",
     "espnId": "2578570",
@@ -149,16 +139,6 @@
      "reported": "2026-12-21T23:18Z",
      "weight": 1,
      "points": 0.4
-    },
-    {
-     "group": "edge",
-     "position": "RDE",
-     "player": "Calais Campbell",
-     "espnId": "11284",
-     "status": "Questionable",
-     "reported": "2026-12-23T22:49Z",
-     "weight": 0.25,
-     "points": 0.13
     },
     {
      "group": "lb",
@@ -179,6 +159,16 @@
      "reported": "2026-12-22T12:23Z",
      "weight": 0.25,
      "points": 0.13
+    },
+    {
+     "group": "s",
+     "position": "SS",
+     "player": "Jaylinn Hawkins",
+     "espnId": "3858276",
+     "status": "Questionable",
+     "reported": "2026-12-24T23:11Z",
+     "weight": 0.25,
+     "points": 0.08
     },
     {
      "group": "cb",
@@ -218,7 +208,7 @@
      "player": "Greg Rousseau",
      "espnId": "4362506",
      "status": "Questionable",
-     "reported": "2026-12-23T05:15Z",
+     "reported": "2026-12-24T22:07Z",
      "weight": 0.25,
      "points": 0.06
     }
@@ -227,13 +217,23 @@
   },
   "CAR": {
    "team": "CAR",
-   "loss": 0.39,
+   "loss": 0.49,
    "starter": {
     "name": "Bryce Young",
     "espnId": "4685720",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "wr2",
+     "position": "WR",
+     "player": "Jalen Coker",
+     "espnId": "4695883",
+     "status": "Questionable",
+     "reported": "2026-12-24T20:04Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
     {
      "group": "lb",
      "position": "WLB",
@@ -269,73 +269,43 @@
   },
   "CHI": {
    "team": "CHI",
-   "loss": 0.08,
+   "loss": 0,
    "starter": {
     "name": "Caleb Williams",
     "espnId": "4431611",
     "basis": "depth chart QB1"
    },
-   "items": [
-    {
-     "group": "s",
-     "position": "SS",
-     "player": "Dillon Thieneman",
-     "espnId": "4954445",
-     "status": "Questionable",
-     "reported": "2026-12-23T20:33Z",
-     "weight": 0.25,
-     "points": 0.08
-    }
-   ],
+   "items": [],
    "notes": []
   },
   "CIN": {
    "team": "CIN",
-   "loss": 1.93,
+   "loss": 0.43,
    "starter": {
     "name": "Joe Burrow",
     "espnId": "3915511",
-    "basis": "depth chart QB1 (injured)"
+    "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "qb",
-     "position": "QB",
-     "player": "Joe Burrow",
-     "espnId": "3915511",
-     "starterBasis": "depth chart QB1 (injured)",
-     "status": "Questionable",
-     "reported": "2026-12-23T21:59Z",
-     "weight": 0.25,
-     "replacement": "Joe Flacco",
-     "starterEpaPerPlay": 0.118,
-     "starterPlays": 729,
-     "backupEpaPerPlay": -0.071,
-     "backupPlays": 233,
-     "gapEpaPerPlay": 0.19,
-     "fullPoints": 5.79,
-     "alreadyInRatings": 0,
-     "points": 1.45
-    },
     {
      "group": "rb1",
      "position": "RB",
      "player": "Chase Brown",
      "espnId": "4362238",
      "status": "Questionable",
-     "reported": "2026-12-24T17:30Z",
+     "reported": "2026-12-24T20:15Z",
      "weight": 0.25,
      "points": 0.1
     },
     {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Boye Mafe",
-     "espnId": "4240754",
+     "group": "dt",
+     "position": "RDT",
+     "player": "Jonathan Allen",
+     "espnId": "3054840",
      "status": "Questionable",
-     "reported": "2026-12-24T00:01Z",
+     "reported": "2026-12-24T20:07Z",
      "weight": 0.25,
-     "points": 0.13
+     "points": 0.08
     },
     {
      "group": "lb",
@@ -352,7 +322,7 @@
   },
   "CLE": {
    "team": "CLE",
-   "loss": 0.98,
+   "loss": 0.9,
    "starter": {
     "name": "Shedeur Sanders",
     "espnId": "4432762",
@@ -375,19 +345,9 @@
      "player": "Quinshon Judkins",
      "espnId": "4685702",
      "status": "Questionable",
-     "reported": "2026-12-23T22:12Z",
+     "reported": "2026-12-24T21:07Z",
      "weight": 0.25,
      "points": 0.1
-    },
-    {
-     "group": "dt",
-     "position": "LDT",
-     "player": "Mason Graham",
-     "espnId": "4873232",
-     "status": "Questionable",
-     "reported": "2026-12-23T23:03Z",
-     "weight": 0.25,
-     "points": 0.08
     },
     {
      "group": "dt",
@@ -488,7 +448,7 @@
   },
   "DEN": {
    "team": "DEN",
-   "loss": 0.62,
+   "loss": 0.6,
    "starter": {
     "name": "Bo Nix",
     "espnId": "4426338",
@@ -496,34 +456,14 @@
    },
    "items": [
     {
-     "group": "dt",
-     "position": "NT",
-     "player": "D.J. Jones",
-     "espnId": "3894915",
-     "status": "Questionable",
-     "reported": "2026-12-23T23:20Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "edge",
-     "position": "RDE",
-     "player": "Tyler Onyedim",
-     "espnId": "4683535",
-     "status": "Questionable",
-     "reported": "2026-12-23T23:20Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
      "group": "lb",
      "position": "WLB",
      "player": "Jonathon Cooper",
      "espnId": "4040608",
-     "status": "Questionable",
-     "reported": "2026-12-22T12:23Z",
-     "weight": 0.25,
-     "points": 0.06
+     "status": "Out",
+     "reported": "2026-12-24T22:02Z",
+     "weight": 1,
+     "points": 0.25
     },
     {
      "group": "lb",
@@ -563,7 +503,7 @@
      "player": "Amon-Ra St. Brown",
      "espnId": "4374302",
      "status": "Questionable",
-     "reported": "2026-12-22T15:17Z",
+     "reported": "2026-12-24T21:43Z",
      "weight": 0.25,
      "points": 0.2
     }
@@ -572,7 +512,7 @@
   },
   "GB": {
    "team": "GB",
-   "loss": 1.4,
+   "loss": 1.03,
    "starter": {
     "name": "Jordan Love",
     "espnId": "4036378",
@@ -594,10 +534,10 @@
      "position": "LDE",
      "player": "Warren Brinson",
      "espnId": "4429136",
-     "status": "Injured Reserve",
-     "reported": "2026-12-19T02:45Z",
-     "weight": 1,
-     "points": 0.5
+     "status": "Questionable",
+     "reported": "2026-12-24T20:40Z",
+     "weight": 0.25,
+     "points": 0.13
     },
     {
      "group": "cb",
@@ -605,7 +545,7 @@
      "player": "Brandon Cisse",
      "espnId": "5076652",
      "status": "Out",
-     "reported": "2026-12-24T19:12Z",
+     "reported": "2026-12-24T19:53Z",
      "weight": 1,
      "points": 0.5
     }
@@ -669,39 +609,20 @@
   },
   "JAX": {
    "team": "JAX",
-   "loss": 1.85,
+   "loss": 0.41,
    "starter": {
     "name": "Trevor Lawrence",
     "espnId": "4360310",
-    "basis": "depth chart QB1 (injured)"
+    "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "qb",
-     "position": "QB",
-     "player": "Trevor Lawrence",
-     "espnId": "4360310",
-     "starterBasis": "depth chart QB1 (injured)",
-     "status": "Questionable",
-     "reported": "2026-12-23T21:29Z",
-     "weight": 0.25,
-     "replacement": "Quinn Ewers",
-     "starterEpaPerPlay": 0.096,
-     "starterPlays": 825,
-     "backupEpaPerPlay": -0.108,
-     "backupPlays": 81,
-     "gapEpaPerPlay": 0.2,
-     "fullPoints": 6.25,
-     "alreadyInRatings": 0.08,
-     "points": 1.44
-    },
     {
      "group": "rb1",
      "position": "RB",
      "player": "Bhayshul Tuten",
      "espnId": "4882093",
      "status": "Questionable",
-     "reported": "2026-12-23T21:35Z",
+     "reported": "2026-12-24T21:37Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -772,23 +693,13 @@
   },
   "LV": {
    "team": "LV",
-   "loss": 0.37,
+   "loss": 0.35,
    "starter": {
     "name": "Fernando Mendoza",
     "espnId": "4837248",
     "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "te1",
-     "position": "TE",
-     "player": "Brock Bowers",
-     "espnId": "4432665",
-     "status": "Questionable",
-     "reported": "2026-12-23T22:34Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
     {
      "group": "edge",
      "position": "LDE",
@@ -800,12 +711,22 @@
      "points": 0.13
     },
     {
+     "group": "dt",
+     "position": "NT",
+     "player": "Adam Butler",
+     "espnId": "2972342",
+     "status": "Questionable",
+     "reported": "2026-12-24T21:53Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
+    {
      "group": "lb",
      "position": "WLB",
      "player": "Maxx Crosby",
      "espnId": "3916655",
      "status": "Questionable",
-     "reported": "2026-12-22T00:28Z",
+     "reported": "2026-12-24T22:17Z",
      "weight": 0.25,
      "points": 0.06
     },
@@ -815,7 +736,7 @@
      "player": "Jeremy Chinn",
      "espnId": "4043169",
      "status": "Questionable",
-     "reported": "2026-12-23T23:24Z",
+     "reported": "2026-12-24T22:21Z",
      "weight": 0.25,
      "points": 0.08
     }
@@ -880,8 +801,8 @@
      "position": "RILB",
      "player": "Omar Speights",
      "espnId": "4428550",
-     "status": "Doubtful",
-     "reported": "2026-12-22T12:23Z",
+     "status": "Out",
+     "reported": "2026-12-24T22:35Z",
      "weight": 1,
      "points": 0.25
     },
@@ -891,7 +812,7 @@
      "player": "Myles Garrett",
      "espnId": "3122132",
      "status": "Questionable",
-     "reported": "2026-12-23T01:20Z",
+     "reported": "2026-12-24T22:10Z",
      "weight": 0.25,
      "points": 0.06
     }
@@ -952,7 +873,7 @@
   },
   "MIN": {
    "team": "MIN",
-   "loss": 0.48,
+   "loss": 0.38,
    "starter": {
     "name": "Kirk Cousins",
     "espnId": "14880",
@@ -960,22 +881,12 @@
    },
    "items": [
     {
-     "group": "rb1",
-     "position": "RB",
-     "player": "Aaron Jones",
-     "espnId": "3042519",
-     "status": "Questionable",
-     "reported": "2026-12-23T22:13Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
-    {
      "group": "lb",
      "position": "WLB",
      "player": "Kyle Van Noy",
      "espnId": "16772",
-     "status": "Doubtful",
-     "reported": "2026-12-22T00:55Z",
+     "status": "Out",
+     "reported": "2026-12-24T21:50Z",
      "weight": 1,
      "points": 0.25
     },
@@ -985,7 +896,7 @@
      "player": "James Pierre",
      "espnId": "4259252",
      "status": "Questionable",
-     "reported": "2026-12-22T00:34Z",
+     "reported": "2026-12-24T21:48Z",
      "weight": 0.25,
      "points": 0.13
     }
@@ -994,7 +905,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 0.69,
+   "loss": 0.49,
    "starter": {
     "name": "Tommy DeVito",
     "espnId": "4240391",
@@ -1021,22 +932,12 @@
      "points": 0.29
     },
     {
-     "group": "wr1",
-     "position": "WR",
-     "player": "DeMario Douglas",
-     "espnId": "4427095",
-     "status": "Questionable",
-     "reported": "2026-12-23T21:42Z",
-     "weight": 0.25,
-     "points": 0.2
-    },
-    {
      "group": "rb1",
      "position": "RB",
      "player": "Rhamondre Stevenson",
      "espnId": "4569173",
      "status": "Questionable",
-     "reported": "2026-12-24T18:59Z",
+     "reported": "2026-12-24T19:01Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -1057,7 +958,7 @@
   },
   "NO": {
    "team": "NO",
-   "loss": 1.77,
+   "loss": 1.71,
    "starter": {
     "name": "Tyler Shough",
     "espnId": "4360689",
@@ -1085,16 +986,6 @@
     },
     {
      "group": "lb",
-     "position": "LILB",
-     "player": "Kaden Elliss",
-     "espnId": "3124890",
-     "status": "Questionable",
-     "reported": "2026-12-24T00:28Z",
-     "weight": 0.25,
-     "points": 0.06
-    },
-    {
-     "group": "lb",
      "position": "RILB",
      "player": "Pete Werner",
      "espnId": "4241993",
@@ -1118,13 +1009,23 @@
   },
   "NYG": {
    "team": "NYG",
-   "loss": 0.42,
+   "loss": 0.4,
    "starter": {
     "name": "J.J. McCarthy",
     "espnId": "4433970",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "lb",
+     "position": "WLB",
+     "player": "Kayvon Thibodeaux",
+     "espnId": "4426326",
+     "status": "Questionable",
+     "reported": "2026-12-24T22:00Z",
+     "weight": 0.25,
+     "points": 0.06
+    },
     {
      "group": "cb",
      "position": "LCB",
@@ -1152,16 +1053,6 @@
      "espnId": "3929936",
      "status": "Questionable",
      "reported": "2026-12-22T00:57Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "rg",
-     "position": "RG",
-     "player": "Francis Mauigoa",
-     "espnId": "4870914",
-     "status": "Questionable",
-     "reported": "2026-12-22T12:23Z",
      "weight": 0.25,
      "points": 0.08
     }
@@ -1263,7 +1154,7 @@
   },
   "PIT": {
    "team": "PIT",
-   "loss": 0.48,
+   "loss": 0.4,
    "starter": {
     "name": "Will Howard",
     "espnId": "4429955",
@@ -1276,7 +1167,7 @@
      "player": "Pat Freiermuth",
      "espnId": "4361411",
      "status": "Questionable",
-     "reported": "2026-12-24T17:55Z",
+     "reported": "2026-12-24T20:47Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -1289,16 +1180,6 @@
      "reported": "2026-12-23T21:01Z",
      "weight": 1,
      "points": 0.3
-    },
-    {
-     "group": "pk",
-     "position": "PK",
-     "player": "Chris Boswell",
-     "espnId": "17372",
-     "status": "Questionable",
-     "reported": "2026-12-23T22:34Z",
-     "weight": 0.25,
-     "points": 0.08
     }
    ],
    "notes": [
@@ -1321,7 +1202,7 @@
      "player": "Mike Evans",
      "espnId": "16737",
      "status": "Questionable",
-     "reported": "2026-12-23T19:35Z",
+     "reported": "2026-12-24T21:19Z",
      "weight": 0.25,
      "points": 0.2
     },
@@ -1331,7 +1212,7 @@
      "player": "Deebo Samuel Sr.",
      "espnId": "3126486",
      "status": "Questionable",
-     "reported": "2026-12-23T19:44Z",
+     "reported": "2026-12-24T21:23Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -1360,7 +1241,7 @@
   },
   "SEA": {
    "team": "SEA",
-   "loss": 0.21,
+   "loss": 0.5,
    "starter": {
     "name": "Sam Darnold",
     "espnId": "3912547",
@@ -1372,27 +1253,17 @@
      "position": "RCB",
      "player": "Josh Jobe",
      "espnId": "4372020",
-     "status": "Questionable",
-     "reported": "2026-12-19T23:38Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "lg",
-     "position": "LG",
-     "player": "Quenton Nelson",
-     "espnId": "3129308",
-     "status": "Questionable",
-     "reported": "2026-12-23T01:04Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2026-12-24T22:24Z",
+     "weight": 1,
+     "points": 0.5
     }
    ],
    "notes": []
   },
   "TB": {
    "team": "TB",
-   "loss": 0.48,
+   "loss": 0.54,
    "starter": {
     "name": "Baker Mayfield",
     "espnId": "3052587",
@@ -1405,9 +1276,19 @@
      "player": "Bucky Irving",
      "espnId": "4596448",
      "status": "Doubtful",
-     "reported": "2026-12-24T17:07Z",
+     "reported": "2026-12-24T19:31Z",
      "weight": 1,
      "points": 0.4
+    },
+    {
+     "group": "lb",
+     "position": "LILB",
+     "player": "Alex Anzalone",
+     "espnId": "3043107",
+     "status": "Questionable",
+     "reported": "2026-12-24T20:21Z",
+     "weight": 0.25,
+     "points": 0.06
     },
     {
      "group": "s",
@@ -1437,7 +1318,7 @@
      "player": "Carnell Tate",
      "espnId": "4871023",
      "status": "Questionable",
-     "reported": "2026-12-23T16:38Z",
+     "reported": "2026-12-24T20:32Z",
      "weight": 0.25,
      "points": 0.2
     },
@@ -1456,33 +1337,13 @@
   },
   "WAS": {
    "team": "WAS",
-   "loss": 0.94,
+   "loss": 0.56,
    "starter": {
     "name": "Jayden Daniels",
     "espnId": "4426348",
     "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "wr1",
-     "position": "WR",
-     "player": "Stefon Diggs",
-     "espnId": "2976212",
-     "status": "Questionable",
-     "reported": "2026-12-23T21:45Z",
-     "weight": 0.25,
-     "points": 0.2
-    },
-    {
-     "group": "wr2",
-     "position": "WR",
-     "player": "Antonio Williams",
-     "espnId": "5081432",
-     "status": "Questionable",
-     "reported": "2026-12-24T00:17Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
     {
      "group": "edge",
      "position": "LDE",
@@ -1499,19 +1360,9 @@
      "player": "Frankie Luvu",
      "espnId": "3127273",
      "status": "Questionable",
-     "reported": "2026-12-22T22:51Z",
+     "reported": "2026-12-24T22:30Z",
      "weight": 0.25,
      "points": 0.06
-    },
-    {
-     "group": "rg",
-     "position": "RG",
-     "player": "Sam Cosmi",
-     "espnId": "4262199",
-     "status": "Questionable",
-     "reported": "2026-12-22T22:50Z",
-     "weight": 0.25,
-     "points": 0.08
     }
    ],
    "notes": []
