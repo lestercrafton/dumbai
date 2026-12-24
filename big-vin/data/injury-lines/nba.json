@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-24T03:43:10.751Z",
+ "generatedAt": "2026-12-24T11:57:07.694Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -147,7 +147,7 @@
    ]
   },
   "6": {
-   "loss": 1.08,
+   "loss": 1.4,
    "items": [
     {
      "player": "Tarik Biberovic",
@@ -160,8 +160,8 @@
      "player": "Naji Marshall",
      "position": "F",
      "status": "Out",
-     "points": 0.38,
-     "minutes": 20.2
+     "points": 0.31,
+     "minutes": 19
     },
     {
      "player": "Tobi Lawal",
@@ -195,20 +195,20 @@
      "player": "P.J. Washington",
      "position": "F",
      "status": "Out",
-     "points": 0.36,
-     "minutes": 30.7
+     "points": 0.75,
+     "minutes": 31.8
     }
    ]
   },
   "7": {
-   "loss": 0.44,
+   "loss": 0.5,
    "items": [
     {
      "player": "Trevon Brazile",
      "position": "F",
      "status": "Out",
-     "points": 0.44,
-     "minutes": 20.3
+     "points": 0.5,
+     "minutes": 22
     }
    ]
   },
@@ -239,14 +239,14 @@
    ]
   },
   "9": {
-   "loss": 0.75,
+   "loss": 0.99,
    "items": [
     {
      "player": "De'Anthony Melton",
      "position": "G",
      "status": "Out",
-     "points": 0.75,
-     "minutes": 25
+     "points": 0.99,
+     "minutes": 23.8
     },
     {
      "player": "Moses Moody",
@@ -317,21 +317,21 @@
    ]
   },
   "12": {
-   "loss": 0.09,
+   "loss": 0.25,
    "items": [
     {
      "player": "Keaton Wagler",
      "position": "G",
      "status": "Out",
-     "points": 0.09,
-     "minutes": 22.2
+     "points": 0.25,
+     "minutes": 22.6
     },
     {
      "player": "Isaiah Jackson",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 14.9
+     "minutes": 14.6
     },
     {
      "player": "Bradley Beal",
@@ -350,8 +350,16 @@
    ]
   },
   "13": {
-   "loss": 0,
-   "items": []
+   "loss": 0.44,
+   "items": [
+    {
+     "player": "Luka Doncic",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.44,
+     "minutes": 34.9
+    }
+   ]
   },
   "14": {
    "loss": 0,
@@ -556,14 +564,14 @@
    ]
   },
   "21": {
-   "loss": 2.69,
+   "loss": 3.05,
    "items": [
     {
      "player": "Dillon Brooks",
      "position": "F",
      "status": "Out",
-     "points": 2.08,
-     "minutes": 29.1
+     "points": 2.01,
+     "minutes": 28.9
     },
     {
      "player": "Koa Peat",
@@ -576,8 +584,8 @@
      "player": "Collin Gillespie",
      "position": "G",
      "status": "Out",
-     "points": 0.61,
-     "minutes": 27.5
+     "points": 1.04,
+     "minutes": 29.4
     },
     {
      "player": "Mark Williams",
@@ -629,14 +637,14 @@
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 28
+     "minutes": 30
     },
     {
      "player": "Leaky Black",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 15
+     "minutes": 14.6
     },
     {
      "player": "Ben Simmons",
