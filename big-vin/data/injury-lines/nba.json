@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-24T19:14:29.836Z",
+ "generatedAt": "2026-12-24T19:38:27.254Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -416,18 +416,18 @@
    "loss": 2.6,
    "items": [
     {
-     "player": "Terrence Shannon Jr.",
-     "position": "G",
-     "status": "Out",
-     "points": 0.66,
-     "minutes": 28.6
-    },
-    {
      "player": "Anthony Edwards",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Terrence Shannon Jr.",
+     "position": "G",
+     "status": "Out",
+     "points": 0.66,
+     "minutes": 28.6
     },
     {
      "player": "Joan Beringer",
