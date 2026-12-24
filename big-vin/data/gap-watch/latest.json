@@ -1,6 +1,6 @@
 {
  "schema": "gap-watch-v1",
- "generatedAt": "2026-12-23T19:10:44.389Z",
+ "generatedAt": "2026-12-24T01:36:29.356Z",
  "llm": "subq-savant-1.4",
  "thresholds": {
   "nba": 2.5,
@@ -12,176 +12,17 @@
   "mlb": 0.5
  },
  "sourcesStatus": {
-  "espn_injuries_nba": 123,
-  "espn_injuries_cbb": 0,
+  "espn_injuries_nba": 110,
   "espn_injuries_cfb": 3,
   "espn_injuries_nfl": 800,
-  "espn_full_stories": 255,
-  "espn_team_news": 38,
-  "google_news_rss": 38,
-  "full_articles_read": 57,
-  "reddit_or_blog_headlines": 285
+  "espn_full_stories": 113,
+  "espn_team_news": 12,
+  "google_news_rss": 12,
+  "full_articles_read": 43,
+  "reddit_or_blog_headlines": 109
  },
- "costUsd": 0.07104,
+ "costUsd": 0.02717,
  "games": [
-  {
-   "sport": "nba",
-   "gameId": "401910186",
-   "away": "Golden State Warriors",
-   "home": "LA Clippers",
-   "startTime": "2026-12-24T03:30:00.000Z",
-   "gap": 9.27,
-   "threshold": 2.5,
-   "modelFairHomeSpread": -4.77,
-   "marketHomeSpread": 4.5,
-   "modelLeans": "LA Clippers",
-   "dossierChars": 174536,
-   "sourceCount": 90,
-   "checkedAt": "2026-12-23T19:12:04.243Z",
-   "dossierHash": "1599817812",
-   "promptTokens": 44879,
-   "completionTokens": 839,
-   "costUsd": 0.00491,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "travel_rest"
-    ],
-    "reason": "Warriors held out Curry, Green and Horford on the front of a back-to-back and they are expected to play Wednesday at LA (S56, S73); the model's injury table treats them as out, over-penalizing Golden State.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nba/story/_/id/50861397/warriors-sit-curry-green-horford-tuesday-vs-mavericks",
-      "label": "ESPN story: Warriors rest Stephen Curry, Draymond Green, Al Horford in loss to Mavericks"
-     },
-     {
-      "url": "https://sports.yahoo.com/nba/articles/warriors-rule-160-million-worth-230033337.html",
-      "label": "Yahoo Sports: Warriors rule out $160 million worth of salary, including Steph Curry, for Mavs game - Yahoo Sports"
-     }
-    ],
-    "confidence": 0.62
-   }
-  },
-  {
-   "sport": "nba",
-   "gameId": "401910174",
-   "away": "Cleveland Cavaliers",
-   "home": "Washington Wizards",
-   "startTime": "2026-12-24T00:00:00.000Z",
-   "gap": 7.17,
-   "threshold": 2.5,
-   "modelFairHomeSpread": 1.33,
-   "marketHomeSpread": 8.5,
-   "modelLeans": "Washington Wizards",
-   "dossierChars": 143353,
-   "sourceCount": 85,
-   "checkedAt": "2026-12-23T19:13:00.745Z",
-   "dossierHash": "2612434177",
-   "promptTokens": 36788,
-   "completionTokens": 908,
-   "costUsd": 0.00411,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Anthony Davis, Washington's star (24.8/11.2), is questionable with back spasms and recently missed a game; he is absent from the model's injury table, so the market can price Washington much lower.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nba/player/_/id/6583/anthony-davis",
-      "label": "Anthony Davis injury note"
-     },
-     {
-      "url": "https://sports.yahoo.com/nba/articles/wizards-anthony-davis-remains-injury-064235176.html",
-      "label": "Yahoo Sports: Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game - Yahoo Sports"
-     },
-     {
-      "url": "https://sports.yahoo.com/nba/articles/injury-report-washington-wizards-vs-015509106.html",
-      "label": "Yahoo Sports: Injury Report: Washington Wizards vs. Brooklyn Nets - Yahoo Sports"
-     }
-    ],
-    "confidence": 0.78
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401921738",
-   "away": "Idaho Vandals",
-   "home": "Arizona State Sun Devils",
-   "startTime": "2026-12-24T01:00:00.000Z",
-   "gap": -7.06,
-   "threshold": 3.5,
-   "modelFairHomeSpread": -14.44,
-   "marketHomeSpread": -21.5,
-   "modelLeans": "Idaho Vandals",
-   "dossierChars": 76313,
-   "sourceCount": 85,
-   "checkedAt": "2026-12-23T19:13:21.369Z",
-   "dossierHash": "3170971163",
-   "promptTokens": 20321,
-   "completionTokens": 1016,
-   "costUsd": 0.00254,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No injury, suspension, lineup, coach, travel, weather or motivation news in the dossier explains a 7.1-point gap; both injury tables are empty and relevant previews (S7, S58) contain only form/matchup notes.",
-    "sources": [
-     {
-      "url": "http://www.espn.com/ncb/preview?gameId=401921738",
-      "label": "ESPN story: Foxwell and Arizona State host Idaho"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNT1B6Z1JqRkV0bGFGQWYxOFdPTUdrcXZBdGlsdWVaRUROZFpLZ01XTmhDUnVyNXRva0oxMVBERUhKZGNUNDJseEU3Wk5LOTRtaUo2cFdnV2ZzUTRJbGJsLUoyVmVtVTJHeWxacmpoRll0cGppSDRFamhGVDhOMWEtZHpBeXBfSkJNTHF6OEVOWE41UWc3MWZDeFh6ektFWFdrSDZPVGRDd25wVk5HSjlPTHAwREZycTBIc0M1QWxGa1BjQQ?oc=5",
-      "label": "Athlon Sports: Arizona State vs. Idaho Preview: Sun Devils Look to Stay Hot Against Vandals After Winning Four of Five - Athlon Sports"
-     }
-    ],
-    "confidence": 0.75
-   }
-  },
-  {
-   "sport": "nba",
-   "gameId": "401910180",
-   "away": "Toronto Raptors",
-   "home": "Memphis Grizzlies",
-   "startTime": "2026-12-24T01:00:00.000Z",
-   "gap": 7.05,
-   "threshold": 2.5,
-   "modelFairHomeSpread": -13.55,
-   "marketHomeSpread": -6.5,
-   "modelLeans": "Memphis Grizzlies",
-   "dossierChars": 66537,
-   "sourceCount": 86,
-   "checkedAt": "2026-12-23T19:13:52.661Z",
-   "dossierHash": "3444886461",
-   "promptTokens": 18787,
-   "completionTokens": 1738,
-   "costUsd": 0.00275,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Jaylen Wells (neck, doubtful) is a Memphis starter missing from the model's injury table, pulling the line toward the market's -6.5; Coward's questionable status is also priced at only 0.66 pts despite his stardom.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nba/player/_/id/5112087/jaylen-wells",
-      "label": "Jaylen Wells injury note"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQc1JESlFNRy1MTjIxVzItSWJ0bkdwOWJtZmlxSTEtU2VEUHdBS2NNb2pIY1dIVjBSVDl5eExmU3BiM1hMQjUtcW9OZmV3MGdSR2pfdy10SUZrcUV6alVxbnNNd1pSS2YzRi12ZnVqbkJXYW5GTTNja3dIeTNOM1pDbFY5N2hFOEF4c3NiX3NJMmhPQQ?oc=5",
-      "label": "Yahoo Sports: Grizzlies guard Jaylen Wells leaves Pelicans game with apparent neck injury - Yahoo Sports"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTWFMb3Vlb1NQRzFHbERQSGxscnJUazVUdkVFT0NUWkpkYlYtWThadFgxU1dGV2tyTGdaQTIwVUo5V2dLR2psZnZSdWx0dVhiSEdVRTdCSmgxazZCTldkUUdMMmkzZnA4alU1MnJtUWpGaEFPZ1ZnYVc3eldsVDktSG03WlI3dGpkN0NQQi1Xdw?oc=5",
-      "label": "Yahoo Sports: Cedric Coward, Jaylen Wells listed on latest Grizzlies injury report - Yahoo Sports"
-     },
-     {
-      "url": "https://www.espn.com/nba/player/_/id/4903027/cedric-coward",
-      "label": "Cedric Coward injury note"
-     }
-    ],
-    "confidence": 0.4
-   }
-  },
   {
    "sport": "nba",
    "gameId": "401909099",
@@ -193,189 +34,52 @@
    "modelFairHomeSpread": -14.47,
    "marketHomeSpread": -7.5,
    "modelLeans": "Los Angeles Lakers",
-   "dossierChars": 131116,
-   "sourceCount": 84,
-   "checkedAt": "2026-12-23T19:14:28.859Z",
-   "dossierHash": "3823899523",
-   "promptTokens": 33210,
-   "completionTokens": 2471,
-   "costUsd": 0.00456,
+   "dossierChars": 211132,
+   "sourceCount": 81,
+   "checkedAt": "2026-12-24T01:37:35.136Z",
+   "dossierHash": "2624392802",
+   "promptTokens": 51984,
+   "completionTokens": 1106,
+   "costUsd": 0.00575,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "key_injury",
-     "lineup_change"
+     "key_injury"
     ],
-    "reason": "Model lists LeBron James out, but S2/S3 say he returns to Los Angeles and will face his former team on Christmas; that boosts Philadelphia and matches the market's less-Lakers line.",
+    "reason": "S56 says LeBron is slated to return for Philadelphia on Christmas; the model table treats him as Out (worth 2.07), so the market is pricing a 76ers boost the model is missing.",
     "sources": [
      {
-      "url": "https://www.espn.com/nba/story/_/id/50861617/nba-power-rankings-holiday-wish-list-every-team",
-      "label": "ESPN story: NBA Power Rankings: The holiday wish list for every team"
-     },
-     {
-      "url": "https://www.espn.com/nba/story/_/id/50859833/why-philly-embraced-lebron-how-compares-la",
-      "label": "ESPN story: Why Philly embraced LeBron -- and how it compares to L.A."
+      "url": "https://sports.yahoo.com/nba/articles/lebron-james-headlines-latest-philadelphia-061007478.html",
+      "label": "Yahoo Sports: LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets - Yahoo Sports"
      }
     ],
-    "confidence": 0.55
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401917589",
-   "away": "Santa Clara Broncos",
-   "home": "Oregon State Beavers",
-   "startTime": "2026-12-23T23:00:00.000Z",
-   "gap": -6.37,
-   "threshold": 3.5,
-   "modelFairHomeSpread": 3.87,
-   "marketHomeSpread": -2.5,
-   "modelLeans": "Santa Clara Broncos",
-   "dossierChars": 19582,
-   "sourceCount": 73,
-   "checkedAt": "2026-12-23T19:15:16.508Z",
-   "dossierHash": "1889232296",
-   "promptTokens": 6460,
-   "completionTokens": 740,
-   "costUsd": 0.00102,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "Injury tables empty for both teams; no suspension, lineup, coach, travel or weather news in the dossier. Nothing cited explains why the market favors Oregon State while the model favors Santa Clara by 6.4, so this is likely model error or a genuine edge.",
-    "sources": [],
-    "confidence": 0.6
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401928827",
-   "away": "Ohio Bobcats",
-   "home": "Robert Morris Colonials",
-   "startTime": "2026-12-23T19:00:00.000Z",
-   "gap": 5.68,
-   "threshold": 3.5,
-   "modelFairHomeSpread": 0.82,
-   "marketHomeSpread": 6.5,
-   "modelLeans": "Robert Morris Colonials",
-   "dossierChars": 13011,
-   "sourceCount": 60,
-   "checkedAt": "2026-12-23T19:15:36.542Z",
-   "dossierHash": "2387868234",
-   "promptTokens": 4737,
-   "completionTokens": 1673,
-   "costUsd": 0.00131,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No injury, lineup, coach, travel/rest or weather news in the dossier; the market's Ohio lean just tracks Ohio's far better record and stats (S1), so this looks like model error rather than a hidden edge.",
-    "sources": [
-     {
-      "url": "http://www.espn.com/ncb/preview?gameId=401928827",
-      "label": "ESPN story: Robert Morris hosts Simmons and Ohio"
-     }
-    ],
-    "confidence": 0.6
+    "confidence": 0.7
    }
   },
   {
    "sport": "nba",
-   "gameId": "401910179",
-   "away": "Houston Rockets",
-   "home": "Philadelphia 76ers",
-   "startTime": "2026-12-24T00:30:00.000Z",
-   "gap": -5.43,
+   "gameId": "401910186",
+   "away": "Golden State Warriors",
+   "home": "LA Clippers",
+   "startTime": "2026-12-24T03:30:00.000Z",
+   "gap": 6.51,
    "threshold": 2.5,
-   "modelFairHomeSpread": 10.93,
-   "marketHomeSpread": 5.5,
-   "modelLeans": "Houston Rockets",
-   "dossierChars": 109467,
-   "sourceCount": 77,
-   "checkedAt": "2026-12-23T19:16:06.339Z",
-   "dossierHash": "3949431799",
-   "promptTokens": 28195,
-   "completionTokens": 8000,
-   "costUsd": 0.00682,
+   "modelFairHomeSpread": -2.01,
+   "marketHomeSpread": 4.5,
+   "modelLeans": "LA Clippers",
+   "dossierChars": 155506,
+   "sourceCount": 93,
+   "checkedAt": "2026-12-24T01:38:22.447Z",
+   "dossierHash": "784755888",
+   "promptTokens": 40194,
+   "completionTokens": 2694,
+   "costUsd": 0.00537,
    "explanation": {
-    "classification": "unclear",
+    "classification": "unexplained",
     "categories": [],
-    "reason": "Reader returned no usable answer.",
+    "reason": "No non-table dossier item moves the line toward Golden State. Curry/Green/Horford absences are already modeled or would favor LA; Clippers' home edge and new-look roster (Gordon, Ingram, Garland) also favor LA. The market's Warriors lean is not explained by th",
     "sources": [],
-    "confidence": 0
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401920576",
-   "away": "Marquette Golden Eagles",
-   "home": "Butler Bulldogs",
-   "startTime": "2026-12-23T23:00:00.000Z",
-   "gap": 4.92,
-   "threshold": 3.5,
-   "modelFairHomeSpread": 3.58,
-   "marketHomeSpread": 8.5,
-   "modelLeans": "Butler Bulldogs",
-   "dossierChars": 14828,
-   "sourceCount": 67,
-   "checkedAt": "2026-12-23T19:17:30.891Z",
-   "dossierHash": "3609714716",
-   "promptTokens": 5124,
-   "completionTokens": 475,
-   "costUsd": 0.00075,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "lineup_change"
-    ],
-    "reason": "S17 reports Butler forward Yohan Traore joining Northwestern, a material frontcourt roster change not reflected in the model's injury/rest inputs and one that would move the market toward Marquette.",
-    "sources": [
-     {
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQmlXUkNyUGIwRzRadHN0dksxeXNXbUpNYzJvVTlOaHZrTmlENng5a29MaUJKMkdaUTFNdHVQalZhSTJMVlo3cXpWVzJ6U3ZqMUQxc3ptclpGejROWlVLNmlRbVJYN3hCdThfV2dNem02WmNYekZWRjdkLXg4TWpCQlFPNGVtcXpaQmYtM3ZueEFSRFN5TlBiSV8zVkd2dXFfR1hrSnZvNm9aSktJYUE?oc=5",
-      "label": "Yahoo Sports: BREAKING: Northwestern adds Butler forward Yohan Traore to bolster its frontcourt - Yahoo Sports"
-     }
-    ],
-    "confidence": 0.78
-   }
-  },
-  {
-   "sport": "cfb",
-   "gameId": "401874413",
-   "away": "UTSA Roadrunners",
-   "home": "Air Force Falcons",
-   "startTime": "2026-12-23T22:30:00.000Z",
-   "gap": -4.92,
-   "threshold": 3.5,
-   "modelFairHomeSpread": -4.58,
-   "marketHomeSpread": -7.5,
-   "modelLeans": "UTSA Roadrunners",
-   "dossierChars": 103072,
-   "sourceCount": 56,
-   "checkedAt": "2026-12-23T19:17:50.269Z",
-   "dossierHash": "1889721336",
-   "promptTokens": 27646,
-   "completionTokens": 1255,
-   "costUsd": 0.00339,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "coach_change",
-     "weather"
-    ],
-    "reason": "UTSA lost HC Traylor (Baylor) and new HC Kittley isn't coaching the bowl; interim DC Jess Loepp runs the game (S2, S25). 33 mph wind at a neutral site also favors Air Force's run-heavy option over UTSA's offense (S1).",
-    "sources": [
-     {
-      "url": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
-      "label": "ESPN story: College football betting: One bet to make for every bowl game"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUGxvX0xGRlZweVN5LVA5dDRIRUlLX1VqZ2Nla0pGckdKc0Rwd0FqS1RjYXUtV21PU1pBbFV4RmMxOUpBNUFqVU5VVzBvWmhBckpYTWxoaDhzOEdHTjJyWjZ3OXVSWF85Vl9leXlBeVo4YThoeWp1TUNkV3lWTHBmVEw5aGg1UXZvTmJ1bTQtWlcwV0hV?oc=5",
-      "label": "Dallas Hoops Journal: UTSA To Debut Interim Coach Jess Loepp In Armed Forces Bowl - Dallas Hoops Journal"
-     },
-     {
-      "url": "https://www.espn.com/cfb/game/_/gameId/401874413",
-      "label": "ESPN game page"
-     }
-    ],
-    "confidence": 0.55
+    "confidence": 0.6
    }
   },
   {
@@ -389,13 +93,13 @@
    "modelFairHomeSpread": -1.9,
    "marketHomeSpread": 3,
    "modelLeans": "New Mexico Lobos",
-   "dossierChars": 95372,
-   "sourceCount": 65,
-   "checkedAt": "2026-12-23T19:18:18.043Z",
-   "dossierHash": "3770546218",
-   "promptTokens": 25473,
-   "completionTokens": 434,
-   "costUsd": 0.00276,
+   "dossierChars": 96642,
+   "sourceCount": 66,
+   "checkedAt": "2026-12-24T01:38:50.920Z",
+   "dossierHash": "4213379492",
+   "promptTokens": 25840,
+   "completionTokens": 750,
+   "costUsd": 0.00296,
    "explanation": {
     "classification": "explained",
     "categories": [
@@ -403,8 +107,12 @@
      "lineup_change",
      "key_injury"
     ],
-    "reason": "New Mexico is missing HC Jason Eck (TCU), OC Schleusner (Minnesota), QB Fa'avae (transfer portal), LB Jaxton Eck and RB Scottre Humphrey (out), which pushes the line toward Liberty, matching the market.",
+    "reason": "New Mexico has major non-injury-table disruption: HC Eck left for TCU (S4,S5), OC Schleusner to Minnesota (S7), QB Fa'avae in portal (S8), LB Jaxton Eck out (S30). This plausibly moves the line toward Liberty, matching market +3.",
     "sources": [
+     {
+      "url": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
+      "label": "ESPN story: College football betting: One bet to make for every bowl game"
+     },
      {
       "url": "https://www.espn.com/college-football/story/_/id/50358611/2026-cfb-coaching-carousel-firings-hirings",
       "label": "ESPN story: 2026 college football coaching carousel: Tracking every open job"
@@ -419,14 +127,10 @@
      },
      {
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNX3A3YmpHekxGd0VRWm00V1I5R3A1Wm51VkFzX1JCd3dPSGp5ZGw3Zk1vWW5qX2U4S2l5WXFac2RzOUxESmJZWExWMnFkUFYwU1h6dm5mb1poaDRyVlBONEszOGUtczczNW1ETmhxMVZkV0J3TmhYLWlhOGVwZFJDdzZjSEx4elJYS1NiNU43QWQ?oc=5",
-      "label": "Albuquerque Journal: UNM linebacker Jaxton Eck to miss Frisco Bowl - Albuquerque Journal"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdUpIN1BNQjVncnBuYUNfQ180Z0k3Zl83OXR1OW9wZU1WWEp4VzZiS0xTd05tV1pIblEwRkNaWmxIVV9RN0Y3QXpJTWVBNDJSZXVaeXl5NWJ1ejFOZElhN1dGb1Mzc25JdWlLWnc3dGlQbUd5dC10X1J3dnZjdmIybDBQRm11QkRrU0E4d042Rmg?oc=5",
-      "label": "Albuquerque Journal: UNM football: RB Scottre Humphrey ruled out for Frisco Bowl; Lobos land six commitments - Albuquerque Journal"
+      "label": "Albuquerque Journal: New Mexico linebacker Jaxton Eck to miss Frisco Bowl - Albuquerque Journal"
      }
     ],
-    "confidence": 0.72
+    "confidence": 0.9
    }
   },
   {
@@ -435,231 +139,31 @@
    "away": "Dallas Mavericks",
    "home": "Sacramento Kings",
    "startTime": "2026-12-24T03:00:00.000Z",
-   "gap": -4.12,
+   "gap": -3.63,
    "threshold": 2.5,
-   "modelFairHomeSpread": 11.62,
+   "modelFairHomeSpread": 11.13,
    "marketHomeSpread": 7.5,
    "modelLeans": "Dallas Mavericks",
-   "dossierChars": 77291,
-   "sourceCount": 86,
-   "checkedAt": "2026-12-23T19:18:44.059Z",
-   "dossierHash": "2098292593",
-   "promptTokens": 20758,
-   "completionTokens": 5888,
-   "costUsd": 0.00502,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "travel_rest"
-    ],
-    "reason": "Dallas played Tuesday night at Golden State (S50) then travels to Sacramento on Wednesday -- the second of a back-to-back. The market prices that rest/travel hit; the model's injury table has no rest adjustment, so it stays bullish on Dallas.",
-    "sources": [
-     {
-      "url": "http://www.espn.com/nba/recap?gameId=401910171",
-      "label": "ESPN story: Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry"
-     },
-     {
-      "url": "https://www.espn.com/video/clip/_/id/50865072/game-highlights",
-      "label": "ESPN: Dallas Mavericks vs. Golden State Warriors: Game Highlights"
-     }
-    ],
-    "confidence": 0.45
-   }
-  },
-  {
-   "sport": "cfb",
-   "gameId": "401874412",
-   "away": "Louisiana Ragin' Cajuns",
-   "home": "Jacksonville State Gamecocks",
-   "startTime": "2026-12-23T19:00:00.000Z",
-   "gap": 4.01,
-   "threshold": 3.5,
-   "modelFairHomeSpread": 2.49,
-   "marketHomeSpread": 2.5,
-   "modelLeans": "Jacksonville State Gamecocks",
-   "dossierChars": 123428,
-   "sourceCount": 63,
-   "checkedAt": "2026-12-23T19:19:43.061Z",
-   "dossierHash": "708089964",
-   "promptTokens": 31828,
-   "completionTokens": 644,
-   "costUsd": 0.0035,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "lineup_change"
-    ],
-    "reason": "Jacksonville State loses QB Caden Creel to the portal; Jack Moran makes his first start, with Kadyn Palmer also expected. That material QB change pushes the market away from the Gamecocks, opposite the model's lean, and is absent from the injury table.",
-    "sources": [
-     {
-      "url": "https://www.sportsbettingdime.com/news/college-football/louisiana-vs-jacksonville-state-player-props-best-prop-bets-new-orleans-bowl/",
-      "label": "www.sportsbettingdime.com (fan blog feed): Louisiana vs Jacksonville State Player Props &#038; Best Prop Bets for the New Orleans Bowl"
-     },
-     {
-      "url": "https://www.hardrock.bet/news/louisiana-vs-jacksonville-state-predictions-picks-cfb-odds-for-new-orleans-bowl/",
-      "label": "www.hardrock.bet (fan blog feed): Louisiana vs. Jacksonville State Predictions, Picks &#038; CFB Odds for New Orleans Bowl"
-     },
-     {
-      "url": "https://dknetwork.draftkings.com/2026/12/23/louisiana-ragin-cajuns-vs-jacksonville-state-gamecocks-prediction-pick-for-new-orleans-bowl-on-wednesday-12-23-26/",
-      "label": "dknetwork.draftkings.com (fan blog feed): Louisiana Ragin&#8217; Cajuns vs. Jacksonville State Gamecocks prediction, pick for New Orleans Bowl on Wednesday 12/23/26"
-     }
-    ],
-    "confidence": 0.82
-   }
-  },
-  {
-   "sport": "cfb",
-   "gameId": "401915245",
-   "away": "Stanford Cardinal",
-   "home": "Oregon State Beavers",
-   "startTime": "2026-12-24T00:30:00.000Z",
-   "gap": 3.63,
-   "threshold": 3.5,
-   "modelFairHomeSpread": -5.13,
-   "marketHomeSpread": -2.5,
-   "modelLeans": "Oregon State Beavers",
-   "dossierChars": 193491,
-   "sourceCount": 81,
-   "checkedAt": "2026-12-23T19:20:07.150Z",
-   "dossierHash": "3442202601",
-   "promptTokens": 49241,
-   "completionTokens": 523,
-   "costUsd": 0.00519,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury",
-     "lineup_change",
-     "coach_change"
-    ],
-    "reason": "Oregon State QB Braden Atkinson is coming off a hand injury and his bowl status is uncertain amid transfer-portal plans after OC Mitch Dahlen left for Miami; the model has no injury adjustment, so it likely overrates the Beavers relative to the market.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/college-football/story/_/id/50822695/oregon-state-qb-braden-atkinson-plans-enter-college-football-transfer-portal",
-      "label": "ESPN story: Oregon State QB Braden Atkinson plans to enter transfer portal, agent says"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPUzdHT0JIYlBIT3NraWhIMW4waW9HNGM1OEpnUUV2YXdaZjNjOWgzZk5ab0VPd2lpSlptdUhYSWYtbHlDTVJDS1JTMW9JNl9rZUcybFA0V084bFV1aHI2VXp2RWFZanoxQm13OXNXdU9VR2luQl9CSHo3QkFZRWYzdEtxQXpET2V4YjBZZWFYRm84bklsaWtlZHZ3RWRkOThraHdwcWNZSTJWeWdqd21pbFdLeDNpQ2ZNV2M3bTNsbU9tTFVKb2o3WE1BUFpjU00wYWgyZTVJQXBJTTJEWUN1WEFpbXFZeHAwSjJrRDlHUWktZWotYVdHVVUwaEdySzZoN010dVdWVkVmSDNVeFZJejZ6RzZOdzA?oc=5",
-      "label": "chronicleonline.com: Miami hiring Oregon State’s Mitch Dahlen as next offensive coordinator - chronicleonline.com"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTnpHdDQwQTBFNi1VSEtNMlkxcEJmSnFmOERGUnUxMGdBTmJla2x6Z0h6X0JhTnQyekZJN0tPMm5GVkhTN2dFRUQ4V21mNmp1NmtjcVI1N1Q4RG9tSVVoUUJSQm5VMlgzZkJlTlVyX19adElSNjFseENiaXVjZG1VUF9hUVFCdTNTeEh4ODNqekR6UG5rN2lnc0xaWVNsTHhXUWhCRFJZbjZ3TUt2YUE?oc=5",
-      "label": "OregonLive.com: Atkinson's bowl status uncertain after transfer portal news - OregonLive.com"
-     }
-    ],
-    "confidence": 0.72
-   }
-  },
-  {
-   "sport": "nba",
-   "gameId": "401910176",
-   "away": "San Antonio Spurs",
-   "home": "Brooklyn Nets",
-   "startTime": "2026-12-24T00:30:00.000Z",
-   "gap": 3.63,
-   "threshold": 2.5,
-   "modelFairHomeSpread": 7.87,
-   "marketHomeSpread": 11.5,
-   "modelLeans": "Brooklyn Nets",
-   "dossierChars": 88678,
-   "sourceCount": 80,
-   "checkedAt": "2026-12-23T19:20:26.427Z",
-   "dossierHash": "3604680027",
-   "promptTokens": 23587,
-   "completionTokens": 5435,
-   "costUsd": 0.00505,
+   "dossierChars": 74944,
+   "sourceCount": 85,
+   "checkedAt": "2026-12-24T01:39:11.506Z",
+   "dossierHash": "371063026",
+   "promptTokens": 20163,
+   "completionTokens": 929,
+   "costUsd": 0.00248,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Nets are missing multiple starters (Trey Murphy III and Mikel Brown Jr. out; Sharpe actually out, not just questionable) per S3/S4/S23, which is not in the model's injury table. This pushes the line toward San Antonio, matching the market's more pro-Spurs numb",
+    "reason": "S85 reports Domantas Sabonis upgraded to available after thigh soreness; he is absent from the model's injury table, a material Sacramento boost that helps explain the market sitting less on Dallas.",
     "sources": [
      {
-      "url": "http://www.espn.com/nba/preview?gameId=401910176",
-      "label": "ESPN story: San Antonio takes on Brooklyn, aims for 4th straight road win"
-     },
-     {
-      "url": "http://www.espn.com/nba/recap?gameId=401910162",
-      "label": "ESPN story: Bilodeau, Demin each score 19 as Nets to Trail Blazers 112-95"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSDhCUTZhOFZnWEJMZlo5MmJwWVE1NW1iNm9NU2FXdnZlNnROOXdVRXJyYVNScGVfTDlNT28xSDRoQzBRaUNzSkFfTE9BWHpuN2VBdVAtQkZUUzlFTFRPTURlbGJXaFpsb1hLZE5YUzdjQmFmWjQzY3dLeU1ocFoyODhyVWM1RDdGTlRJYmktcEdwNnZ0WG04R1VSck9DeEtnMWpUNmdB?oc=5",
-      "label": "Reddit: Egor Dëmin is probable for the #Nets with a right hip contusion. But Day'Ron Sharpe is doubtful on the tail end of a back-to-back (hip impingement), while Trey Murphy III (bilateral patellar tendinopathy injury management) and Mikel Brown Jr. (back injury man - Reddit"
+      "url": "https://dallassportsjournal.com/mavericks-injury-report-kyrie-irving-out-kings-december-23-2026/",
+      "label": "dallassportsjournal.com (fan blog feed): Tarik Biberović Upgraded To Questionable As Dallas Mavericks Rule Out Kyrie Irving Against Sacramento Kings"
      }
     ],
-    "confidence": 0.5
-   }
-  },
-  {
-   "sport": "cbb",
-   "gameId": "401920578",
-   "away": "Georgetown Hoyas",
-   "home": "UConn Huskies",
-   "startTime": "2026-12-23T20:00:00.000Z",
-   "gap": 3.55,
-   "threshold": 3.5,
-   "modelFairHomeSpread": -17.05,
-   "marketHomeSpread": -13.5,
-   "modelLeans": "UConn Huskies",
-   "dossierChars": 72032,
-   "sourceCount": 80,
-   "checkedAt": "2026-12-23T19:21:28.974Z",
-   "dossierHash": "1791149167",
-   "promptTokens": 19894,
-   "completionTokens": 590,
-   "costUsd": 0.00226,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "UConn starter Silas Demary Jr. (15.3 ppg, team-leading 6.4 apg, 2.2 spg) had hand surgery this week and is out 4-6 weeks. The model has no injury adjustment, so it overrates UConn while the market prices him out.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/mens-college-basketball/story/_/id/50866480/uconn-silas-demary-jr-suffers-hand-injury-practice",
-      "label": "ESPN story: UConn's Silas Demary Jr. set for hand surgery, out at least 4-6 weeks"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaUVRZjB5NTV6ZGJjVHVQTDd4N3l4aTdFd2s2UldqcEtzU1YxOWcxVHdtM1o2ZC12Q3VsRlRWclpMeTY0RGt1VERCbEl0WVhSQVdpSy10U1ZCcTRnMkJqYm40NlI0R1BLWk1DMWpoYXl4NXRaek9wcW9JYU9oRWJPdEowUnNUbkRBeWNKWTh2bFNmQzIwblZCT1JVczRQRVB5TU1aOW9YeGJkOWhRWVlBVDhQQWTSAbQBQVVfeXFMTzVwbFI0cmctbkt5SzVTZlhOSFZ0LXh1Y3pkSDRuRVV3d0phMmk1RmJKbkFkaEF5N2VkdFN1UlNWOHM4dnl2SmFCdXMyOEh3eGJCb0hsMU5PazNZZUNKajFZM3hEcHJBTkdUMlJmY3F4a2p2NmpTZmhPQXhxSm9sTThKUnhtV3o2SU5JdmRTTWJTX1N0R20ya1psNTFBMTQxbWZRZ0xfTi1OeUhnSjFUdDJmSVh3?oc=5",
-      "label": "FOX Sports: UConn's Silas Demary Jr. Reportedly Needs Hand Surgery; When Will He Return? - FOX Sports"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZzZId040MXluazNub2ZocE9nOHZ6QzljTC1zQi1TNFp2U3NTMkpkN0R4cnk0YXJUeWd4Qm1qdEZBaGppWXk4Tk5FUUpjdkJHbldLWmVfX09DcW9DYmxrbGlpdW1MQWRUc2hQbzF3WklZRWxFenY2dnZMblZGbUNJU1I1cmtBYkU2MDVqTmhpcEYzSkJ3T21VTXh0MC11RU5qZjJHWV9iUFE3ZWc3MHZmRGJn?oc=5",
-      "label": "roundtable.io: UConn Men's Basketball: Huskies Suffer Yet Another Massive Injury Blow - roundtable.io"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTkthWnllYlhGbmU4S25QSndQbjE5WThtZnl3MllTT2R2V0JGcVBJRERFa1BfZk9RRmFEdElLN3lVQ3dCNHptWWRZWGRoOFFBUVlFU0ptMlRkTlhWV0FCWUxDazlTdVJLN1lkMW5KTzh3RTc4RkY2Qk9iU0lwZm9YWm5fQkl6NWhFd01qRTFyc3pfMWlUZlB0TG1MaFdENWw5SF9xT2xXVEFLeFlN?oc=5",
-      "label": "Reddit: [Borzello] UConn guard Silas Demary Jr. suffered a left hand injury this week in practice and will undergo surgery in the coming days, per the school. Demary will be reevaluated in 4-6 weeks. - Reddit"
-     }
-    ],
-    "confidence": 0.78
-   }
-  },
-  {
-   "sport": "nba",
-   "gameId": "401910173",
-   "away": "Charlotte Hornets",
-   "home": "Orlando Magic",
-   "startTime": "2026-12-24T00:00:00.000Z",
-   "gap": 2.66,
-   "threshold": 2.5,
-   "modelFairHomeSpread": -6.16,
-   "marketHomeSpread": -3.5,
-   "modelLeans": "Orlando Magic",
-   "dossierChars": 105073,
-   "sourceCount": 89,
-   "checkedAt": "2026-12-23T19:21:53.468Z",
-   "dossierHash": "3712893125",
-   "promptTokens": 28467,
-   "completionTokens": 1205,
-   "costUsd": 0.00345,
-   "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "Material injuries (Banchero, Wagner, Bitadze) are already in the model's table; the only unlisted item (Jase Richardson, concussion) is a depth guard not worth 2.7 pts. No lineup, coach, travel or weather news explains why the market sits lower on Orlando.",
-    "sources": [],
-    "confidence": 0.55
+    "confidence": 0.68
    }
   },
   {
@@ -668,24 +172,24 @@
    "away": "Green Bay Packers",
    "home": "Chicago Bears",
    "startTime": "2026-12-25T18:00:00.000Z",
-   "gap": 2.34,
+   "gap": 2.44,
    "threshold": 2,
-   "modelFairHomeSpread": -5.84,
+   "modelFairHomeSpread": -5.94,
    "marketHomeSpread": -4.5,
    "modelLeans": "Chicago Bears",
-   "dossierChars": 220505,
-   "sourceCount": 133,
-   "checkedAt": "2026-12-23T19:22:28.340Z",
-   "dossierHash": "3293213011",
-   "promptTokens": 55385,
-   "completionTokens": 957,
-   "costUsd": 0.00602,
+   "dossierChars": 210222,
+   "sourceCount": 136,
+   "checkedAt": "2026-12-24T01:39:30.586Z",
+   "dossierHash": "878255606",
+   "promptTokens": 53180,
+   "completionTokens": 1043,
+   "costUsd": 0.00584,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Bears secondary is depleted: Kyler Gordon (hamstring) and Elijah Hicks (toe) are doubtful, and Dillon Thieneman (concussion) isn't practicing. Those starter losses are missing or undervalued in the model's injury table.",
+    "reason": "Bears secondary injuries absent from model table: Kyler Gordon (hamstring, doubtful, expected out), Elijah Hicks (toe, doubtful), Clark Phillips (knee, DNP). They materially weaken Chicago and move the line away from the model's Bears lean.",
     "sources": [
      {
       "url": "https://www.espn.com/nfl/player/_/id/4361093/kyler-gordon",
@@ -696,11 +200,11 @@
       "label": "Elijah Hicks injury note"
      },
      {
-      "url": "https://www.espn.com/nfl/story/_/id/50862617/bears-te-colston-loveland-returns-practice",
-      "label": "ESPN story: Bears' Colston Loveland practices for first time since Thanksgiving knee injury"
+      "url": "https://www.windycitygridiron.com/chicago-bears-injuries/130595/bears-vs-packers-injury-report-a-christmas-miracle",
+      "label": "www.windycitygridiron.com (fan blog feed): Bears vs. Packers Injury Report: A Christmas Miracle?"
      }
     ],
-    "confidence": 0.8
+    "confidence": 0.7
    }
   },
   {
@@ -714,42 +218,32 @@
    "modelFairHomeSpread": -5.66,
    "marketHomeSpread": -4.5,
    "modelLeans": "Seattle Seahawks",
-   "dossierChars": 209984,
-   "sourceCount": 133,
-   "checkedAt": "2026-12-23T19:22:57.493Z",
-   "dossierHash": "93634133",
-   "promptTokens": 52614,
-   "completionTokens": 755,
-   "costUsd": 0.00564,
+   "dossierChars": 180290,
+   "sourceCount": 132,
+   "checkedAt": "2026-12-24T01:39:46.594Z",
+   "dossierHash": "2148864980",
+   "promptTokens": 45295,
+   "completionTokens": 482,
+   "costUsd": 0.00477,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Charbonnet (concussion, non-participant on a short week) is a lead RB absent from the model's injury table; his likely absence hurts Seattle and moves the line toward the Rams.",
+    "reason": "Charbonnet is in concussion protocol and was a non-participant Wednesday; he is Seattle's lead RB and is not in the model's injury table, which can push the market toward the Rams.",
     "sources": [
+     {
+      "url": "https://sports.mynorthwest.com/nfl/seattle-seahawks/seattle-seahawks-injury-report-charbonnet-jobe-remain-sidelined",
+      "label": "sports.mynorthwest.com (fan blog feed): Seahawks&#8217; latest injury report has bad news for 2 starters"
+     },
      {
       "url": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet",
       "label": "Zach Charbonnet injury note"
-     },
-     {
-      "url": "https://www.espn.com/nfl/story/_/id/50861825/nfl-seattle-seahawks-sam-darnold-offense-rams-week-16",
-      "label": "ESPN story: Can Sam Darnold, Seahawks' offense stay hot in pivotal matchup vs. the Rams?"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQV29tdGVaUy1UNlBGQW1lc1Roc2l6ZDE3MFlCYlFTTGpHR081cUhiRTJ2T3RRNnZGNmdIbXRuelcxbFdXbzFGYWJBVmdwN1ZRRTZYRVF6TU02Rl9GZFNaVXEteEtISzdvZGQ4emFUQ2NNVkVMTDlTUVVoWlMzUTY4VjJSTlZoVXU4bzlEWGo4bG56VW9NRElhMktqbjhDcHVQUjlwdGlIUUJoRDJyN0FWQV82QW9TRm8?oc=5",
-      "label": "Sports Illustrated: Fantasy Football Injury: Zach Charbonnet News Propels Emanuel Wilson in Week 16 - Sports Illustrated"
      }
     ],
     "confidence": 0.72
    }
   }
  ],
- "skipped": [
-  {
-   "sport": "wnba",
-   "date": "2026-12-25",
-   "why": "slate unavailable: HTTP 503"
-  }
- ]
+ "skipped": []
 }
