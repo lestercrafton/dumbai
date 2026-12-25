@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-24T23:47:25.565Z",
+ "generatedAt": "2026-12-25T06:56:52.916Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -204,11 +204,11 @@
    "loss": 1.41,
    "items": [
     {
-     "player": "DeMar DeRozan",
-     "position": "G",
+     "player": "Spencer Jones",
+     "position": "F",
      "status": "Out",
-     "points": 0.91,
-     "minutes": 18.1
+     "points": 0,
+     "minutes": 10.5
     },
     {
      "player": "Trevon Brazile",
@@ -216,6 +216,13 @@
      "status": "Out",
      "points": 0.5,
      "minutes": 22
+    },
+    {
+     "player": "DeMar DeRozan",
+     "position": "G",
+     "status": "Out",
+     "points": 0.91,
+     "minutes": 18.1
     }
    ]
   },
@@ -246,7 +253,7 @@
    ]
   },
   "9": {
-   "loss": 0.99,
+   "loss": 2.94,
    "items": [
     {
      "player": "De'Anthony Melton",
@@ -254,6 +261,20 @@
      "status": "Out",
      "points": 0.99,
      "minutes": 23.8
+    },
+    {
+     "player": "Draymond Green",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 27.6
+    },
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Questionable",
+     "points": 1.95,
+     "minutes": 31
     },
     {
      "player": "Moses Moody",
@@ -364,13 +385,13 @@
    ]
   },
   "13": {
-   "loss": 0.44,
+   "loss": 4.42,
    "items": [
     {
      "player": "Luka Doncic",
      "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.44,
+     "status": "Out",
+     "points": 4.42,
      "minutes": 34.9
     }
    ]
@@ -566,13 +587,20 @@
    ]
   },
   "20": {
-   "loss": 4.54,
+   "loss": 2.9,
    "items": [
+    {
+     "player": "Adem Bona",
+     "position": "C",
+     "status": "Day-To-Day",
+     "points": 0.02,
+     "minutes": 16
+    },
     {
      "player": "LeBron James",
      "position": "F",
-     "status": "Out",
-     "points": 1.85,
+     "status": "Day-To-Day",
+     "points": 0.19,
      "minutes": 34.3
     },
     {
