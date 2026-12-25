@@ -1,6 +1,6 @@
 {
  "schema": "gap-watch-v1",
- "generatedAt": "2026-12-24T18:59:25.850Z",
+ "generatedAt": "2026-12-25T01:28:59.944Z",
  "llm": "subq-savant-1.4",
  "thresholds": {
   "nba": 2.5,
@@ -12,17 +12,17 @@
   "mlb": 0.5
  },
  "sourcesStatus": {
-  "espn_injuries_nba": 108,
+  "espn_injuries_nba": 115,
   "espn_injuries_cfb": 3,
   "espn_injuries_nfl": 800,
   "espn_injuries_nhl": 101,
-  "espn_full_stories": 304,
-  "espn_team_news": 30,
-  "google_news_rss": 30,
-  "full_articles_read": 112,
-  "reddit_or_blog_headlines": 314
+  "espn_full_stories": 328,
+  "espn_team_news": 32,
+  "google_news_rss": 32,
+  "full_articles_read": 90,
+  "reddit_or_blog_headlines": 319
  },
- "costUsd": 0.08099,
+ "costUsd": 0.07247,
  "games": [
   {
    "sport": "nba",
@@ -35,71 +35,71 @@
    "modelFairHomeSpread": -14,
    "marketHomeSpread": -3.5,
    "modelLeans": "Los Angeles Lakers",
-   "dossierChars": 197955,
-   "sourceCount": 88,
-   "checkedAt": "2026-12-24T19:00:37.910Z",
-   "dossierHash": "1963269447",
-   "promptTokens": 48430,
-   "completionTokens": 1494,
-   "costUsd": 0.00556,
+   "dossierChars": 184300,
+   "sourceCount": 90,
+   "checkedAt": "2026-12-25T01:30:03.728Z",
+   "dossierHash": "3378116780",
+   "promptTokens": 45451,
+   "completionTokens": 917,
+   "costUsd": 0.005,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Model prices Doncic (quad contusion, status uncertain per S4) at only 0.44 and treats LeBron as out, but S72 says LeBron is slated to return Christmas Day; both point to a lower Lakers number than the model's.",
+    "reason": "Luka Doncic was ruled out for Christmas (quad) after the model's day-to-day 0.44-pt entry; losing the NBA's leading scorer pushes the line toward Philadelphia. LeBron is also probable (S48), not out.",
     "sources": [
      {
       "url": "https://www.espn.com/nba/player/_/id/3945274/luka-doncic",
       "label": "Luka Doncic injury note"
      },
      {
-      "url": "https://www.espn.com/nba/story/_/id/50871337/lakers-luka-doncic-injures-right-quad-nuggets",
-      "label": "ESPN story: Lakers' Luka Doncic injures right quad against Nuggets"
+      "url": "https://www.espn.com/nba/story/_/id/50876022/lakers-luka-doncic-miss-christmas-day-clash-sixers",
+      "label": "ESPN story: Lakers' Luka Doncic out with quad injury for Christmas Day clash with Sixers"
      },
      {
-      "url": "https://sports.yahoo.com/nba/articles/lebron-james-headlines-latest-philadelphia-061007478.html",
-      "label": "Yahoo Sports: LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets - Yahoo Sports"
+      "url": "https://www.espn.com/nba/player/_/id/1966/lebron-james",
+      "label": "LeBron James injury note"
      }
     ],
-    "confidence": 0.55
+    "confidence": 0.86
    }
   },
   {
-   "sport": "cfb",
-   "gameId": "401874418",
-   "away": "James Madison Dukes",
-   "home": "Pittsburgh Panthers",
-   "startTime": "2026-12-26T19:00:00.000Z",
-   "gap": -6.18,
-   "threshold": 3.5,
-   "modelFairHomeSpread": 10.68,
-   "marketHomeSpread": 3.5,
-   "modelLeans": "James Madison Dukes",
-   "dossierChars": 159285,
-   "sourceCount": 64,
-   "checkedAt": "2026-12-24T19:01:24.252Z",
-   "dossierHash": "61843604",
-   "promptTokens": 39489,
-   "completionTokens": 2652,
-   "costUsd": 0.00525,
+   "sport": "nba",
+   "gameId": "401909101",
+   "away": "Denver Nuggets",
+   "home": "Golden State Warriors",
+   "startTime": "2026-12-26T03:30:00.000Z",
+   "gap": 6.47,
+   "threshold": 2.5,
+   "modelFairHomeSpread": -1.97,
+   "marketHomeSpread": 2.5,
+   "modelLeans": "Golden State Warriors",
+   "dossierChars": 112189,
+   "sourceCount": 88,
+   "checkedAt": "2026-12-25T01:30:26.522Z",
+   "dossierHash": "2424197497",
+   "promptTokens": 29581,
+   "completionTokens": 838,
+   "costUsd": 0.00338,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "lineup_change"
+     "key_injury"
     ],
-    "reason": "JMU is without All-Sun Belt RB George Pettaway and All-American returner Michael Scott (no longer on roster), with WR Braeden Wisloski limited (S12, S14) - absences pushing toward Pitt that the model's empty injury table doesn't capture.",
+    "reason": "Curry (elbow, questionable) is absent from the model's injury table; Golden State is 4-9 without him, so the market shades toward Denver. Draymond is also banged up (probable).",
     "sources": [
      {
-      "url": "https://fieldlevelmedia.com/ncaaf/pitt-james-madison-set-for-fenway-bowl-showdown/",
-      "label": "Field Level Media: Pitt, James Madison set for Fenway Bowl showdown - Field Level Media"
+      "url": "https://www.espn.com/nba/player/_/id/3975/stephen-curry",
+      "label": "Stephen Curry injury note"
      },
      {
-      "url": "https://www.breezejmu.org/sports/preview-jmu-football-looks-to-end-season-with-10-wins-faces-pitt-in-wasabi-fenway/article_5034bc80-fdfa-47b9-a8ec-618afc70936c.html",
-      "label": "breezejmu.org: Preview | JMU football looks to end season with 10 wins, faces Pitt in Wasabi Fenway Bowl - breezejmu.org"
+      "url": "https://www.espn.com/nba/story/_/id/50872572/stephen-curry-plays-elbow-injury-warriors-lose",
+      "label": "ESPN story: Stephen Curry plays through elbow injury as Warriors lose to Clippers"
      }
     ],
-    "confidence": 0.5
+    "confidence": 0.72
    }
   },
   {
@@ -108,25 +108,25 @@
    "away": "Illinois Fighting Illini",
    "home": "North Carolina Tar Heels",
    "startTime": "2026-12-26T20:30:00.000Z",
-   "gap": -5.73,
+   "gap": -6.23,
    "threshold": 3.5,
    "modelFairHomeSpread": -0.77,
    "marketHomeSpread": -6.5,
    "modelLeans": "Illinois Fighting Illini",
-   "dossierChars": 93638,
-   "sourceCount": 79,
-   "checkedAt": "2026-12-24T19:01:48.757Z",
-   "dossierHash": "401490250",
-   "promptTokens": 24293,
-   "completionTokens": 209,
-   "costUsd": 0.00253,
+   "dossierChars": 92040,
+   "sourceCount": 74,
+   "checkedAt": "2026-12-25T01:31:24.440Z",
+   "dossierHash": "2132664325",
+   "promptTokens": 23856,
+   "completionTokens": 410,
+   "costUsd": 0.00257,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury",
      "lineup_change"
     ],
-    "reason": "Illinois is without starting QB Katin Houser (hand), safeties/corner Matthew Bailey and Xavier Scott, plus Collin Dixon and Michael Clayton II; freshman Eisenmenger starts. The model has no injury adjustment, so this shifts the line toward UNC.",
+    "reason": "Market likely accounts for Illinois' starting QB Katin Houser being out, plus Bailey and Scott missing/opting out; a freshman QB is set to start. The model has no injury adjustment, so it underweights this.",
     "sources": [
      {
       "url": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
@@ -141,41 +141,51 @@
       "label": "www.thechampaignroom.com (fan blog feed): Dane Eisenmenger to make first career start for Illinois in Duke&#8217;s Mayo Bowl"
      }
     ],
-    "confidence": 0.8
+    "confidence": 0.92
    }
   },
   {
-   "sport": "nfl",
-   "gameId": "401873145",
-   "away": "Cincinnati Bengals",
-   "home": "Indianapolis Colts",
-   "startTime": "2026-12-26T21:30:00.000Z",
-   "gap": 4.96,
-   "threshold": 2,
-   "modelFairHomeSpread": 2.54,
-   "marketHomeSpread": 7.5,
-   "modelLeans": "Indianapolis Colts",
-   "dossierChars": 192410,
-   "sourceCount": 135,
-   "checkedAt": "2026-12-24T19:02:03.080Z",
-   "dossierHash": "2214863209",
-   "promptTokens": 48316,
-   "completionTokens": 1110,
-   "costUsd": 0.00535,
+   "sport": "cfb",
+   "gameId": "401874418",
+   "away": "James Madison Dukes",
+   "home": "Pittsburgh Panthers",
+   "startTime": "2026-12-26T19:00:00.000Z",
+   "gap": -5.18,
+   "threshold": 3.5,
+   "modelFairHomeSpread": 10.68,
+   "marketHomeSpread": 3.5,
+   "modelLeans": "James Madison Dukes",
+   "dossierChars": 71950,
+   "sourceCount": 68,
+   "checkedAt": "2026-12-25T01:31:42.140Z",
+   "dossierHash": "3073794869",
+   "promptTokens": 19285,
+   "completionTokens": 1407,
+   "costUsd": 0.00261,
    "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Colts put starting LB CJ Allen and NT Grover Stewart on season-ending IR, and CB Justin Walley is out (concussion). Those defensive losses are not in the model table and favor Cincinnati, matching the market's Bengals lean.",
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "Pitt injury/portal/depth-chart news (S4,S18,S22,S24) favors JMU, not the market; no documented JMU loss or Pitt gain explains the Pitt-side line. Wind (S1) is non-directional.",
     "sources": [
      {
-      "url": "https://www.espn.com/nfl/story/_/id/50859041/colts-cj-allen-grover-stewart-ir-done-season",
-      "label": "ESPN story: Colts' CJ Allen, Grover Stewart to IR, done for season"
+      "url": "https://www.espn.com/cfb/game/_/gameId/401874418",
+      "label": "ESPN game page"
      },
      {
-      "url": "https://www.espn.com/nfl/player/_/id/4682909/justin-walley",
-      "label": "Justin Walley injury note"
+      "url": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
+      "label": "ESPN story: College football betting: One bet to make for every bowl game"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWkVpMTRiVXZWU0JlYk1uWjI3NkVMakVOWEtNaE8td1lyU3JzNnlnZkdlc0h6TG90bDh1cFM1WG5HWFEyZnFlYmdCWE84eW52LVdCYktyM3pMeV8xYWl6ZEdYY2ExTUlmaDBndnNGZjFaYWo1MDUtd1JCbzBiam1UWTZFUEl6cWxCM2pHRmJqVlc1ZkV2ZWpndzBxN0ZQVGs5S3V0TlJlQTRNdw?oc=5",
+      "label": "Sports Illustrated: Pitt Makes Numerous Depth Chart Changes Before Fenway Bowl - Sports Illustrated"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUi12cTBsbkxTbXRpUjhJaG1pS29tRzZnWmMwemg0ejdBeTdFZG83WjExdHMwdllrbTEteTdfSTZRYW1tNHhqa0pVaXBmNUgtWGRGLXNSTGxhYklscUNkRG5Bb3BIcGJ6cGtVY1FkYkZLWUtJdWNnNGhHY1ZtaEVyTGVNRXJrUXRGVVhrSFNtSlY4TGlYOVRGeFpvc19rZFVHWExNZUJEYlVvQ0dPM3NwNG4tQQ?oc=5",
+      "label": "On3: Who's In, Who's Out for Pitt's Bowl Game with James Madison; Thoughts - On3"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZlNINHQ1ZHNNc0xOdkNvUk1qdFk0dDMweXdvOFNPdnZPUnJ4RWc4cnVBcDZYQkthcXA0TVVuRGhzT0NjZ3dJcXdZaW9ObjRoT1FpcU9WRG03UklTaFZxekpJdm5wY1dPX2RsT0FWSTkyTUg3OUdWVF83dDgtRk9KZXpiNG5EYzZPa2xxelpXNXhTRlEtbzBENWJaczhyc3o0MGpHNVY5Wi1zTm5fYTdZS0o4SnZFUVVHS2tBVHJGMA?oc=5",
+      "label": "Sports Illustrated: Pitt Starting Linebacker No Longer Listed on Roster - Sports Illustrated"
      }
     ],
     "confidence": 0.72
@@ -192,68 +202,109 @@
    "modelFairHomeSpread": -1.43,
    "marketHomeSpread": 3,
    "modelLeans": "Central Michigan Chippewas",
-   "dossierChars": 88633,
-   "sourceCount": 64,
-   "checkedAt": "2026-12-24T19:02:21.816Z",
-   "dossierHash": "2016800118",
-   "promptTokens": 23211,
-   "completionTokens": 663,
-   "costUsd": 0.00265,
+   "dossierChars": 83430,
+   "sourceCount": 59,
+   "checkedAt": "2026-12-25T01:31:59.170Z",
+   "dossierHash": "994729819",
+   "promptTokens": 21914,
+   "completionTokens": 2300,
+   "costUsd": 0.00334,
    "explanation": {
-    "classification": "explained",
+    "classification": "unclear",
     "categories": [
-     "key_injury",
-     "lineup_change"
+     "lineup_change",
+     "other"
     ],
-    "reason": "S40: CMU starts lightly used QB Marcus Beamon (Flores hurt, Glasser in portal), with top WR Langston Lewis out and Nasir Williams unlikely; those absences push the market toward Marshall, opposite the model's CMU lean.",
+    "reason": "Ambiguous headlines: CMU QB Angel Flores' transfer decision (S33/S34) and no major Marshall opt-outs (S48); no details show direction. No concrete material item explains the 4.9-point gap.",
     "sources": [
      {
-      "url": "https://vsin.com/college-football/marshall-vs-central-michigan-prediction-68-ventures-bowl-december-26-2026/",
-      "label": "vsin.com (fan blog feed): Marshall vs. Central Michigan Prediction: 68 Ventures Bowl December 26, 2026"
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQR0RSXzF2U1FLSldyVjgwdWN3QXVhRndjSllxNk0tWDRuNFJzaDd4ZmVfbHFqRjdzZjFpRFA0MkpCdjdxWlluVW1WeVAteU1KZzdhY2xJUGNfYWFjUnRVM2ZwQUZIMnAtMzVZMHpiSFFGSzg3VndtVFpBV2QyZE9XZkR2aFNWdWI5ZGJrZEU3RlkxWVg1TWlXaXhEWFdvX2s?oc=5",
+      "label": "Yahoo Sports: Central Michigan QB Angel Flores Makes Transfer Decision - Yahoo Sports"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR2dLay13Uk40SGlMOWstM2J0aGNoeGNtMWU1bzM5ZzBHOF9vQXZpT2RMaktHWFYyMFVsN3RFUFYwTGRuRUlrRm1UX180bS1ZckoxMVhxOHRIWEdNX0lrVXFpOWRpTWdKSFF6enZRNkFuU0FMWGZjcmt0T3dXbzE5cVVSLXZjdjluZ3FpcndmcWRvb1V0NVJfa0FidDJwZk4y?oc=5",
+      "label": "Heavy.com: Central Michigan QB Angel Flores Makes Transfer Decision - Heavy.com"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPMVlwejVJcGZKNGc0S1g3ZS1nTW9td0h3a1ktb19KaXdlYUNXdUV5dXRLaDdBZ1pRTEF5d0VIZklQSjIxSDR5Z0NTQXFKQ1dsV0tTZWRwTklZUE9YbjBReDJlbkk1cGd6bEsyTmJqZGJNR3BGd3diZ1BaS1o1TnYtLW9rSE1wMkF2RFlTbF9wb1RPeWFqNHYxZDQ4c3lZTE9oU3Vra0VMMmxSQnpoN3djVGQ5WWJXWGllTGdjZ3FEMGwyX3dDbjBuZ2xNM2dBOEJCOEMtZnVQLVY0cW9iSzY1VnNHVVpMbDVNa3IwZjN3UTZmczdBZXUtUkxIZHZTRTl6bUxZT1R5UWJDUQ?oc=5",
+      "label": "herald-dispatch.com: Marshall football: No major opt-outs expected for Herd in 68 Ventures Bowl - herald-dispatch.com"
      }
     ],
-    "confidence": 0.82
+    "confidence": 0.55
    }
   },
   {
    "sport": "nba",
-   "gameId": "401909101",
-   "away": "Denver Nuggets",
-   "home": "Golden State Warriors",
-   "startTime": "2026-12-26T03:30:00.000Z",
-   "gap": 3.56,
+   "gameId": "401909100",
+   "away": "Oklahoma City Thunder",
+   "home": "Minnesota Timberwolves",
+   "startTime": "2026-12-26T01:00:00.000Z",
+   "gap": -4.62,
    "threshold": 2.5,
-   "modelFairHomeSpread": -1.06,
-   "marketHomeSpread": 2.5,
-   "modelLeans": "Golden State Warriors",
-   "dossierChars": 101791,
-   "sourceCount": 82,
-   "checkedAt": "2026-12-24T19:02:42.615Z",
-   "dossierHash": "3160330621",
-   "promptTokens": 26955,
-   "completionTokens": 585,
-   "costUsd": 0.00299,
+   "modelFairHomeSpread": -0.88,
+   "marketHomeSpread": -5.5,
+   "modelLeans": "Oklahoma City Thunder",
+   "dossierChars": 125590,
+   "sourceCount": 92,
+   "checkedAt": "2026-12-25T01:32:20.312Z",
+   "dossierHash": "4255533728",
+   "promptTokens": 32949,
+   "completionTokens": 855,
+   "costUsd": 0.00372,
+   "explanation": {
+    "classification": "explained",
+    "categories": [
+     "lineup_change"
+    ],
+    "reason": "DiVincenzo is returning Christmas Day after Achilles rehab and can play 20-25 minutes (S10), a home lineup boost not reflected as 'Out' in the model table; this moves the line toward Minnesota.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nba/story/_/id/50872471/wolves-divincenzo-make-season-debut-christmas",
+      "label": "ESPN story: Sources: Timberwolves' Donte DiVincenzo to return on Christmas from torn Achilles"
+     }
+    ],
+    "confidence": 0.72
+   }
+  },
+  {
+   "sport": "nfl",
+   "gameId": "401873145",
+   "away": "Cincinnati Bengals",
+   "home": "Indianapolis Colts",
+   "startTime": "2026-12-26T21:30:00.000Z",
+   "gap": 3.46,
+   "threshold": 2,
+   "modelFairHomeSpread": 4.04,
+   "marketHomeSpread": 7.5,
+   "modelLeans": "Indianapolis Colts",
+   "dossierChars": 180433,
+   "sourceCount": 135,
+   "checkedAt": "2026-12-25T01:32:36.375Z",
+   "dossierHash": "1445806340",
+   "promptTokens": 44874,
+   "completionTokens": 515,
+   "costUsd": 0.00472,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Curry's swollen right elbow has him questionable and managed with rest; Draymond (abdomen/shoulder) and Horford (back) are also banged up. None appear in the model's injury table, so the market is pricing real Warriors attrition the model misses.",
+    "reason": "Model injury table lists no Colts injuries, but Indy lacks starters DT Grover Stewart and LB CJ Allen (IR), plus CB Sauce Gardner and CB Justin Walley (out), against the NFL's best passing attack.",
     "sources": [
      {
-      "url": "https://www.espn.com/nba/story/_/id/50872572/stephen-curry-plays-elbow-injury-warriors-lose",
-      "label": "ESPN story: Stephen Curry plays through elbow injury as Warriors lose to Clippers"
+      "url": "https://www.espn.com/nfl/story/_/id/50859041/colts-cj-allen-grover-stewart-ir-done-season",
+      "label": "ESPN story: Colts' CJ Allen, Grover Stewart to IR, done for season"
      },
      {
-      "url": "http://www.espn.com/nba/preview?gameId=401910186",
-      "label": "ESPN story: Los Angeles faces Golden State, aims to break home losing streak"
+      "url": "http://www.espn.com/nfl/preview?gameId=401873145",
+      "label": "ESPN story: Bengals see Week 16 matchup against Colts as the start of their playoff drive"
      },
      {
-      "url": "https://www.espn.com/nba/story/_/id/50861397/warriors-sit-curry-green-horford-tuesday-vs-mavericks",
-      "label": "ESPN story: Warriors rest Stephen Curry, Draymond Green, Al Horford in loss to Mavericks"
+      "url": "https://www.stampedeblue.com/indianapolis-colts-injuries/131296/indianapolis-colts-injury-report-week-16-whos-in-and-whos-out",
+      "label": "www.stampedeblue.com (fan blog feed): Indianapolis Colts Injury Report: Week 16 Who’s In and Who’s Out"
      }
     ],
-    "confidence": 0.62
+    "confidence": 0.7
    }
   },
   {
@@ -262,47 +313,39 @@
    "away": "Green Bay Packers",
    "home": "Chicago Bears",
    "startTime": "2026-12-25T18:00:00.000Z",
-   "gap": 2.6,
+   "gap": 2.55,
    "threshold": 2,
-   "modelFairHomeSpread": -6.1,
+   "modelFairHomeSpread": -5.55,
    "marketHomeSpread": -4.5,
    "modelLeans": "Chicago Bears",
-   "dossierChars": 177619,
+   "dossierChars": 157237,
    "sourceCount": 128,
-   "checkedAt": "2026-12-24T19:03:03.082Z",
-   "dossierHash": "3942909411",
-   "promptTokens": 44660,
-   "completionTokens": 1163,
-   "costUsd": 0.00505,
+   "checkedAt": "2026-12-25T01:32:50.130Z",
+   "dossierHash": "3639805508",
+   "promptTokens": 39346,
+   "completionTokens": 941,
+   "costUsd": 0.00437,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Bears secondary is decimated: CB Kyler Gordon, S Elijah Hicks, CB Clark Phillips III all OUT (S3,S4,S6), absent from model's injury table; Packers' Watson/Jacobs now active (S72,S73). Both push toward Green Bay, matching market.",
+    "reason": "The dossier shows Chicago's secondary hit hard: Kyler Gordon and Clark Phillips III out, Elijah Hicks to IR, Buddy Johnson out, and Coby Bryant not activated. The model's injury table lists no Bears injuries, so the market being lower on Chicago than the model",
     "sources": [
      {
-      "url": "https://www.espn.com/nfl/player/_/id/4429067/clark-phillips-iii",
-      "label": "Clark Phillips III injury note"
+      "url": "https://www.espn.com/nfl/story/_/id/50875118/bears-colston-loveland-set-return-christmas-day-vs-packers",
+      "label": "ESPN story: Bears TE Colston Loveland set to return Christmas Day against Packers"
      },
      {
-      "url": "https://www.espn.com/nfl/player/_/id/4242402/elijah-hicks",
-      "label": "Elijah Hicks injury note"
+      "url": "https://atozsports.com/nfl/chicago-bears-news/bears-coby-bryant-not-activated-packers-week-16-cam-lewis-dillon-thieneman/",
+      "label": "atozsports.com (fan blog feed): Bears hold off on activating Coby Bryant for Friday&#8217;s game, but Chicago gets good news on the status of Dillon Thieneman"
      },
      {
       "url": "https://www.espn.com/nfl/player/_/id/4361093/kyler-gordon",
       "label": "Kyler Gordon injury note"
-     },
-     {
-      "url": "https://www.espn.com/nfl/player/_/id/4047365/josh-jacobs",
-      "label": "Josh Jacobs injury note"
-     },
-     {
-      "url": "https://www.espn.com/nfl/player/_/id/4248528/christian-watson",
-      "label": "Christian Watson injury note"
      }
     ],
-    "confidence": 0.55
+    "confidence": 0.72
    }
   },
   {
@@ -316,19 +359,42 @@
    "modelFairHomeSpread": -0.1,
    "marketHomeSpread": -1.5,
    "modelLeans": "Tampa Bay Lightning",
-   "dossierChars": 215793,
-   "sourceCount": 90,
-   "checkedAt": "2026-12-24T19:03:22.264Z",
-   "dossierHash": "1164859347",
-   "promptTokens": 55771,
-   "completionTokens": 1719,
-   "costUsd": 0.00644,
+   "dossierChars": 203883,
+   "sourceCount": 88,
+   "checkedAt": "2026-12-25T01:33:02.393Z",
+   "dossierHash": "1626342034",
+   "promptTokens": 52834,
+   "completionTokens": 2760,
+   "costUsd": 0.00664,
    "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No dossier item beyond Tampa injuries already in the table, or routine notes, plausibly explains the market favoring Florida by 1.4 more than the model. This looks like model error or a possible edge.",
-    "sources": [],
-    "confidence": 0.6
+    "classification": "explained",
+    "categories": [
+     "key_injury"
+    ],
+    "reason": "Tampa has material injury news the model can't price: Gourde week-to-week, Geekie out 4-5 months, Lilleberg/Holmberg on IR, Hagel on IR and only hoping to play Saturday. That pushes the market toward Florida.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/4065019",
+      "label": "Brandon Hagel injury note"
+     },
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/3094261",
+      "label": "Yanni Gourde injury note"
+     },
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/5146599",
+      "label": "Emil Lilleberg injury note"
+     },
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/4588205",
+      "label": "Pontus Holmberg injury note"
+     },
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/5080155",
+      "label": "Conor Geekie injury note"
+     }
+    ],
+    "confidence": 0.72
    }
   },
   {
@@ -342,30 +408,26 @@
    "modelFairHomeSpread": 0.28,
    "marketHomeSpread": 1.5,
    "modelLeans": "Los Angeles Kings",
-   "dossierChars": 228933,
-   "sourceCount": 93,
-   "checkedAt": "2026-12-24T19:03:50.907Z",
-   "dossierHash": "1322271339",
-   "promptTokens": 58022,
-   "completionTokens": 6210,
-   "costUsd": 0.00888,
+   "dossierChars": 193820,
+   "sourceCount": 84,
+   "checkedAt": "2026-12-25T01:33:26.199Z",
+   "dossierHash": "2018495379",
+   "promptTokens": 50096,
+   "completionTokens": 1814,
+   "costUsd": 0.00592,
    "explanation": {
-    "classification": "unclear",
+    "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Cooley is day-to-day with a lower-body injury (S57) yet returned to the lineup Dec 22 (S56). The model has no injury adjustment, and LA's Kuemper/Fiala news is already tracked and points the other way.",
+    "reason": "S48 reports star C Logan Cooley returned from a lower-body injury and contributed; he is not in the model's injury table, and his return boosts Utah, matching the market's lean away from Los Angeles.",
     "sources": [
      {
       "url": "http://www.espn.com/nhl/recap?gameId=401892981",
       "label": "ESPN story: Rossi has a goal and an assist as the Canucks beat the Mammoth 5-1"
-     },
-     {
-      "url": "http://www.espn.com/nhl/preview?gameId=401892981",
-      "label": "ESPN story: Canucks host the Mammoth on losing streak"
      }
     ],
-    "confidence": 0.4
+    "confidence": 0.62
    }
   },
   {
@@ -379,19 +441,19 @@
    "modelFairHomeSpread": -0.32,
    "marketHomeSpread": -1.5,
    "modelLeans": "New York Islanders",
-   "dossierChars": 186453,
-   "sourceCount": 90,
-   "checkedAt": "2026-12-24T19:04:24.638Z",
-   "dossierHash": "114778114",
-   "promptTokens": 47704,
-   "completionTokens": 1669,
-   "costUsd": 0.00558,
+   "dossierChars": 206048,
+   "sourceCount": 95,
+   "checkedAt": "2026-12-25T01:33:45.130Z",
+   "dossierHash": "4258261044",
+   "promptTokens": 52485,
+   "completionTokens": 1468,
+   "costUsd": 0.00596,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Model is ratings/rest-only and misses that Isles captain/leading scorer Bo Horvat is out 4-6 weeks plus starting G Sorokin is day-to-day; those losses favor Boston and match the market's Bruins lean.",
+    "reason": "Market favors Boston while model leans Islanders; dossier shows Islanders missing captain/top scorer Bo Horvat (4-6 weeks) and starting goalie Ilya Sorokin (day-to-day). With no injury adjustment, the model likely underweights this.",
     "sources": [
      {
       "url": "https://www.espn.com/nhl/story/_/id/50843220/islanders-lose-horvat-4-6-weeks-lower-body-injury",
@@ -400,10 +462,6 @@
      {
       "url": "https://www.espn.com/nhl/player/_/id/3151981",
       "label": "Ilya Sorokin injury note"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTWNHY05SVWR3NkJuRGE5S3JxZDAyV2ZaUkdoRlk5RV9qVUpjNVdxNlA4b3VYNlRHb2g3dEpPc1pIdU5QT3dVN09OVnk3VWZ1cW8xTU5lRkoyZU9QVDdsbkZ4OU5wM2h1QzdGUGwtY1dwOFpMcFJmaFNXTlJPR2V1c19IeWJJbDRPMXB2NmVmdXFFc2Js?oc=5",
-      "label": "Yahoo Sports: Islanders believe Ilya Sorokin’s injury won’t be a long-term concern - Yahoo Sports"
      }
     ],
     "confidence": 0.72
@@ -420,38 +478,38 @@
    "modelFairHomeSpread": 0.55,
    "marketHomeSpread": 1.5,
    "modelLeans": "Buffalo Sabres",
-   "dossierChars": 248796,
-   "sourceCount": 104,
-   "checkedAt": "2026-12-24T19:04:48.828Z",
-   "dossierHash": "87770206",
-   "promptTokens": 64037,
-   "completionTokens": 1794,
-   "costUsd": 0.0073,
+   "dossierChars": 243982,
+   "sourceCount": 98,
+   "checkedAt": "2026-12-25T01:34:02.822Z",
+   "dossierHash": "2313119769",
+   "promptTokens": 62773,
+   "completionTokens": 2281,
+   "costUsd": 0.00739,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Sabres' starting goalie Luukkonen is day-to-day with a lower-body injury, and regulars Zucker, Samuelsson, Ostlund and Kulich are also out; an injury-blind model riding Buffalo's 6-game win streak would overrate them versus a market discounting a shorthanded c",
+    "reason": "Sabres' No. 1 G Luukkonen is day-to-day with a lower-body injury and missed a game; Kulich is also day-to-day while Zucker/Samuelsson/Ostlund are out. The model has no injury adjustment, so the market can price Buffalo down.",
     "sources": [
      {
-      "url": "https://www.espn.com/nhl/player/_/id/4233889",
-      "label": "Ukko-Pekka Luukkonen injury note"
-     },
-     {
-      "url": "https://www.buffalohockeybeat.com/injured-sabres-jiri-kulich-ukko-pekka-luukkonen-could-miss-one-game-jason-polin-to-make-debut/",
-      "label": "www.buffalohockeybeat.com (fan blog feed): Injured Sabres Jiri Kulich, Ukko-Pekka Luukkonen could miss one game; Jason Polin to make debut"
+      "url": "http://www.espn.com/nhl/recap?gameId=401892986",
+      "label": "ESPN story: Benson scores winner in third period, lifts Sabres to 4-3 win against Penguins"
      },
      {
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbi1pLW5vOGlveXVEVnB5eXRwYk03cGtmTVNHcFF6U0xEUXRpUHVsY0tPTFdNN2s5YTNiWDVVM2pzbVByc01kX0tEbjdDUFhUTEdBTV9oVG42SURqbFRZMGR0UUFycFBuOUpWUWZwZ2R6T2ZuTGx1ZGtVLUxjN1NyWF9XMDRabHg5MXFuVHRxSmpGZw?oc=5",
       "label": "Yahoo Sports: Luukkonen Added To The List Of Injured For Sabres - Yahoo Sports"
      },
      {
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRWk1REFzcTNVUlJQR0pYeWc2SGt1VGZQZUV5QlBOU1pDQ3ZpNWVCZXVYTHpLdG5TWEhNLTIyWUU1MFZyWC03eFR4ejhPa1lnTXJQSGs1N1B4VTdqb1FJdkRjUFRKbmxPMDdnem0zR1F3QlJBOTdkeEVTZExhUjdZNDR1WUVMMjFhaDNzaFhDR0dWbzhB?oc=5",
+      "label": "NHL.com: Injuries and transactions | Latest on Kulich, Luukkonen | Buffalo Sabres - NHL.com"
+     },
+     {
       "url": "https://newjerseyhockeynow.com/devils-daily-jesper-bratt-drought-nylander-trade-talk/",
       "label": "newjerseyhockeynow.com (fan blog feed): Devils Daily: Jesper Bratt Drought, Nylander Trade Talk"
      }
     ],
-    "confidence": 0.55
+    "confidence": 0.66
    }
   },
   {
@@ -465,34 +523,19 @@
    "modelFairHomeSpread": -0.62,
    "marketHomeSpread": -1.5,
    "modelLeans": "Columbus Blue Jackets",
-   "dossierChars": 213073,
-   "sourceCount": 93,
-   "checkedAt": "2026-12-24T19:05:08.337Z",
-   "dossierHash": "1074945246",
-   "promptTokens": 55400,
-   "completionTokens": 1827,
-   "costUsd": 0.00643,
+   "dossierChars": 201307,
+   "sourceCount": 92,
+   "checkedAt": "2026-12-25T01:34:22.300Z",
+   "dossierHash": "2637263706",
+   "promptTokens": 51586,
+   "completionTokens": 1623,
+   "costUsd": 0.00392,
    "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Model has no injury input; Columbus's Fantilli (illness, DNP) and Voronkov (lower-body, left game) are material losses the market prices toward Washington. Washington's Jenner/Chychrun outs cut the other way, so only partial.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/5136617",
-      "label": "Adam Fantilli injury note"
-     },
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/4915856",
-      "label": "Dmitri Voronkov injury note"
-     },
-     {
-      "url": "http://www.espn.com/nhl/recap?gameId=401892987",
-      "label": "ESPN story: Coyle scores in OT as Blue Jackets beat Canadiens 4-3 for fourth straight comeback win"
-     }
-    ],
-    "confidence": 0.45
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No dossier item moves the line toward Washington: Jenner (finger, 3-4 weeks) and Chychrun injuries actually favor Columbus, and Fantilli/Voronkov are already in the injury table. Capitals' recent form is not material news.",
+    "sources": [],
+    "confidence": 0.5
    }
   },
   {
@@ -506,34 +549,35 @@
    "modelFairHomeSpread": -0.66,
    "marketHomeSpread": -1.5,
    "modelLeans": "Toronto Maple Leafs",
-   "dossierChars": 194734,
+   "dossierChars": 186630,
    "sourceCount": 92,
-   "checkedAt": "2026-12-24T19:05:36.337Z",
-   "dossierHash": "284718219",
-   "promptTokens": 50110,
-   "completionTokens": 1216,
-   "costUsd": 0.0056,
+   "checkedAt": "2026-12-25T01:34:40.206Z",
+   "dossierHash": "3797088632",
+   "promptTokens": 47230,
+   "completionTokens": 1498,
+   "costUsd": 0.00385,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "key_injury"
+     "lineup_change",
+     "other"
     ],
-    "reason": "Toronto leads the NHL in man-games lost (S61), with Tanev, Domi and Merzlikins out (S47); six straight losses and Nylander's benching (S53) support the market's extra Montreal lean over a ratings-only model.",
+    "reason": "Toronto is on a six-game skid with Hiller under fire and Nylander benched [S55][S64]; Montreal also has Kreider back [S22]. The market prices this turmoil, while the ratings/rest-only model misses it.",
     "sources": [
-     {
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcTJNWE1yS2ZYTFFsc2VTNF9Ec3RmVk1oa3AzcWJGd0s0M0lfNXNYMFdmS3I1ODlUUjZEbWZxM2UycktqdG5RVUVfZVlYUkZhSWFwcGVEdEhTM3JpdDhEa1dEbDBkQjJ5X1NuQW5ZUjgwRGYwLUhHZnZvMmFlS2MyRkRXb01LSWlITHJSaXpza1VCa1I0RGczZjdfMnRodkE?oc=5",
-      "label": "Reddit: NHL injury summary at the Christmas break: Toronto leads in MGL and AMIP - Reddit"
-     },
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/5592",
-      "label": "Chris Tanev injury note"
-     },
      {
       "url": "https://www.espn.com/nhl/story/_/id/50852332/maple-leafs-jim-hiller-benches-william-nylander-error",
       "label": "ESPN story: Jim Hiller puts struggling Maple Leafs, William Nylander on notice"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbW1RSW9fcjhEX09PNUVMVVAtVldMWEhSam5ocmdEMm5xcEdnbHFNOVdlcnN6X2I0aEw1VHU0eFlTcGxLU19OUnBzSHZRcXl1UFZVVmRsUDdObTliNmdselhlZTBHNzJ6UU9SR0VLdHJsWlduaklaTWE5VFBSVE1LVXE0ZnY3RndZZ3c?oc=5",
+      "label": "Yahoo Sports: Maple Leafs' perfect time to fire Jim Hiller is Christmas break - Yahoo Sports"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1wN1BPWmk0b1RwT29GemtjZDd2NHBPX2cweVdpbk44Z2d2V1JnbDk4TnRwZnlsZUl5TGRYbVFwNlBIYkp2akNHVHMwcWhack85WjhUQ3hlSXl2dG96U3VQUTNSamdXd29CcEs2TzYxbVhkUkJ2ejBDaHh5a1N5MnM?oc=5",
+      "label": "NHL.com: NHL Status Report: Kreider returns for Canadiens - NHL.com"
      }
     ],
-    "confidence": 0.55
+    "confidence": 0.7
    }
   },
   {
@@ -547,19 +591,32 @@
    "modelFairHomeSpread": -0.68,
    "marketHomeSpread": -1.5,
    "modelLeans": "Detroit Red Wings",
-   "dossierChars": 184824,
-   "sourceCount": 88,
-   "checkedAt": "2026-12-24T19:05:57.206Z",
-   "dossierHash": "3220179883",
-   "promptTokens": 46993,
-   "completionTokens": 1064,
-   "costUsd": 0.00523,
+   "dossierChars": 196554,
+   "sourceCount": 89,
+   "checkedAt": "2026-12-25T01:34:55.551Z",
+   "dossierHash": "1950139379",
+   "promptTokens": 49888,
+   "completionTokens": 3016,
+   "costUsd": 0.00477,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "Predators list nobody injured and are on a hot run; Detroit's absences (Chiarot, Appleton, Montembeault) are already in the model's table. No lineup, coach, travel, weather or motivation item in the dossier moves the line toward Nashville.",
-    "sources": [],
-    "confidence": 0.4
+    "reason": "No confirmed material absence or lineup/coach/travel news explains the market's extra Nashville lean; Chiarot is only day-to-day, and Nashville lists no injuries. The rest is generic form/preview material.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/5246",
+      "label": "Ben Chiarot injury note"
+     },
+     {
+      "url": "http://www.espn.com/nhl/preview?gameId=401892988",
+      "label": "ESPN story: Maple Leafs take losing streak into matchup with the Red Wings"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaWxkRjJvQWNJZVV6UThpNUxndE55dUlpVHMtLV9heEo1Q3FiSXFvZ0NBTGVDZ2UtMDhoNVVWbUVOaFJ0aTdnOWJnNUdtYlprZzVlT3RkeVNYOXJSMmlXbkVxRDU3cWI5bTNTNXpYRUpJZ0JYZkZYLTZZRG92MFBuRHhvZUFDOFhIWnRj?oc=5",
+      "label": "Yahoo Sports: Red Wings’ Todd McLellan Shares Ben Chiarot Injury Update Before Maple Leafs Game - Yahoo Sports"
+     }
+    ],
+    "confidence": 0.58
    }
   },
   {
@@ -573,47 +630,40 @@
    "modelFairHomeSpread": -0.7,
    "marketHomeSpread": -1.5,
    "modelLeans": "Vancouver Canucks",
-   "dossierChars": 241703,
-   "sourceCount": 92,
-   "checkedAt": "2026-12-24T19:06:20.275Z",
-   "dossierHash": "2490090389",
-   "promptTokens": 61191,
-   "completionTokens": 4165,
-   "costUsd": 0.00615,
+   "dossierChars": 231898,
+   "sourceCount": 91,
+   "checkedAt": "2026-12-25T01:35:22.857Z",
+   "dossierHash": "4168202066",
+   "promptTokens": 58987,
+   "completionTokens": 920,
+   "costUsd": 0.00431,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Vancouver star C Elias Pettersson is week-to-week with no timeline (Dec 22), plus starting G Demko (hip), DeBrusk, Buium, Chytil out. A ratings-only model misses these, so the market favors Calgary more.",
+    "reason": "Vancouver is missing No. 1 C Elias Pettersson (week-to-week, S48) plus DeBrusk, Buium and Chytil; with no injury adjustment, the model underrates how much weaker Vancouver is, so the market favors Calgary more.",
     "sources": [
      {
       "url": "https://www.espn.com/nhl/player/_/id/4233566",
       "label": "Elias Pettersson injury note"
      },
      {
-      "url": "http://www.espn.com/nhl/preview?gameId=401892981",
-      "label": "ESPN story: Canucks host the Mammoth on losing streak"
+      "url": "https://www.espn.com/nhl/player/_/id/3900240",
+      "label": "Jake DeBrusk injury note"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUkZ0TDFMaGFPQ2FzZ0pCTzRsZWE4RUh2SXloVW1abTItUTIzM2E5aDZnTkM4bDFHa3JKbElOU05LcGlBZ05NWDNYWGVaUjF2Q1hidGUwcFhMN1M3SlBFUC1NNXktYUpJV19GbE1qcnA3ZlNzak9wakotV3R5WTZoOWFwVl83b0pwQnd6eQ?oc=5",
-      "label": "Yahoo Sports: 'We Haven't Put A Timeline On Him': Canucks Provide Update On Forward Elias Pettersson's Status - Yahoo Sports"
+      "url": "https://www.espn.com/nhl/player/_/id/5206642",
+      "label": "Zeev Buium injury note"
+     },
+     {
+      "url": "https://www.espn.com/nhl/player/_/id/4233643",
+      "label": "Filip Chytil injury note"
      }
     ],
-    "confidence": 0.6
+    "confidence": 0.74
    }
   }
  ],
- "skipped": [
-  {
-   "sport": "cbb",
-   "date": "2026-12-25",
-   "why": "slate unavailable: HTTP 503"
-  },
-  {
-   "sport": "cbb",
-   "date": "2026-12-26",
-   "why": "slate unavailable: HTTP 503"
-  }
- ]
+ "skipped": []
 }
