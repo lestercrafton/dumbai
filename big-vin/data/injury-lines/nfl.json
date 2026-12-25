@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-25T06:56:47.528Z",
+ "generatedAt": "2026-12-25T19:26:09.786Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -512,7 +512,7 @@
   },
   "GB": {
    "team": "GB",
-   "loss": 1.03,
+   "loss": 0.9,
    "starter": {
     "name": "Jordan Love",
     "espnId": "4036378",
@@ -528,16 +528,6 @@
      "reported": "2026-12-17T16:58Z",
      "weight": 1,
      "points": 0.4
-    },
-    {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Warren Brinson",
-     "espnId": "4429136",
-     "status": "Questionable",
-     "reported": "2026-12-24T20:40Z",
-     "weight": 0.25,
-     "points": 0.13
     },
     {
      "group": "cb",
@@ -919,7 +909,7 @@
      "espnId": "4240391",
      "starterBasis": "depth chart QB1 (injured)",
      "status": "Questionable",
-     "reported": "2026-12-23T21:49Z",
+     "reported": "2026-12-25T17:20Z",
      "weight": 0.25,
      "replacement": "Behren Morton",
      "starterEpaPerPlay": -0.015,
@@ -1093,42 +1083,13 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 2.48,
+   "loss": 0.56,
    "starter": {
-    "name": "Joe Milton III",
-    "espnId": "4360698",
-    "basis": "season usage leader (injured; dropped from depth chart)"
+    "name": "Tanner McKee",
+    "espnId": "4685201",
+    "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "qb",
-     "position": "QB",
-     "player": "Joe Milton III",
-     "espnId": "4360698",
-     "starterBasis": "season usage leader (injured; dropped from depth chart)",
-     "status": "Injured Reserve",
-     "reported": "2026-12-23T21:47Z",
-     "weight": 1,
-     "replacement": "Tanner McKee",
-     "starterEpaPerPlay": -0.024,
-     "starterPlays": 221,
-     "backupEpaPerPlay": -0.123,
-     "backupPlays": 204,
-     "gapEpaPerPlay": 0.1,
-     "fullPoints": 3.04,
-     "alreadyInRatings": 0.5,
-     "points": 1.52
-    },
-    {
-     "group": "rb1",
-     "position": "RB",
-     "player": "Saquon Barkley",
-     "espnId": "3929630",
-     "status": "Injured Reserve",
-     "reported": "2026-12-23T21:08Z",
-     "weight": 1,
-     "points": 0.4
-    },
     {
      "group": "lb",
      "position": "LILB",
@@ -1150,7 +1111,9 @@
      "points": 0.5
     }
    ],
-   "notes": []
+   "notes": [
+    "Usage leader Joe Milton III is not the resolved starter."
+   ]
   },
   "PIT": {
    "team": "PIT",
