@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-26T15:54:09.176Z",
+ "generatedAt": "2026-12-26T18:12:09.692Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -70,26 +70,18 @@
   },
   "3": {
    "loss": 0,
-   "items": [
-    {
-     "player": "Karlo Matkovic",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
-    {
-     "player": "Bennedict Mathurin",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    }
-   ]
+   "items": []
   },
   "4": {
    "loss": 0,
    "items": [
+    {
+     "player": "Patrick Williams",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 19.9
+    },
     {
      "player": "Caleb Wilson",
      "position": "F",
@@ -126,7 +118,7 @@
    ]
   },
   "6": {
-   "loss": 1.22,
+   "loss": 1.12,
    "items": [
     {
      "player": "Tarik Biberovic",
@@ -138,8 +130,8 @@
     {
      "player": "Naji Marshall",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.13,
+     "status": "Day-To-Day",
+     "points": 0.03,
      "minutes": 19
     },
     {
@@ -473,6 +465,13 @@
    "loss": 3.17,
    "items": [
     {
+     "player": "Jase Richardson",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 5.4
+    },
+    {
      "player": "Franz Wagner",
      "position": "F",
      "status": "Out",
@@ -598,18 +597,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Keegan Murray",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 30
-    },
-    {
      "player": "Leaky Black",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 14.6
+    },
+    {
+     "player": "Keegan Murray",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 30
     },
     {
      "player": "Ben Simmons",
@@ -727,21 +726,21 @@
    ]
   },
   "27": {
-   "loss": 1.79,
+   "loss": 4.49,
    "items": [
-    {
-     "player": "Anthony Davis",
-     "position": "F",
-     "status": "Questionable",
-     "points": 1.47,
-     "minutes": 35.1
-    },
     {
      "player": "Kyshawn George",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.32,
+     "status": "Out",
+     "points": 0.8,
      "minutes": 33.6
+    },
+    {
+     "player": "Anthony Davis",
+     "position": "F",
+     "status": "Out",
+     "points": 3.69,
+     "minutes": 35.1
     },
     {
      "player": "Tristan Vukcevic",
