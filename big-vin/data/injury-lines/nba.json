@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-26T18:12:09.692Z",
+ "generatedAt": "2026-12-26T20:25:18.343Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -257,13 +257,13 @@
    ]
   },
   "10": {
-   "loss": 0.97,
+   "loss": 0.1,
    "items": [
     {
      "player": "Jabari Smith Jr.",
      "position": "F",
-     "status": "Out",
-     "points": 0.97,
+     "status": "Day-To-Day",
+     "points": 0.1,
      "minutes": 29.2
     }
    ]
@@ -696,20 +696,6 @@
    "loss": 1.18,
    "items": [
     {
-     "player": "Lauri Markkanen",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.43,
-     "minutes": 30.7
-    },
-    {
-     "player": "Jusuf Nurkic",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.24,
-     "minutes": 21.4
-    },
-    {
      "player": "Josh Green",
      "position": "G",
      "status": "Out",
@@ -722,6 +708,20 @@
      "status": "Out",
      "points": 0.51,
      "minutes": 30.8
+    },
+    {
+     "player": "Lauri Markkanen",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.43,
+     "minutes": 30.7
+    },
+    {
+     "player": "Jusuf Nurkic",
+     "position": "C",
+     "status": "Questionable",
+     "points": 0.24,
+     "minutes": 21.4
     }
    ]
   },
@@ -846,7 +846,7 @@
    ]
   },
   "30": {
-   "loss": 2.83,
+   "loss": 3.16,
    "items": [
     {
      "player": "Coby White",
@@ -856,18 +856,18 @@
      "minutes": 28.8
     },
     {
+     "player": "Grayson Allen",
+     "position": "G",
+     "status": "Out",
+     "points": 0.54,
+     "minutes": 29.9
+    },
+    {
      "player": "Moussa Diabate",
      "position": "F",
      "status": "Out",
      "points": 1.25,
      "minutes": 28
-    },
-    {
-     "player": "Grayson Allen",
-     "position": "G",
-     "status": "Questionable",
-     "points": 0.21,
-     "minutes": 29.9
     },
     {
      "player": "Kon Knueppel",

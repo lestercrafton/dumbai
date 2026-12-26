@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-26T18:12:03.235Z",
+ "generatedAt": "2026-12-26T20:25:11.680Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -83,7 +83,7 @@
   },
   "BAL": {
    "team": "BAL",
-   "loss": 1.28,
+   "loss": 1.58,
    "starter": {
     "name": "Jacoby Brissett",
     "espnId": "2578570",
@@ -115,10 +115,20 @@
      "position": "LCB",
      "player": "Nate Wiggins",
      "espnId": "4601278",
-     "status": "Doubtful",
+     "status": "Out",
      "reported": "2026-12-25T19:54Z",
      "weight": 1,
      "points": 0.5
+    },
+    {
+     "group": "s",
+     "position": "SS",
+     "player": "Jaylinn Hawkins",
+     "espnId": "3858276",
+     "status": "Out",
+     "reported": "2026-12-26T19:25Z",
+     "weight": 1,
+     "points": 0.3
     },
     {
      "group": "cb",
@@ -167,7 +177,7 @@
   },
   "CAR": {
    "team": "CAR",
-   "loss": 0.35,
+   "loss": 0.5,
    "starter": {
     "name": "Bryce Young",
     "espnId": "4685720",
@@ -193,6 +203,16 @@
      "reported": "2026-12-25T23:04Z",
      "weight": 1,
      "points": 0.25
+    },
+    {
+     "group": "lt",
+     "position": "LT",
+     "player": "Ikem Ekwonu",
+     "espnId": "4427132",
+     "status": "Questionable",
+     "reported": "2026-12-26T18:51Z",
+     "weight": 0.25,
+     "points": 0.15
     }
    ],
    "notes": []
@@ -221,7 +241,7 @@
   },
   "CIN": {
    "team": "CIN",
-   "loss": 0.43,
+   "loss": 0.65,
    "starter": {
     "name": "Joe Burrow",
     "espnId": "3915511",
@@ -233,20 +253,10 @@
      "position": "RB",
      "player": "Chase Brown",
      "espnId": "4362238",
-     "status": "Questionable",
-     "reported": "2026-12-24T20:15Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
-    {
-     "group": "dt",
-     "position": "RDT",
-     "player": "Jonathan Allen",
-     "espnId": "3054840",
-     "status": "Questionable",
-     "reported": "2026-12-24T20:07Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2026-12-26T20:08Z",
+     "weight": 1,
+     "points": 0.4
     },
     {
      "group": "lb",
@@ -254,7 +264,7 @@
      "player": "Swayze Bozeman",
      "espnId": "4570546",
      "status": "Out",
-     "reported": "2026-12-22T20:42Z",
+     "reported": "2026-12-26T20:06Z",
      "weight": 1,
      "points": 0.25
     }
@@ -706,7 +716,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 0.39,
+   "loss": 0.52,
    "starter": {
     "name": "Tommy DeVito",
     "espnId": "4240391",
@@ -741,6 +751,16 @@
      "reported": "2026-12-25T21:19Z",
      "weight": 0.25,
      "points": 0.1
+    },
+    {
+     "group": "cb",
+     "position": "RCB",
+     "player": "Christian Gonzalez",
+     "espnId": "4686772",
+     "status": "Questionable",
+     "reported": "2026-12-26T18:17Z",
+     "weight": 0.25,
+     "points": 0.13
     }
    ],
    "notes": [
