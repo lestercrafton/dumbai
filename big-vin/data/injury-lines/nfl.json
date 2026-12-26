@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-26T01:43:54.335Z",
+ "generatedAt": "2026-12-26T09:02:08.173Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -135,13 +135,34 @@
   },
   "BUF": {
    "team": "BUF",
-   "loss": 0,
+   "loss": 0.2,
    "starter": {
     "name": "Josh Allen",
     "espnId": "3918298",
     "basis": "depth chart QB1"
    },
-   "items": [],
+   "items": [
+    {
+     "group": "wr2",
+     "position": "WR",
+     "player": "DJ Moore",
+     "espnId": "3915416",
+     "status": "Questionable",
+     "reported": "2026-12-26T03:44Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
+    {
+     "group": "te1",
+     "position": "TE",
+     "player": "Dalton Kincaid",
+     "espnId": "4385690",
+     "status": "Questionable",
+     "reported": "2026-12-26T05:33Z",
+     "weight": 0.25,
+     "points": 0.1
+    }
+   ],
    "notes": []
   },
   "CAR": {
@@ -566,7 +587,7 @@
      "player": "Jeremy Chinn",
      "espnId": "4043169",
      "status": "Out",
-     "reported": "2026-12-25T23:41Z",
+     "reported": "2026-12-26T02:57Z",
      "weight": 1,
      "points": 0.3
     }
@@ -664,7 +685,7 @@
      "player": "Jonah Savaiinaea",
      "espnId": "4819257",
      "status": "Out",
-     "reported": "2026-12-25T21:40Z",
+     "reported": "2026-12-26T04:22Z",
      "weight": 1,
      "points": 0.3
     }
@@ -719,7 +740,7 @@
      "espnId": "4240391",
      "starterBasis": "depth chart QB1 (injured)",
      "status": "Questionable",
-     "reported": "2026-12-25T21:27Z",
+     "reported": "2026-12-25T17:20Z",
      "weight": 0.25,
      "replacement": "Behren Morton",
      "starterEpaPerPlay": -0.015,
@@ -995,7 +1016,7 @@
      "player": "Dominick Puni",
      "espnId": "5092959",
      "status": "Out",
-     "reported": "2026-12-25T21:57Z",
+     "reported": "2026-12-26T04:46Z",
      "weight": 1,
      "points": 0.3
     }
