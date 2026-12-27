@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-27T18:36:42.221Z",
+ "generatedAt": "2026-12-27T19:08:26.982Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -10,8 +10,15 @@
  ],
  "teams": {
   "1": {
-   "loss": 0.77,
+   "loss": 1.03,
    "items": [
+    {
+     "player": "Corey Kispert",
+     "position": "F",
+     "status": "Out",
+     "points": 0.26,
+     "minutes": 22.1
+    },
     {
      "player": "Aaron Wiggins",
      "position": "G",
@@ -184,21 +191,28 @@
    ]
   },
   "8": {
-   "loss": 0.05,
+   "loss": 0.56,
    "items": [
     {
-     "player": "John Collins",
+     "player": "Taurean Prince",
      "position": "F",
-     "status": "Day-To-Day",
-     "points": 0.05,
-     "minutes": 24.6
-    },
-    {
-     "player": "Cade Cunningham",
-     "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Tolu Smith",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.01,
+     "minutes": 17.9
+    },
+    {
+     "player": "John Collins",
+     "position": "F",
+     "status": "Out",
+     "points": 0.55,
+     "minutes": 24.6
     },
     {
      "player": "Jalen Duren",
@@ -208,8 +222,8 @@
      "minutes": 17
     },
     {
-     "player": "Taurean Prince",
-     "position": "F",
+     "player": "Cade Cunningham",
+     "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 0
@@ -257,16 +271,8 @@
    ]
   },
   "10": {
-   "loss": 0.1,
-   "items": [
-    {
-     "player": "Jabari Smith Jr.",
-     "position": "F",
-     "status": "Day-To-Day",
-     "points": 0.1,
-     "minutes": 29.2
-    }
-   ]
+   "loss": 0,
+   "items": []
   },
   "11": {
    "loss": 2.98,

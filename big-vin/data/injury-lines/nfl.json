@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-27T18:36:37.013Z",
+ "generatedAt": "2026-12-27T19:08:21.848Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -27,7 +27,7 @@
      "player": "Jon Gaines II",
      "espnId": "4367199",
      "status": "Questionable",
-     "reported": "2026-12-27T18:24Z",
+     "reported": "2026-12-27T18:31Z",
      "weight": 0.25,
      "points": 0.1
     }
@@ -811,13 +811,32 @@
   },
   "NYJ": {
    "team": "NYJ",
-   "loss": 0.55,
+   "loss": 1.05,
    "starter": {
     "name": "Geno Smith",
     "espnId": "15864",
-    "basis": "depth chart QB1"
+    "basis": "depth chart QB1 (injured)"
    },
    "items": [
+    {
+     "group": "qb",
+     "position": "QB",
+     "player": "Geno Smith",
+     "espnId": "15864",
+     "starterBasis": "depth chart QB1 (injured)",
+     "status": "Questionable",
+     "reported": "2026-12-27T18:45Z",
+     "weight": 0.25,
+     "replacement": "Cade Klubnik",
+     "starterEpaPerPlay": -0.004,
+     "starterPlays": 736,
+     "backupEpaPerPlay": -0.059,
+     "backupPlays": 28,
+     "gapEpaPerPlay": 0.05,
+     "fullPoints": 2,
+     "alreadyInRatings": 0,
+     "points": 0.5
+    },
     {
      "group": "lb",
      "position": "SLB",
