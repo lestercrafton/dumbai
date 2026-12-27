@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-27T13:57:27.508Z",
+ "generatedAt": "2026-12-27T18:36:42.221Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -154,6 +154,13 @@
    "loss": 1.74,
    "items": [
     {
+     "player": "Spencer Jones",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 10.5
+    },
+    {
      "player": "Trevon Brazile",
      "position": "F",
      "status": "Out",
@@ -166,13 +173,6 @@
      "status": "Doubtful",
      "points": 0.33,
      "minutes": 28.3
-    },
-    {
-     "player": "Spencer Jones",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 10.5
     },
     {
      "player": "DeMar DeRozan",
@@ -344,7 +344,7 @@
    "items": []
   },
   "15": {
-   "loss": 2.53,
+   "loss": 1.99,
    "items": [
     {
      "player": "Kyle Kuzma",
@@ -354,25 +354,11 @@
      "minutes": 27.2
     },
     {
-     "player": "Caris LeVert",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 13.8
-    },
-    {
      "player": "Ousmane Dieng",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 21.2
-    },
-    {
-     "player": "Kel'el Ware",
-     "position": "C",
-     "status": "Questionable",
-     "points": 0.54,
-     "minutes": 30.3
     },
     {
      "player": "Jaime Jaquez Jr.",
@@ -426,7 +412,7 @@
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 15
+     "minutes": 15.8
     },
     {
      "player": "Joan Beringer",
@@ -483,7 +469,7 @@
    ]
   },
   "19": {
-   "loss": 3.48,
+   "loss": 3.7,
    "items": [
     {
      "player": "Jase Richardson",
@@ -495,8 +481,8 @@
     {
      "player": "Kevin Porter Jr.",
      "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.07,
+     "status": "Questionable",
+     "points": 0.29,
      "minutes": 17.5
     },
     {
@@ -589,8 +575,15 @@
    ]
   },
   "22": {
-   "loss": 0,
+   "loss": 0.18,
    "items": [
+    {
+     "player": "Robert Williams III",
+     "position": "C",
+     "status": "Out",
+     "points": 0.18,
+     "minutes": 16.1
+    },
     {
      "player": "Damian Lillard",
      "position": "G",
@@ -641,13 +634,13 @@
    ]
   },
   "24": {
-   "loss": 3.88,
+   "loss": 5.17,
    "items": [
     {
      "player": "Victor Wembanyama",
      "position": "F",
-     "status": "Doubtful",
-     "points": 3.88,
+     "status": "Out",
+     "points": 5.17,
      "minutes": 34.3
     },
     {
@@ -768,28 +761,28 @@
    ]
   },
   "27": {
-   "loss": 4.48,
+   "loss": 0.65,
    "items": [
-    {
-     "player": "Kyshawn George",
-     "position": "F",
-     "status": "Out",
-     "points": 0.54,
-     "minutes": 34
-    },
-    {
-     "player": "Anthony Davis",
-     "position": "F",
-     "status": "Out",
-     "points": 3.94,
-     "minutes": 34.9
-    },
     {
      "player": "Tristan Vukcevic",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Will Riley",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.11,
+     "minutes": 24.7
+    },
+    {
+     "player": "Kyshawn George",
+     "position": "F",
+     "status": "Out",
+     "points": 0.54,
+     "minutes": 34
     },
     {
      "player": "Justin Champagnie",
@@ -881,8 +874,15 @@
    ]
   },
   "30": {
-   "loss": 1.88,
+   "loss": 2.87,
    "items": [
+    {
+     "player": "Naz Reid",
+     "position": "C",
+     "status": "Out",
+     "points": 0.42,
+     "minutes": 35.9
+    },
     {
      "player": "Moussa Diabate",
      "position": "F",
@@ -891,17 +891,10 @@
      "minutes": 27.6
     },
     {
-     "player": "Grayson Allen",
-     "position": "G",
-     "status": "Out",
-     "points": 0.56,
-     "minutes": 30.2
-    },
-    {
      "player": "Coby White",
      "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.13,
+     "status": "Out",
+     "points": 1.26,
      "minutes": 28.6
     },
     {
