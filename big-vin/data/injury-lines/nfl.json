@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-28T03:16:39.402Z",
+ "generatedAt": "2026-12-28T12:24:09.148Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -302,7 +302,7 @@
      "player": "Maliek Collins",
      "espnId": "3040471",
      "status": "Questionable",
-     "reported": "2026-12-27T22:10Z",
+     "reported": "2026-12-27T21:27Z",
      "weight": 0.25,
      "points": 0.08
     },
@@ -323,13 +323,23 @@
   },
   "DAL": {
    "team": "DAL",
-   "loss": 0.6,
+   "loss": 0.8,
    "starter": {
     "name": "Dak Prescott",
     "espnId": "2577417",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "wr1",
+     "position": "WR",
+     "player": "CeeDee Lamb",
+     "espnId": "4241389",
+     "status": "Questionable",
+     "reported": "2026-12-28T05:06Z",
+     "weight": 0.25,
+     "points": 0.2
+    },
     {
      "group": "dt",
      "position": "NT",
@@ -547,13 +557,23 @@
   },
   "JAX": {
    "team": "JAX",
-   "loss": 0.9,
+   "loss": 1.04,
    "starter": {
     "name": "Trevor Lawrence",
     "espnId": "4360310",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "lb",
+     "position": "SLB",
+     "player": "Dennis Gardeck",
+     "espnId": "4334300",
+     "status": "Questionable",
+     "reported": "2026-12-28T03:38Z",
+     "weight": 0.25,
+     "points": 0.06
+    },
     {
      "group": "cb",
      "position": "LCB",
@@ -563,6 +583,16 @@
      "reported": "2026-12-27T23:58Z",
      "weight": 1,
      "points": 0.5
+    },
+    {
+     "group": "s",
+     "position": "SS",
+     "player": "Jessie Bates III",
+     "espnId": "3919512",
+     "status": "Questionable",
+     "reported": "2026-12-28T03:57Z",
+     "weight": 0.25,
+     "points": 0.08
     },
     {
      "group": "rt",
