@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-29T13:56:38.602Z",
+ "generatedAt": "2026-12-29T20:55:01.444Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -109,7 +109,7 @@
   },
   "BAL": {
    "team": "BAL",
-   "loss": 0.34,
+   "loss": 0.26,
    "starter": {
     "name": "Jacoby Brissett",
     "espnId": "2578570",
@@ -125,16 +125,6 @@
      "reported": "2026-12-29T12:07Z",
      "weight": 0.25,
      "points": 0.13
-    },
-    {
-     "group": "s",
-     "position": "SS",
-     "player": "Jaylinn Hawkins",
-     "espnId": "3858276",
-     "status": "Questionable",
-     "reported": "2026-12-29T00:28Z",
-     "weight": 0.25,
-     "points": 0.08
     },
     {
      "group": "cb",
@@ -407,7 +397,7 @@
   },
   "DET": {
    "team": "DET",
-   "loss": 0.25,
+   "loss": 0.2,
    "starter": {
     "name": "Jared Goff",
     "espnId": "3046779",
@@ -425,14 +415,14 @@
      "points": 0.1
     },
     {
-     "group": "lt",
-     "position": "LT",
-     "player": "Chris Hubbard",
-     "espnId": "16076",
+     "group": "rt",
+     "position": "RT",
+     "player": "Blake Miller",
+     "espnId": "5081450",
      "status": "Questionable",
-     "reported": "2026-12-29T05:41Z",
+     "reported": "2026-12-29T20:11Z",
      "weight": 0.25,
-     "points": 0.15
+     "points": 0.1
     }
    ],
    "notes": []
@@ -471,7 +461,7 @@
   },
   "HOU": {
    "team": "HOU",
-   "loss": 0.22,
+   "loss": 0.44,
    "starter": {
     "name": "C.J. Stroud",
     "espnId": "4432577",
@@ -483,10 +473,10 @@
      "position": "LDT",
      "player": "Tommy Togiai",
      "espnId": "4361366",
-     "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2026-12-29T18:45Z",
+     "weight": 1,
+     "points": 0.3
     },
     {
      "group": "lb",
@@ -589,7 +579,7 @@
   },
   "KC": {
    "team": "KC",
-   "loss": 0.5,
+   "loss": 0.23,
    "starter": {
     "name": "Patrick Mahomes",
     "espnId": "3139477",
@@ -597,14 +587,24 @@
    },
    "items": [
     {
+     "group": "wr2",
+     "position": "WR",
+     "player": "Xavier Worthy",
+     "espnId": "4683062",
+     "status": "Questionable",
+     "reported": "2026-12-29T17:59Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
+    {
      "group": "edge",
      "position": "RDE",
      "player": "Felix Anudike-Uzomah",
      "espnId": "4612387",
-     "status": "Doubtful",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 1,
-     "points": 0.5
+     "status": "Questionable",
+     "reported": "2026-12-29T18:00Z",
+     "weight": 0.25,
+     "points": 0.13
     }
    ],
    "notes": []
@@ -722,8 +722,8 @@
      "player": "Malik Willis",
      "espnId": "4242512",
      "starterBasis": "season usage leader (injured; dropped from depth chart)",
-     "status": "Out",
-     "reported": "2026-12-28T22:05Z",
+     "status": "Injured Reserve",
+     "reported": "2026-12-29T20:22Z",
      "weight": 1,
      "replacement": "Kyle McCord",
      "starterEpaPerPlay": 0.005,
@@ -884,7 +884,7 @@
   },
   "NYG": {
    "team": "NYG",
-   "loss": 0.68,
+   "loss": 1.7,
    "starter": {
     "name": "J.J. McCarthy",
     "espnId": "4433970",
@@ -897,9 +897,9 @@
      "player": "J.J. McCarthy",
      "espnId": "4433970",
      "starterBasis": "depth chart QB1 (injured)",
-     "status": "Questionable",
-     "reported": "2026-12-29T05:04Z",
-     "weight": 0.25,
+     "status": "Out",
+     "reported": "2026-12-29T16:29Z",
+     "weight": 1,
      "replacement": "Jameis Winston",
      "starterEpaPerPlay": -0.01,
      "starterPlays": 491,
@@ -908,7 +908,7 @@
      "gapEpaPerPlay": 0.02,
      "fullPoints": 2,
      "alreadyInRatings": 0.32,
-     "points": 0.34
+     "points": 1.36
     },
     {
      "group": "cb",
@@ -945,7 +945,7 @@
   },
   "NYJ": {
    "team": "NYJ",
-   "loss": 0.8,
+   "loss": 0.58,
    "starter": {
     "name": "Geno Smith",
     "espnId": "15864",
@@ -976,33 +976,23 @@
      "position": "LG",
      "player": "Dylan Parham",
      "espnId": "4243375",
-     "status": "Doubtful",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 1,
-     "points": 0.3
+     "status": "Questionable",
+     "reported": "2026-12-29T17:31Z",
+     "weight": 0.25,
+     "points": 0.08
     }
    ],
    "notes": []
   },
   "PHI": {
    "team": "PHI",
-   "loss": 0.38,
+   "loss": 0.13,
    "starter": {
     "name": "Tanner McKee",
     "espnId": "4685201",
     "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "lb",
-     "position": "LILB",
-     "player": "Jeremiah Trotter Jr.",
-     "espnId": "4432777",
-     "status": "Doubtful",
-     "reported": "2026-12-28T19:12Z",
-     "weight": 1,
-     "points": 0.25
-    },
     {
      "group": "cb",
      "position": "LCB",
