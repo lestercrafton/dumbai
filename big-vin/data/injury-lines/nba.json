@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-29T20:55:05.723Z",
+ "generatedAt": "2026-12-29T21:32:55.166Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -176,8 +176,22 @@
    ]
   },
   "8": {
-   "loss": 0.85,
+   "loss": 0.79,
    "items": [
+    {
+     "player": "Tolu Smith",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.04,
+     "minutes": 19.9
+    },
+    {
+     "player": "Jalen Duren",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 17
+    },
     {
      "player": "John Collins",
      "position": "F",
@@ -186,25 +200,11 @@
      "minutes": 24.2
     },
     {
-     "player": "Tolu Smith",
-     "position": "F",
-     "status": "Out",
-     "points": 0.1,
-     "minutes": 19.9
-    },
-    {
      "player": "Taurean Prince",
      "position": "F",
      "status": "Out",
      "points": 0,
      "minutes": 0
-    },
-    {
-     "player": "Jalen Duren",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 17
     },
     {
      "player": "Cade Cunningham",
@@ -515,13 +515,13 @@
    ]
   },
   "20": {
-   "loss": 1.82,
+   "loss": 1.89,
    "items": [
     {
      "player": "Jaylen Brown",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.04,
+     "status": "Out",
+     "points": 0.11,
      "minutes": 29
     },
     {
@@ -576,13 +576,6 @@
   "22": {
    "loss": 0.49,
    "items": [
-    {
-     "player": "Damian Lillard",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
-    },
     {
      "player": "Donovan Clingan",
      "position": "C",
