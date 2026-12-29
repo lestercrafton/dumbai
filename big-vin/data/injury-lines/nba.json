@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-29T21:32:55.166Z",
+ "generatedAt": "2026-12-29T21:52:10.279Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -61,8 +61,16 @@
    "items": []
   },
   "3": {
-   "loss": 0,
-   "items": []
+   "loss": 0.44,
+   "items": [
+    {
+     "player": "Saddiq Bey",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.44,
+     "minutes": 24
+    }
+   ]
   },
   "4": {
    "loss": 0.11,
@@ -786,8 +794,15 @@
    ]
   },
   "28": {
-   "loss": 3.12,
+   "loss": 3.87,
    "items": [
+    {
+     "player": "Immanuel Quickley",
+     "position": "G",
+     "status": "Questionable",
+     "points": 0.75,
+     "minutes": 31.6
+    },
     {
      "player": "Scottie Barnes",
      "position": "F",
