@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-28T23:30:00.360Z",
+ "generatedAt": "2026-12-29T04:57:15.009Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -91,7 +91,7 @@
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 17.3
+     "minutes": 15
     },
     {
      "player": "Nae'Qwan Tomlin",
@@ -143,8 +143,22 @@
    ]
   },
   "7": {
-   "loss": 0.85,
+   "loss": 1.26,
    "items": [
+    {
+     "player": "Derrick Jones Jr.",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.3,
+     "minutes": 24.8
+    },
+    {
+     "player": "Rui Hachimura",
+     "position": "F",
+     "status": "Out",
+     "points": 0.44,
+     "minutes": 28.3
+    },
     {
      "player": "Trevon Brazile",
      "position": "F",
@@ -158,13 +172,6 @@
      "status": "Out",
      "points": 0,
      "minutes": 10.5
-    },
-    {
-     "player": "Rui Hachimura",
-     "position": "F",
-     "status": "Doubtful",
-     "points": 0.33,
-     "minutes": 28.3
     }
    ]
   },
@@ -209,8 +216,22 @@
    ]
   },
   "9": {
-   "loss": 3.6,
+   "loss": 3.72,
    "items": [
+    {
+     "player": "Will Richard",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 15.9
+    },
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Out",
+     "points": 3.72,
+     "minutes": 31.6
+    },
     {
      "player": "Draymond Green",
      "position": "F",
@@ -230,14 +251,7 @@
      "position": "C",
      "status": "Out",
      "points": 0,
-     "minutes": 17.4
-    },
-    {
-     "player": "Stephen Curry",
-     "position": "G",
-     "status": "Out",
-     "points": 3.6,
-     "minutes": 31
+     "minutes": 16.9
     },
     {
      "player": "Moses Moody",
@@ -340,21 +354,21 @@
    ]
   },
   "13": {
-   "loss": 4.33,
+   "loss": 1.73,
    "items": [
+    {
+     "player": "Luka Doncic",
+     "position": "G",
+     "status": "Questionable",
+     "points": 1.73,
+     "minutes": 33.8
+    },
     {
      "player": "Cameron Carr",
      "position": "G",
      "status": "Out",
      "points": 0,
      "minutes": 8.3
-    },
-    {
-     "player": "Luka Doncic",
-     "position": "G",
-     "status": "Out",
-     "points": 4.33,
-     "minutes": 33.8
     }
    ]
   },
@@ -521,13 +535,20 @@
    ]
   },
   "20": {
-   "loss": 2.11,
+   "loss": 1.78,
    "items": [
+    {
+     "player": "Joel Embiid",
+     "position": "C",
+     "status": "Questionable",
+     "points": 0.94,
+     "minutes": 31.3
+    },
     {
      "player": "LeBron James",
      "position": "F",
-     "status": "Out",
-     "points": 2.11,
+     "status": "Questionable",
+     "points": 0.84,
      "minutes": 33.4
     },
     {
@@ -540,21 +561,21 @@
    ]
   },
   "21": {
-   "loss": 2.16,
+   "loss": 2.18,
    "items": [
     {
      "player": "Dillon Brooks",
      "position": "F",
      "status": "Out",
-     "points": 2.16,
-     "minutes": 29.2
+     "points": 2.18,
+     "minutes": 27.8
     },
     {
      "player": "Koa Peat",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 5.7
+     "minutes": 7.5
     },
     {
      "player": "Mark Williams",
@@ -566,20 +587,13 @@
    ]
   },
   "22": {
-   "loss": 0.3,
+   "loss": 0.49,
    "items": [
-    {
-     "player": "Robert Williams III",
-     "position": "C",
-     "status": "Out",
-     "points": 0.18,
-     "minutes": 16.1
-    },
     {
      "player": "Donovan Clingan",
      "position": "C",
-     "status": "Day-To-Day",
-     "points": 0.12,
+     "status": "Questionable",
+     "points": 0.49,
      "minutes": 26.8
     },
     {
@@ -778,21 +792,14 @@
    ]
   },
   "28": {
-   "loss": 4.77,
+   "loss": 3.12,
    "items": [
     {
      "player": "Scottie Barnes",
      "position": "F",
      "status": "Out",
-     "points": 4.28,
-     "minutes": 35
-    },
-    {
-     "player": "Jamison Battle",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.49,
-     "minutes": 23.3
+     "points": 3.12,
+     "minutes": 34
     },
     {
      "player": "Trayce Jackson-Davis",
@@ -813,13 +820,6 @@
   "29": {
    "loss": 0,
    "items": [
-    {
-     "player": "Kris Murray",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 26.2
-    },
     {
      "player": "Quinten Post",
      "position": "C",
