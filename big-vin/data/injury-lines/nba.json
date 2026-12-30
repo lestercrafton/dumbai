@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-30T18:01:23.249Z",
+ "generatedAt": "2026-12-30T20:19:54.453Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -51,7 +51,15 @@
   },
   "2": {
    "loss": 0,
-   "items": []
+   "items": [
+    {
+     "player": "Devin Carter",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 5
+    }
+   ]
   },
   "3": {
    "loss": 1.33,
@@ -73,8 +81,15 @@
    ]
   },
   "4": {
-   "loss": 0.11,
+   "loss": 0.22,
    "items": [
+    {
+     "player": "Nic Claxton",
+     "position": "C",
+     "status": "Day-To-Day",
+     "points": 0.11,
+     "minutes": 24.7
+    },
     {
      "player": "Jalen Smith",
      "position": "F",
@@ -151,13 +166,13 @@
    ]
   },
   "7": {
-   "loss": 1.08,
+   "loss": 1.69,
    "items": [
     {
      "player": "Derrick Jones Jr.",
      "position": "F",
-     "status": "Day-To-Day",
-     "points": 0.07,
+     "status": "Out",
+     "points": 0.68,
      "minutes": 21.7
     },
     {
@@ -495,14 +510,21 @@
    ]
   },
   "20": {
-   "loss": 0.11,
+   "loss": 4.73,
    "items": [
     {
-     "player": "Jaylen Brown",
-     "position": "G",
+     "player": "Joel Embiid",
+     "position": "C",
      "status": "Out",
-     "points": 0.11,
-     "minutes": 29
+     "points": 2.36,
+     "minutes": 30.9
+    },
+    {
+     "player": "LeBron James",
+     "position": "F",
+     "status": "Out",
+     "points": 2.37,
+     "minutes": 32.1
     },
     {
      "player": "Ariel Hukporti",
@@ -658,8 +680,15 @@
    ]
   },
   "26": {
-   "loss": 0.85,
+   "loss": 1.36,
    "items": [
+    {
+     "player": "Jaxson Hayes",
+     "position": "C",
+     "status": "Questionable",
+     "points": 0.51,
+     "minutes": 22.7
+    },
     {
      "player": "Jusuf Nurkic",
      "position": "C",
@@ -686,6 +715,13 @@
   "27": {
    "loss": 0.6,
    "items": [
+    {
+     "player": "Draymond Green",
+     "position": "PF",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Will Riley",
      "position": "G",
