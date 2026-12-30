@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-30T09:52:42.527Z",
+ "generatedAt": "2026-12-30T18:01:23.249Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -54,14 +54,21 @@
    "items": []
   },
   "3": {
-   "loss": 0.44,
+   "loss": 1.33,
    "items": [
     {
      "player": "Saddiq Bey",
      "position": "F",
-     "status": "Questionable",
-     "points": 0.44,
+     "status": "Out",
+     "points": 1.11,
      "minutes": 24
+    },
+    {
+     "player": "Michael Porter Jr.",
+     "position": "F",
+     "status": "Questionable",
+     "points": 0.22,
+     "minutes": 30.6
     }
    ]
   },
@@ -97,8 +104,22 @@
    ]
   },
   "6": {
-   "loss": 1.28,
+   "loss": 1.93,
    "items": [
+    {
+     "player": "Dereck Lively II",
+     "position": "C",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
+    {
+     "player": "Cooper Flagg",
+     "position": "F",
+     "status": "Day-To-Day",
+     "points": 0.65,
+     "minutes": 38.1
+    },
     {
      "player": "Tobi Lawal",
      "position": "F",
@@ -119,13 +140,6 @@
      "status": "Out",
      "points": 0.12,
      "minutes": 28.3
-    },
-    {
-     "player": "Dereck Lively II",
-     "position": "C",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Jett Howard",
@@ -415,15 +429,8 @@
    ]
   },
   "18": {
-   "loss": 0.01,
+   "loss": 0,
    "items": [
-    {
-     "player": "Landry Shamet",
-     "position": "G",
-     "status": "Day-To-Day",
-     "points": 0.01,
-     "minutes": 30.2
-    },
     {
      "player": "Miles McBride",
      "position": "G",
@@ -443,6 +450,13 @@
   "19": {
    "loss": 0.61,
    "items": [
+    {
+     "player": "Noah Penda",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 0
+    },
     {
      "player": "Jonathan Isaac",
      "position": "F",
@@ -470,13 +484,6 @@
      "status": "Out",
      "points": 0.61,
      "minutes": 29
-    },
-    {
-     "player": "Noah Penda",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 0
     },
     {
      "player": "Izaiyah Nelson",
@@ -677,21 +684,21 @@
    ]
   },
   "27": {
-   "loss": 0.24,
+   "loss": 0.6,
    "items": [
-    {
-     "player": "Kyshawn George",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.19,
-     "minutes": 33.5
-    },
     {
      "player": "Will Riley",
      "position": "G",
-     "status": "Questionable",
-     "points": 0.05,
+     "status": "Out",
+     "points": 0.13,
      "minutes": 24.7
+    },
+    {
+     "player": "Kyshawn George",
+     "position": "F",
+     "status": "Out",
+     "points": 0.47,
+     "minutes": 33.5
     },
     {
      "player": "Kristaps Porzingis",
