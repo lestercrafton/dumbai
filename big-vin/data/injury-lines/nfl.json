@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2026-12-29T21:52:04.771Z",
+ "generatedAt": "2026-12-30T02:13:46.971Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -14,7 +14,7 @@
  "teams": {
   "ARI": {
    "team": "ARI",
-   "loss": 0.53,
+   "loss": 0.13,
    "starter": {
     "name": "Carson Beck",
     "espnId": "4430841",
@@ -30,16 +30,6 @@
      "reported": "2026-12-27T21:08Z",
      "weight": 0.25,
      "points": 0.13
-    },
-    {
-     "group": "c",
-     "position": "C",
-     "player": "Jon Gaines II",
-     "espnId": "4367199",
-     "status": "Out",
-     "reported": "2026-12-29T00:40Z",
-     "weight": 1,
-     "points": 0.4
     }
    ],
    "notes": [
@@ -109,7 +99,7 @@
   },
   "BAL": {
    "team": "BAL",
-   "loss": 0.26,
+   "loss": 0.41,
    "starter": {
     "name": "Jacoby Brissett",
     "espnId": "2578570",
@@ -135,6 +125,16 @@
      "reported": "2026-12-29T00:27Z",
      "weight": 0.25,
      "points": 0.13
+    },
+    {
+     "group": "lt",
+     "position": "LT",
+     "player": "Ronnie Stanley",
+     "espnId": "2980153",
+     "status": "Questionable",
+     "reported": "2026-12-30T00:36Z",
+     "weight": 0.25,
+     "points": 0.15
     }
    ],
    "notes": []
@@ -420,7 +420,7 @@
      "player": "Blake Miller",
      "espnId": "5081450",
      "status": "Questionable",
-     "reported": "2026-12-29T20:11Z",
+     "reported": "2026-12-29T23:12Z",
      "weight": 0.25,
      "points": 0.1
     }
@@ -527,7 +527,7 @@
   },
   "JAX": {
    "team": "JAX",
-   "loss": 0.31,
+   "loss": 0.6,
    "starter": {
     "name": "Trevor Lawrence",
     "espnId": "4360310",
@@ -535,12 +535,22 @@
    },
    "items": [
     {
+     "group": "lb",
+     "position": "MLB",
+     "player": "Ventrell Miller",
+     "espnId": "4240610",
+     "status": "Questionable",
+     "reported": "2026-12-30T00:29Z",
+     "weight": 0.25,
+     "points": 0.06
+    },
+    {
      "group": "cb",
      "position": "LCB",
      "player": "Travis Hunter",
      "espnId": "4685415",
      "status": "Questionable",
-     "reported": "2026-12-28T15:15Z",
+     "reported": "2026-12-30T00:45Z",
      "weight": 0.25,
      "points": 0.13
     },
@@ -550,9 +560,29 @@
      "player": "Jessie Bates III",
      "espnId": "3919512",
      "status": "Questionable",
-     "reported": "2026-12-28T03:57Z",
+     "reported": "2026-12-30T00:42Z",
      "weight": 0.25,
      "points": 0.08
+    },
+    {
+     "group": "s",
+     "position": "FS",
+     "player": "Antonio Johnson",
+     "espnId": "4429168",
+     "status": "Questionable",
+     "reported": "2026-12-30T00:28Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
+    {
+     "group": "lt",
+     "position": "LT",
+     "player": "Wyatt Milum",
+     "espnId": "4431463",
+     "status": "Questionable",
+     "reported": "2026-12-30T00:29Z",
+     "weight": 0.25,
+     "points": 0.15
     },
     {
      "group": "rt",
@@ -1192,13 +1222,23 @@
   },
   "WAS": {
    "team": "WAS",
-   "loss": 0.13,
+   "loss": 0.74,
    "starter": {
     "name": "Jayden Daniels",
     "espnId": "4426348",
     "basis": "depth chart QB1"
    },
    "items": [
+    {
+     "group": "wr1",
+     "position": "WR",
+     "player": "Stefon Diggs",
+     "espnId": "2976212",
+     "status": "Questionable",
+     "reported": "2026-12-29T23:18Z",
+     "weight": 0.25,
+     "points": 0.2
+    },
     {
      "group": "edge",
      "position": "LDE",
@@ -1208,6 +1248,46 @@
      "reported": "2026-12-29T12:07Z",
      "weight": 0.25,
      "points": 0.13
+    },
+    {
+     "group": "dt",
+     "position": "NT",
+     "player": "Tim Settle",
+     "espnId": "3929956",
+     "status": "Questionable",
+     "reported": "2026-12-29T23:28Z",
+     "weight": 0.25,
+     "points": 0.08
+    },
+    {
+     "group": "lt",
+     "position": "LT",
+     "player": "Brandon Coleman",
+     "espnId": "4685030",
+     "status": "Questionable",
+     "reported": "2026-12-29T23:27Z",
+     "weight": 0.25,
+     "points": 0.15
+    },
+    {
+     "group": "c",
+     "position": "C",
+     "player": "Lucas Patrick",
+     "espnId": "2576736",
+     "status": "Questionable",
+     "reported": "2026-12-29T23:28Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
+    {
+     "group": "rg",
+     "position": "RG",
+     "player": "Sam Cosmi",
+     "espnId": "4262199",
+     "status": "Questionable",
+     "reported": "2026-12-29T23:27Z",
+     "weight": 0.25,
+     "points": 0.08
     }
    ],
    "notes": []
