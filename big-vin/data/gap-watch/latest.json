@@ -1,6 +1,6 @@
 {
  "schema": "gap-watch-v1",
- "generatedAt": "2026-12-30T17:10:42.219Z",
+ "generatedAt": "2026-12-30T23:49:46.977Z",
  "llm": "subq-savant-1.4",
  "thresholds": {
   "nba": 2.5,
@@ -14,16 +14,16 @@
  "sourcesStatus": {
   "espn_injuries_cbb": 0,
   "espn_injuries_cfb": 3,
-  "espn_injuries_nba": 110,
+  "espn_injuries_nba": 113,
   "espn_injuries_nfl": 800,
-  "espn_injuries_nhl": 91,
-  "espn_full_stories": 386,
-  "espn_team_news": 54,
-  "google_news_rss": 54,
-  "full_articles_read": 163,
-  "reddit_or_blog_headlines": 368
+  "espn_injuries_nhl": 110,
+  "espn_full_stories": 439,
+  "espn_team_news": 68,
+  "google_news_rss": 68,
+  "full_articles_read": 136,
+  "reddit_or_blog_headlines": 380
  },
- "costUsd": 0.10818,
+ "costUsd": 0.11766,
  "games": [
   {
    "sport": "cbb",
@@ -36,19 +36,26 @@
    "modelFairHomeSpread": 3.98,
    "marketHomeSpread": 11.5,
    "modelLeans": "Wofford Terriers",
-   "dossierChars": 318003,
-   "sourceCount": 64,
-   "checkedAt": "2026-12-30T17:11:46.233Z",
-   "dossierHash": "2231480696",
-   "promptTokens": 82451,
-   "completionTokens": 955,
-   "costUsd": 0.00872,
+   "dossierChars": 316213,
+   "sourceCount": 62,
+   "checkedAt": "2026-12-30T23:50:56.120Z",
+   "dossierHash": "1818794475",
+   "promptTokens": 81824,
+   "completionTokens": 2256,
+   "costUsd": 0.00931,
    "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No injury, lineup, coach, travel or weather news explains it; the market's Tennessee Tech lean matches season-long form (99.8 ppg, 12-3) already reflected in ratings, so this is likely model error or a genuine edge.",
-    "sources": [],
-    "confidence": 0.55
+    "classification": "explained",
+    "categories": [
+     "lineup_change"
+    ],
+    "reason": "Team source S54 says Wofford's Cutter Sisk (13.4 ppg, third scorer) has not played since Nov 28; the model's injury table lists nobody, so the market is pricing a Wofford absence the model misses.",
+    "sources": [
+     {
+      "url": "https://ttusports.com/news/2026/12/29/mens-basketball-golden-eagles-begin-two-game-road-swing-battle-wofford-on-wednesday",
+      "label": "Tennessee Tech: Golden Eagles Begin Two Game Road Swing - Battle Wofford on Wednesday - Tennessee Tech"
+     }
+    ],
+    "confidence": 0.5
    }
   },
   {
@@ -62,19 +69,71 @@
    "modelFairHomeSpread": -10.72,
    "marketHomeSpread": -17.5,
    "modelLeans": "BYU Cougars",
-   "dossierChars": 215024,
-   "sourceCount": 73,
-   "checkedAt": "2026-12-30T17:12:44.898Z",
-   "dossierHash": "574927184",
-   "promptTokens": 52936,
-   "completionTokens": 2738,
-   "costUsd": 0.00664,
+   "dossierChars": 149341,
+   "sourceCount": 76,
+   "checkedAt": "2026-12-30T23:51:27.027Z",
+   "dossierHash": "1049714981",
+   "promptTokens": 37492,
+   "completionTokens": 2757,
+   "costUsd": 0.00513,
    "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "No material Georgia-side news: no star ruled out (Kruah, Abrams, Jones are not headline starters), Dinkins' arrest is a speeding misdemeanor, not a suspension, and Williams is only returning. BYU's RT Mulitalo out and Georgia's Atlanta venue edge are small. 6.",
-    "sources": [],
-    "confidence": 0.5
+    "classification": "explained",
+    "categories": [
+     "travel_rest"
+    ],
+    "reason": "Dossier frames Atlanta as Georgia’s de facto home (S46/S7/S8), with BYU traveling ~2,000 miles (S6); the model treats it as neutral, while the market prices venue/travel toward Georgia.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/college-football/story/_/id/50873080/playoff-utah-byu-quarterfinals-coaching-ties",
+      "label": "ESPN story: The coaching ties run deep between rivals Utah and BYU"
+     },
+     {
+      "url": "https://www.espn.com/espn/betting/story/_/id/50848792/2026-college-football-playoff-quarterfinals-betting-lines",
+      "label": "ESPN story: Betting lines for the CFP quarterfinals: Georgia, Notre Dame overwhelming favorites"
+     },
+     {
+      "url": "https://www.espn.com/college-football/story/_/id/50902331/playoff-quarterfinal-megapreview",
+      "label": "ESPN story: CFP quarters' big spreads, Heisman finalists and more. Here's how they play out"
+     },
+     {
+      "url": "https://www.espn.com/college-football/story/_/id/50913185/peach-bowl-concession-specials-byu-georgia",
+      "label": "ESPN story: Peach Bowl concession specials will include CougarTails and milk"
+     }
+    ],
+    "confidence": 0.55
+   }
+  },
+  {
+   "sport": "nba",
+   "gameId": "401910221",
+   "away": "Washington Wizards",
+   "home": "Toronto Raptors",
+   "startTime": "2026-12-31T00:30:00.000Z",
+   "gap": -6.5,
+   "threshold": 2.5,
+   "modelFairHomeSpread": -2,
+   "marketHomeSpread": -8.5,
+   "modelLeans": "Washington Wizards",
+   "dossierChars": 162741,
+   "sourceCount": 94,
+   "checkedAt": "2026-12-30T23:52:06.999Z",
+   "dossierHash": "2776540025",
+   "promptTokens": 39568,
+   "completionTokens": 1294,
+   "costUsd": 0.00458,
+   "explanation": {
+    "classification": "explained",
+    "categories": [
+     "lineup_change"
+    ],
+    "reason": "S59: Washington traded away Anthony Davis; the model's table doesn't reflect losing its leading scorer. That makes the Wizards much weaker, matching the market's heavier Raptors favoritism. Quickley out would move the line the other way.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nba/story/_/id/50911348/nba-trade-grades-warriors-wizards-davis-green-porzingis",
+      "label": "ESPN story: NBA trade grades: Anthony Davis to Warriors, Draymond Green to Wizards"
+     }
+    ],
+    "confidence": 0.9
    }
   },
   {
@@ -88,64 +147,45 @@
    "modelFairHomeSpread": -4.7,
    "marketHomeSpread": 1.5,
    "modelLeans": "Navy Midshipmen",
-   "dossierChars": 12608,
-   "sourceCount": 43,
-   "checkedAt": "2026-12-30T17:13:18.596Z",
-   "dossierHash": "3678446305",
-   "promptTokens": 4402,
-   "completionTokens": 1111,
-   "costUsd": 0.00097,
+   "dossierChars": 16336,
+   "sourceCount": 54,
+   "checkedAt": "2026-12-30T23:52:29.980Z",
+   "dossierHash": "27595815",
+   "promptTokens": 5534,
+   "completionTokens": 626,
+   "costUsd": 0.00084,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "Dossier has no material basketball news (injury, suspension, lineup, coach, travel, weather) explaining why the market favors Lafayette; only generic previews and an irrelevant Navy football QB transfer item.",
+    "reason": "Injury tables empty; no lineup, coach, travel or weather news for this basketball game. Dossier items are football/other-sport, women's hoops, post-game recaps, or generic previews. Nothing explains the market favoring Lafayette while the model favors Navy.",
     "sources": [],
-    "confidence": 0.72
+    "confidence": 0.55
    }
   },
   {
-   "sport": "nba",
-   "gameId": "401910221",
-   "away": "Washington Wizards",
-   "home": "Toronto Raptors",
-   "startTime": "2026-12-31T00:30:00.000Z",
-   "gap": -5.86,
-   "threshold": 2.5,
-   "modelFairHomeSpread": -1.64,
-   "marketHomeSpread": -7.5,
-   "modelLeans": "Washington Wizards",
-   "dossierChars": 152406,
-   "sourceCount": 93,
-   "checkedAt": "2026-12-30T17:13:40.799Z",
-   "dossierHash": "1104241525",
-   "promptTokens": 37170,
-   "completionTokens": 760,
-   "costUsd": 0.0041,
+   "sport": "cbb",
+   "gameId": "401924727",
+   "away": "Cornell Big Red",
+   "home": "Gonzaga Bulldogs",
+   "startTime": "2027-01-01T01:00:00.000Z",
+   "gap": -5.82,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -26.68,
+   "marketHomeSpread": -32.5,
+   "modelLeans": "Cornell Big Red",
+   "dossierChars": 17595,
+   "sourceCount": 66,
+   "checkedAt": "2026-12-30T23:52:45.659Z",
+   "dossierHash": "2975789890",
+   "promptTokens": 5861,
+   "completionTokens": 528,
+   "costUsd": 0.00085,
    "explanation": {
-    "classification": "explained",
-    "categories": [
-     "lineup_change"
-    ],
-    "reason": "The Dec 29 blockbuster sent Anthony Davis (24.2 ppg, Washington's leading scorer) to Golden State; the model's table doesn't reflect losing him, a star-level lineup change that moves the line toward Toronto.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/nba/story/_/id/50911589/warriors-wizards-trade-questions-anthony-davis-draymond",
-      "label": "ESPN story: Anthony Davis traded from Wizards to Warriors: Answering the biggest questions"
-     },
-     {
-      "url": "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
-      "label": "ESPN story: Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards"
-     },
-     {
-      "url": "https://www.espn.com/nba/story/_/id/50423627/2026-27-nba-trade-grades-contracts-new-deals-rosters-teams",
-      "label": "ESPN story: 2026-27 NBA trade grades: Anthony Davis, Aaron Gordon and more"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYjRRSGNxcXRhOVJFVDVEcUMtMzcybHhyRzdiVUloZ2VVM1BsM2xpOXJXSl95LVNIM3BXckE3Z213TDZOS3gwNGdTS2Q5LTZWSVZPWDhUeDdqeHl1RGMzSGZ3bGJubDJvUWx4YlN6QzUtWWpISXZEV0ZWVDhaNk9tdXJBU2lpUmN5QXFSbXhxMmpvV3VN?oc=5",
-      "label": "Yahoo Sports: Wizards Announce Anthony Davis' Status for Raptors Game - Yahoo Sports"
-     }
-    ],
-    "confidence": 0.72
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No injury, suspension, lineup or coach news; both injury tables empty. Cornell's road slide and 24-0 hole at Washington are performance facts already reflected in ratings, not news the model is missing.",
+    "sources": [],
+    "confidence": 0.6
    }
   },
   {
@@ -159,24 +199,20 @@
    "modelFairHomeSpread": -8.2,
    "marketHomeSpread": -2.5,
    "modelLeans": "Purdue Boilermakers",
-   "dossierChars": 54663,
-   "sourceCount": 76,
-   "checkedAt": "2026-12-30T17:13:55.583Z",
-   "dossierHash": "146428156",
-   "promptTokens": 14909,
-   "completionTokens": 1922,
-   "costUsd": 0.00245,
+   "dossierChars": 54401,
+   "sourceCount": 75,
+   "checkedAt": "2026-12-30T23:52:59.635Z",
+   "dossierHash": "810719047",
+   "promptTokens": 14984,
+   "completionTokens": 687,
+   "costUsd": 0.00184,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Purdue guard Luke Ertel is nursing an ankle injury (injury report, status update the day before tip), and the model has no injury adjustment for this sport, so it can't shade the line down; the market can, moving it off Purdue toward USC.",
+    "reason": "Purdue guard Luke Ertel is dealing with an ankle injury (S27, S28) and isn't in the injury table; the model has no injury adjustment, so it likely overrates Purdue, matching the market sitting closer to USC.",
     "sources": [
-     {
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNOFFOY2gxTk10VjNJZnZlTmt1c0gxY3hmdnVURUNoS2x0MTNjU0EtX3JnTFYyeXpkMS03MUk1UWhfOFh6eGtZV1ZDZkotQjVGQWhyaEFmWG1VOU9VVmxhVEdZRmRyODQzeHozMThmREx5aERkQWJLLUpjaGZUdnhEanlwYlpLaXNFLVdTTTJkTmNlZnlLV0lsOEQzdUhHX0RCMm5MOURGUDk3eklEVnlXWW9IUEpBMTh3elE?oc=5",
-      "label": "Sports Illustrated: Purdue vs. No. 15 USC Initial Injury Report — What We Know - Sports Illustrated"
-     },
      {
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMEFQUG0yWXZlWUpvY0VweUdJZTRkbDVocGVJRVg0MVpPTlF6NUVqdEVieWdYYzY1aGlrZFczOVBiN1RmU0FoVm1ZWHNSXy1tYy1WaVpIdndVeFdaT3ZONjVwQmRXSjNsQzM2YUI5ZGRrVW9wRTYteGVGU2dHM3ZxTTZWaFFYNGM4NXJhU1FXQnRhalZKQjJLbnRqVHlBdHFrQ2REakltbHJzZWdndFVqM20zSUJyaTRGdlEzZg?oc=5",
       "label": "BVM Sports: GoldandBlack com video — Purdue's Luke Ertel discusses ankle injury, Big Ten play and more - BVM Sports"
@@ -186,7 +222,33 @@
       "label": "Sports Illustrated: Purdue Guard Luke Ertel Updates His Injury Status Ahead of USC Game - Sports Illustrated"
      }
     ],
-    "confidence": 0.55
+    "confidence": 0.5
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401905605",
+   "away": "Western Kentucky Hilltoppers",
+   "home": "Kennesaw State Owls",
+   "startTime": "2026-12-31T23:00:00.000Z",
+   "gap": 5.18,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -3.68,
+   "marketHomeSpread": 1.5,
+   "modelLeans": "Kennesaw State Owls",
+   "dossierChars": 14585,
+   "sourceCount": 51,
+   "checkedAt": "2026-12-30T23:53:15.089Z",
+   "dossierHash": "139696998",
+   "promptTokens": 4975,
+   "completionTokens": 476,
+   "costUsd": 0.00074,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No injury-table entries or material non-injury news (lineup, coach, travel, weather, suspension) in the dossier explains why the market sits 5.2 points away from the model.",
+    "sources": [],
+    "confidence": 0.72
    }
   },
   {
@@ -200,19 +262,45 @@
    "modelFairHomeSpread": -3.49,
    "marketHomeSpread": 1.5,
    "modelLeans": "Youngstown State Penguins",
-   "dossierChars": 15302,
-   "sourceCount": 57,
-   "checkedAt": "2026-12-30T17:14:23.622Z",
-   "dossierHash": "1497336432",
-   "promptTokens": 5166,
-   "completionTokens": 563,
-   "costUsd": 0.00078,
+   "dossierChars": 16037,
+   "sourceCount": 62,
+   "checkedAt": "2026-12-30T23:53:27.566Z",
+   "dossierHash": "2074236160",
+   "promptTokens": 5428,
+   "completionTokens": 471,
+   "costUsd": 0.00076,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "No injury, suspension, lineup, coach, travel, weather, or motivation news in the dossier materially explains why the market rates Youngstown State 5 points lower than the model. S1 actually notes YSU's home win streak and hot offense, which does not support th",
+    "reason": "Both injury tables are empty and the dossier contains only routine previews, home-streak notes and past results. No injury, suspension, lineup, coach, travel or weather item explains why the market sits 5 points closer to Northern Illinois.",
     "sources": [],
-    "confidence": 0.72
+    "confidence": 0.62
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401917390",
+   "away": "Cal State Bakersfield Roadrunners",
+   "home": "Utah Valley Wolverines",
+   "startTime": "2026-12-31T21:00:00.000Z",
+   "gap": 4.83,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -10.33,
+   "marketHomeSpread": -5.5,
+   "modelLeans": "Utah Valley Wolverines",
+   "dossierChars": 10607,
+   "sourceCount": 33,
+   "checkedAt": "2026-12-30T23:53:41.279Z",
+   "dossierHash": "2655049651",
+   "promptTokens": 3754,
+   "completionTokens": 306,
+   "costUsd": 0.00053,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No injury, suspension, lineup, coach, travel, weather or motivation news in the dossier explains why the market sits 4.8 points closer to CSU Bakersfield than the model; both teams list no injuries and the only relevant items are routine previews and past resu",
+    "sources": [],
+    "confidence": 0.55
    }
   },
   {
@@ -226,65 +314,21 @@
    "modelFairHomeSpread": 8.28,
    "marketHomeSpread": 3.5,
    "modelLeans": "St. John's Red Storm",
-   "dossierChars": 39241,
-   "sourceCount": 76,
-   "checkedAt": "2026-12-30T17:14:42.173Z",
-   "dossierHash": "1568497214",
-   "promptTokens": 11571,
-   "completionTokens": 802,
-   "costUsd": 0.00156,
+   "dossierChars": 31777,
+   "sourceCount": 71,
+   "checkedAt": "2026-12-30T23:53:56.650Z",
+   "dossierHash": "164064622",
+   "promptTokens": 10282,
+   "completionTokens": 1390,
+   "costUsd": 0.00172,
    "explanation": {
-    "classification": "explained",
-    "categories": [
-     "lineup_change"
-    ],
-    "reason": "S71 reports Providence's Derek Simpson won an appeal and is immediately eligible starting this game, a material reinforcement not in the model's injury table; this moves the line toward Providence.",
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "Dossier has no Providence injury, suspension, lineup, coach, travel, weather or motivation news. The only material item, Ian Jackson's return (S35), favors St. John's, so it cannot explain the market being lower on St. John's.",
     "sources": [
      {
-      "url": "https://www.rumbleinthegarden.com/st-johns-red-storm-mens-basketball/30234/game-thread-st-johns-mens-basketball-at-providence",
-      "label": "www.rumbleinthegarden.com (fan blog feed): Game thread: St. John’s men’s basketball at Providence"
-     }
-    ],
-    "confidence": 0.62
-   }
-  },
-  {
-   "sport": "cfb",
-   "gameId": "401874428",
-   "away": "Penn State Nittany Lions",
-   "home": "Kentucky Wildcats",
-   "startTime": "2026-12-30T20:00:00.000Z",
-   "gap": -4.71,
-   "threshold": 3.5,
-   "modelFairHomeSpread": 3.21,
-   "marketHomeSpread": -3,
-   "modelLeans": "Penn State Nittany Lions",
-   "dossierChars": 118326,
-   "sourceCount": 73,
-   "checkedAt": "2026-12-30T17:14:57.053Z",
-   "dossierHash": "3186239308",
-   "promptTokens": 30341,
-   "completionTokens": 2160,
-   "costUsd": 0.00411,
-   "explanation": {
-    "classification": "explained",
-    "categories": [
-     "lineup_change",
-     "key_injury"
-    ],
-    "reason": "Penn State opt-outs/injuries (TE Rappleyea out, LB Rojas and CB Collins out, makeshift OL, WR1 doubtful) are material, not in the model's injury table, and push toward Kentucky.",
-    "sources": [
-     {
-      "url": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
-      "label": "ESPN story: College football betting: One bet to make for every bowl game"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRWNrZlhUS0s1VUtfeW9WTzBOTGcyUkU4WTZWUXZHckk1czNqa0lwNVhCTG1WNXhNWXZETFY5Ulc5VTItZmx0T1N2UHREUG1fYjl1RzhWLU5oU0Y5SjZRNVVISUtaNk1tOHJfRWswMlhYU1I0MjU5a3pRajFSMVJSQVR3dl9CMU5kN0poMVM2aXNTTjVNNlp2NmoxYmcwUl9P?oc=5",
-      "label": "On3: Music City Bowl Injury Report: Penn State will have makeshift offensive line, WR1 Chase Sowell likely doubtful - On3"
-     },
-     {
-      "url": "https://www.aseaofblue.com/kentucky-wildcats-football/192804/get-to-know-matt-ponatoski-uk-starting-qb-penn-state-music-city-bowl",
-      "label": "www.aseaofblue.com (fan blog feed): Get to know Matt Ponatoski as he gets set to start at QB for Kentucky vs. Penn State in Music City Bowl"
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRWdqdHBFc3Iwd3p1VDhpRXVqTUtSLTFsdnlvRmVRVWJYSnJ4Q1AzZHpXdWlnSDE1MjdwWm9yd0E4TkJuaENvNGtsMmx4ejM1a01oZ25XZEZTUHUyZ3BLZ2lDNHAyMDd4WC1CQ3Jkc2p3R0otdGpZLXl3ZkRpLXJ6TTBFNEo5YjN4d3Y1X2ZXU0szMjROdW84OFlSRkw0UFhnLVE?oc=5",
+      "label": "Yahoo Sports: Ian Jackson set to return from bone bruise for St. John’s men’s basketball matchup at Providence - Yahoo Sports"
      }
     ],
     "confidence": 0.72
@@ -301,19 +345,19 @@
    "modelFairHomeSpread": 8.71,
    "marketHomeSpread": 4.5,
    "modelLeans": "Saint Louis Billikens",
-   "dossierChars": 12249,
-   "sourceCount": 43,
-   "checkedAt": "2026-12-30T17:15:30.219Z",
-   "dossierHash": "3327005124",
-   "promptTokens": 4338,
-   "completionTokens": 768,
-   "costUsd": 0.00079,
+   "dossierChars": 32685,
+   "sourceCount": 45,
+   "checkedAt": "2026-12-30T23:54:21.410Z",
+   "dossierHash": "848864182",
+   "promptTokens": 10239,
+   "completionTokens": 1551,
+   "costUsd": 0.00178,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "No injury, suspension, lineup, coach, travel/rest, weather or motivation item in the dossier explains the market being 4.2 pts lower on Fordham; news is routine previews plus win-streak/home-court notes that point the other way.",
+    "reason": "No injury, suspension, lineup or coach news; both injury tables empty. Only a rest edge (S31: Fordham rested 10 days vs SLU 3) and Fordham's 9-0 home mark, which ratings/rest should already cover. Likely model error or a genuine edge.",
     "sources": [],
-    "confidence": 0.62
+    "confidence": 0.6
    }
   },
   {
@@ -327,19 +371,19 @@
    "modelFairHomeSpread": -6.67,
    "marketHomeSpread": -2.5,
    "modelLeans": "Northern Kentucky Norse",
-   "dossierChars": 11012,
-   "sourceCount": 34,
-   "checkedAt": "2026-12-30T17:15:53.314Z",
-   "dossierHash": "3192523298",
-   "promptTokens": 3692,
-   "completionTokens": 571,
-   "costUsd": 0.00063,
+   "dossierChars": 17495,
+   "sourceCount": 37,
+   "checkedAt": "2026-12-30T23:54:42.675Z",
+   "dossierHash": "2527426865",
+   "promptTokens": 5360,
+   "completionTokens": 441,
+   "costUsd": 0.00076,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "No injury, suspension, lineup, coach, travel, weather or motivation news in the dossier; only generic previews and past results. Nothing explains why the market is 4.2 points lower on Northern Kentucky than the model.",
+    "reason": "No injury, suspension, lineup, coach, travel, weather or motivation news in the dossier; nothing indicates the model is missing material information. Likely a ratings disagreement or model error rather than a genuine edge.",
     "sources": [],
-    "confidence": 0.7
+    "confidence": 0.45
    }
   },
   {
@@ -353,20 +397,21 @@
    "modelFairHomeSpread": -4.44,
    "marketHomeSpread": -4.5,
    "modelLeans": "SMU Mustangs",
-   "dossierChars": 140422,
+   "dossierChars": 136733,
    "sourceCount": 77,
-   "checkedAt": "2026-12-30T17:16:11.781Z",
-   "dossierHash": "1454447530",
-   "promptTokens": 36273,
-   "completionTokens": 1815,
-   "costUsd": 0.00451,
+   "checkedAt": "2026-12-30T23:54:57.716Z",
+   "dossierHash": "3250699023",
+   "promptTokens": 35331,
+   "completionTokens": 1122,
+   "costUsd": 0.00407,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury",
-     "lineup_change"
+     "lineup_change",
+     "motivation"
     ],
-    "reason": "SMU has material late news the model lacks: QB Kevin Jennings is in doubt (S63), OT PJ Williams opted out (S67), and defensive departures add concerns (S72), all pushing the market toward UCLA.",
+    "reason": "SMU QB Kevin Jennings is in doubt and OT PJ Williams opted out (S66, S69), while UCLA has no opt-outs and is chasing a record 11th win (S2). That supports the market's UCLA side.",
     "sources": [
      {
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPV1VTU1A0UVVTNGFfX2FTaUlHb3pDX0IzU3FHUDktU3l4YThOMzJOWFg5a0VaRWVoTFZ0bnpieEtiQnVuTG4zbThncVBOd3FrbWxmRzI5VmZ0Vkw3SW9QSUFFWER5ejR0c2ZKeUVUTy1BYlFBZzRRQzZHTm5XQUFxMXpOdw?oc=5",
@@ -377,11 +422,79 @@
       "label": "Dallas News: SMU OT PJ Williams opting out of Sun Bowl to prep for 2027 NFL draft, report says - Dallas News"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMkxsR01kZDBtSG9mRWNaNi13MnpyZ0RfWlNiUkJsNlZPV2UwbnBnX1FYQnFVNWtIMkZnWk5NYXI3cmtfVV94MHl2RDZZdkl2YWIyZFlGMDhua2tSSWFfQ1ZTOVpDMDg1emhVYlZnVVVXQkpDNkNiMFNFUzBsUzdGRmNHQXJkc0gtYkZUcENacTY1R3VBRGp0SnZwalY?oc=5",
-      "label": "Yahoo Sports: Kevin Allen’s Departure Adds To SMU’s Growing Defensive Concerns - Yahoo Sports"
+      "url": "https://www.espn.com/espn/betting/story/_/id/50723578/college-football-bowl-game-odds-one-bet-make",
+      "label": "ESPN story: College football betting: One bet to make for every bowl game"
      }
     ],
-    "confidence": 0.65
+    "confidence": 0.7
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401905604",
+   "away": "Middle Tennessee Blue Raiders",
+   "home": "Jacksonville State Gamecocks",
+   "startTime": "2026-12-31T22:00:00.000Z",
+   "gap": 4.04,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -2.54,
+   "marketHomeSpread": 1.5,
+   "modelLeans": "Jacksonville State Gamecocks",
+   "dossierChars": 12373,
+   "sourceCount": 55,
+   "checkedAt": "2026-12-30T23:55:18.321Z",
+   "dossierHash": "564022189",
+   "promptTokens": 4222,
+   "completionTokens": 865,
+   "costUsd": 0.00083,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "Injury tables empty; S1 is only a generic preview. Other items are football/bowl/transfer or unrelated. No material roster, coach, travel or weather news explains the 4-pt gap, so unexplained (possible edge or model error).",
+    "sources": [
+     {
+      "url": "http://www.espn.com/ncb/preview?gameId=401905604",
+      "label": "ESPN story: Whitlock leads Middle Tennessee against Jacksonville State after 21-point outing"
+     }
+    ],
+    "confidence": 0.72
+   }
+  },
+  {
+   "sport": "nba",
+   "gameId": "401910223",
+   "away": "Philadelphia 76ers",
+   "home": "Phoenix Suns",
+   "startTime": "2026-12-31T02:00:00.000Z",
+   "gap": 3.93,
+   "threshold": 2.5,
+   "modelFairHomeSpread": -8.43,
+   "marketHomeSpread": -4.5,
+   "modelLeans": "Phoenix Suns",
+   "dossierChars": 123965,
+   "sourceCount": 87,
+   "checkedAt": "2026-12-30T23:55:43.510Z",
+   "dossierHash": "4181052680",
+   "promptTokens": 31130,
+   "completionTokens": 560,
+   "costUsd": 0.00337,
+   "explanation": {
+    "classification": "explained",
+    "categories": [
+     "lineup_change"
+    ],
+    "reason": "Jaylen Brown (19.9 ppg) is back off the injury report after hamstring management, a starter return not in the model's injury table; that boosts Philadelphia and pulls the line off Phoenix, matching the market's less-bullish spot.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nba/story/_/id/50922635/76ers-rule-lebron-embiid-wednesday-night-vs-suns",
+      "label": "ESPN story: 76ers rule out LeBron, Embiid vs. Suns; Brown no longer on injury report"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSnF0Q1dkTWFFQnNQblhyeVAxVFFlS1JZX3VPb2I4bE5kSmt6YXFMZjhjTk9LRDBwVjZGMUJoTE5tQUktZ0NLX3lNTXZaU0V5MmdacWRlb2djZzA5dzE4YTdMcGpLVkRxMnd0M0hBblNCcUxkUnNnV1pUOEdIZVd1SVdES3Z1d2o0eFlxTVVEN3kwVHFrc1FyZA?oc=5",
+      "label": "ESPN: 76ers rule out LeBron, Embiid vs. Suns; Brown no longer on injury report - ESPN"
+     }
+    ],
+    "confidence": 0.55
    }
   },
   {
@@ -395,47 +508,95 @@
    "modelFairHomeSpread": -1.42,
    "marketHomeSpread": 3,
    "modelLeans": "Nebraska Cornhuskers",
-   "dossierChars": 84114,
-   "sourceCount": 72,
-   "checkedAt": "2026-12-30T17:16:35.682Z",
-   "dossierHash": "1848492088",
-   "promptTokens": 21978,
-   "completionTokens": 1570,
-   "costUsd": 0.00298,
+   "dossierChars": 82909,
+   "sourceCount": 69,
+   "checkedAt": "2026-12-30T23:55:57.825Z",
+   "dossierHash": "1744263290",
+   "promptTokens": 21701,
+   "completionTokens": 1025,
+   "costUsd": 0.00266,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "lineup_change",
-     "other"
+     "lineup_change"
     ],
-    "reason": "Nebraska is hit by opt-outs, portal departures and a linebacker shakeup (S33,S35,S36,S37,S39) while Florida kept its bowl roster largely intact (S50), so the market's Florida lean reflects roster news the ratings-only model never sees; Florida's own loss of Ba",
+    "reason": "Nebraska has surprise players out and a linebacker shakeup amid portal departures (S38,S39,S36), while Florida has no opt-out drama (S53); with no injury adjustment the model misses this, pushing the market toward Florida.",
     "sources": [
-     {
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPc3hkdVUwaDZUdjRpNGptcXp1UHh4TVFDVFRQdW1xUkNpSEVBcmJmLW9lOVBIOE16YzdwTUhVblNlRGRxRWdoMWhMQ0JnTXJ1cTZOYWhoRFo0bnhsUjRkMzEzTHlQTzFhQnVTTFIwc2ZndWZDdUxFelREZFlxRDE1bTV6Zm5hcTlaeFVGU3pTTG51SzVTTjU5aU85SngtcWc5c2g5ZWhXcVVKTmo2b3c?oc=5",
-      "label": "Yahoo Sports: Nebraska Football Navigates Transfer Portal Departures Ahead of ReliaQuest Bowl - Yahoo Sports"
-     },
      {
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVVBkTXJhT2lDcUM2V2lfbTVYYmhJdllPOW4xQmhvRWVRWUx2N3NZNDhTbHlSYlE3M1dicTJQYXV6LXVHWllnaTNBcjFmcVJCY0hOY2lfa3FrcUlOLUprenQzUjlCZXFxSnoxQ1NDRTU0M1EtWlN2amZmWVhvcGRKNFptRnZMLWZLTjFpcnpibmQ0UjZLemJjaGU5NUF1cExKMWVETnFn?oc=5",
       "label": "Sports Illustrated: Surprise Nebraska Players Out vs. Florida - Sports Illustrated"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMVhMSFdkeXB2empvN1BpMmIyVmZvbHUwaUtyaXo4UDYtcmEzOHJibzBNQ1ZlM1Ffank3U3BYeGozTzVta3J2b3pfbC05MFk0RjBhV2NFajFNMmRrUElHYnFrTnZsRHZZaFE0ejRRTnpWYXBHTjk4ZDJQd3pKa2g5SlJhcVo0QkJZM1RsTjB4bWNsV0ZuZjJqNGEycHZEQ3J5SFdtbw?oc=5",
-      "label": "Yahoo Sports: Surprise Nebraska Players Out vs. Florida - Yahoo Sports"
      },
      {
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMGt2bjFROGZhVGMtWU5zVFRZQ3VNTHFjS1FfaTdlbjVHV2JPbDJMa3B6Y1IxclZ1a3F0QXNZVUo4QVpiN1BPYk1NOGUwdXh5MlgtUEZ1YWZ0dDRzSE5QeHNnQ3ZmUWEzb1pPMnRVN1dBMVZwSUlEaUwxLTJidHRuMkhSTGk3TGdGOUlfZHpWTTR4R0dRRktBc0dfck4taXRsakYzZ0dB?oc=5",
       "label": "Reddit: Nebraska's linebacker shakeup creates a prove-it ReliaQuest Bowl chance for 4 Huskers - Reddit"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOMWQwQXJoTDNHQ2p0STVMQ1NrM2lvUnJxNlVUME1EbjF4S3V4cjFyTzFYcEpiTFkxY0drT19oT3o1cHR3ZWZVSHJ2UmJ5Y1VDaUJ6WEs0U3YyMXNsWHEyWG90ZmZGSVlSQ1FFUy1ybXh5SnFkZ2hpMm9qcDFhMVl4clJ0Zk1pUmFtbVpQQ2dDVV9PWXJSQ21pbzY4VWo3LUxVdGc?oc=5",
-      "label": "Reddit: Vincent Shavers Jr. bowl prep absence leaves Nebraska ready for another painful portal loss - Reddit"
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPc3hkdVUwaDZUdjRpNGptcXp1UHh4TVFDVFRQdW1xUkNpSEVBcmJmLW9lOVBIOE16YzdwTUhVblNlRGRxRWdoMWhMQ0JnTXJ1cTZOYWhoRFo0bnhsUjRkMzEzTHlQTzFhQnVTTFIwc2ZndWZDdUxFelREZFlxRDE1bTV6Zm5hcTlaeFVGU3pTTG51SzVTTjU5aU85SngtcWc5c2g5ZWhXcVVKTmo2b3c?oc=5",
+      "label": "Yahoo Sports: Nebraska Football Navigates Transfer Portal Departures Ahead of ReliaQuest Bowl - Yahoo Sports"
      },
      {
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcGFvUl9BU0Q3TXdVTy1tVWgySlM1WXo4dlBDd3NHMnZZZWk0cG1pTWhMRlFabW1GMmZ4QklkLWJoWHRZVU1YUTBsTDJPYkF0OWdIMWFHTzJIN1k0MlhnQ3FvT096XzlpY0dOTk5MRE9MRDF3SkE1ems4VklYM1RlNkIzT1hMRnhmZ1g5Z2dPQ3BYOTBUeDlWaUJjM2hMeXlTQTZjY3FGYklHVm1NWFFmQTZtNWpPZFdDVHRxWGlBRXZjdTluMWc?oc=5",
       "label": "Hail Florida Hail: Florida not dealing with bowl opt-out drama like other programs shows a strong culture - Hail Florida Hail"
      }
     ],
+    "confidence": 0.5
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401911959",
+   "away": "Louisiana Ragin' Cajuns",
+   "home": "Georgia Southern Eagles",
+   "startTime": "2026-12-31T20:00:00.000Z",
+   "gap": 3.86,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -5.36,
+   "marketHomeSpread": -1.5,
+   "modelLeans": "Georgia Southern Eagles",
+   "dossierChars": 18887,
+   "sourceCount": 54,
+   "checkedAt": "2026-12-30T23:56:19.396Z",
+   "dossierHash": "3039222208",
+   "promptTokens": 5959,
+   "completionTokens": 330,
+   "costUsd": 0.00076,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No material team news on this game: no injuries, lineup or coach changes, travel or weather items. Dossier is mostly unrelated football/women's coverage and generic previews, so nothing shows info the model is missing.",
+    "sources": [],
     "confidence": 0.55
+   }
+  },
+  {
+   "sport": "cbb",
+   "gameId": "401913430",
+   "away": "Northern Arizona Lumberjacks",
+   "home": "Weber State Wildcats",
+   "startTime": "2026-12-31T21:00:00.000Z",
+   "gap": 3.77,
+   "threshold": 3.5,
+   "modelFairHomeSpread": -1.27,
+   "marketHomeSpread": 2.5,
+   "modelLeans": "Weber State Wildcats",
+   "dossierChars": 13073,
+   "sourceCount": 55,
+   "checkedAt": "2026-12-30T23:56:31.895Z",
+   "dossierHash": "2650740655",
+   "promptTokens": 4529,
+   "completionTokens": 945,
+   "costUsd": 0.0009,
+   "explanation": {
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No injury, suspension, lineup, coach, travel, weather or motivation news in the dossier explains the market being lower on Weber State; the AP preview only reports form and statistics.",
+    "sources": [
+     {
+      "url": "http://www.espn.com/ncb/preview?gameId=401913430",
+      "label": "ESPN story: Burgess and Weber State host Northern Arizona"
+     }
+    ],
+    "confidence": 0.72
    }
   },
   {
@@ -449,19 +610,19 @@
    "modelFairHomeSpread": 10.24,
    "marketHomeSpread": 6.5,
    "modelLeans": "Furman Paladins",
-   "dossierChars": 11470,
-   "sourceCount": 41,
-   "checkedAt": "2026-12-30T17:16:56.974Z",
-   "dossierHash": "878732873",
-   "promptTokens": 4315,
-   "completionTokens": 1018,
-   "costUsd": 0.00092,
+   "dossierChars": 11967,
+   "sourceCount": 45,
+   "checkedAt": "2026-12-30T23:56:50.609Z",
+   "dossierHash": "3413782322",
+   "promptTokens": 4507,
+   "completionTokens": 1814,
+   "costUsd": 0.00136,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "No material news in the dossier: both injury tables are empty, no suspension, lineup, coach, travel or weather item. Nothing plausibly moves the line 3.7 toward VMI; possible model error or genuine edge.",
+    "reason": "No injuries, suspensions, coach/lineup changes, or weather news appear in the dossier; both ESPN tables are empty. Only generic notes (VMI 8-1 at home) exist, so nothing specific explains the market sitting 3.7 pts closer to VMI.",
     "sources": [],
-    "confidence": 0.45
+    "confidence": 0.5
    }
   },
   {
@@ -475,30 +636,34 @@
    "modelFairHomeSpread": -0.19,
    "marketHomeSpread": 3,
    "modelLeans": "Wake Forest Demon Deacons",
-   "dossierChars": 186231,
-   "sourceCount": 72,
-   "checkedAt": "2026-12-30T17:17:19.902Z",
-   "dossierHash": "1866343735",
-   "promptTokens": 45520,
-   "completionTokens": 999,
-   "costUsd": 0.00505,
+   "dossierChars": 191417,
+   "sourceCount": 76,
+   "checkedAt": "2026-12-30T23:57:12.679Z",
+   "dossierHash": "2704743496",
+   "promptTokens": 47120,
+   "completionTokens": 859,
+   "costUsd": 0.00512,
    "explanation": {
     "classification": "explained",
     "categories": [
      "coach_change"
     ],
-    "reason": "Wake's HC Jake Dickert left for Michigan and OC Rob Ezell is expected to follow, a staff disruption that supports Texas being favored and works against the model's Wake lean. Texas injury news pushes the other way.",
+    "reason": "Market prices Wake's coaching upheaval: HC Jake Dickert left for Michigan and much of the staff followed, while the model has only ratings/rest. That moves the line toward Texas, matching the market.",
     "sources": [
+     {
+      "url": "https://www.espn.com/espn/betting/story/_/id/50848792/2026-college-football-playoff-quarterfinals-betting-lines",
+      "label": "ESPN story: Betting lines for the CFP quarterfinals: Georgia, Notre Dame overwhelming favorites"
+     },
      {
       "url": "https://www.espn.com/college-football/story/_/id/50901688/wake-forest-hires-florida-qb-coach-joe-craddock-oc",
       "label": "ESPN story: Wake Forest hires Florida QB coach Joe Craddock as offensive coordinator"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTGY3YVNMRGtJTlEtdGJsMGV1bWtnZ0RNZkhQTmlSRExsUE1HQjV5eWpxOHNRejhVX3FUWlNiM293RnZTdHV1RG1pSEhRdXhnZGlramIwWUhRaHZVamxhZ1BLVjc0TXlvVjVaX1FpV1loU3BVRElrdWlKOEIzMVg3aEx2NVZaUTVCSGZBd3ZWOVl3RFB6TjhTMFU1SmZSdi1WUnZieHF4anhlcWRvdm03VXR3?oc=5",
-      "label": "Austin American-Statesman: 'It can galvanize a team.' Jake Dickert's exit from Wake Forest worries Steve Sarkisian - Austin American-Statesman"
+      "url": "https://www.bloggersodear.com/wake-forest-football/25279/why-wake-forest-can-and-cant-beat-texas-in-the-rose-bowl",
+      "label": "www.bloggersodear.com (fan blog feed): Why Wake Forest can (and can’t) beat Texas in the Rose Bowl"
      }
     ],
-    "confidence": 0.62
+    "confidence": 0.84
    }
   },
   {
@@ -512,19 +677,19 @@
    "modelFairHomeSpread": -1.82,
    "marketHomeSpread": -5.5,
    "modelLeans": "Seton Hall Pirates",
-   "dossierChars": 15980,
+   "dossierChars": 17536,
    "sourceCount": 63,
-   "checkedAt": "2026-12-30T17:17:39.845Z",
-   "dossierHash": "229072491",
-   "promptTokens": 5729,
-   "completionTokens": 414,
-   "costUsd": 0.00078,
+   "checkedAt": "2026-12-30T23:57:32.105Z",
+   "dossierHash": "3629988222",
+   "promptTokens": 6150,
+   "completionTokens": 317,
+   "costUsd": 0.00075,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "Dossier has no specific, recent, material news (injury, suspension, lineup/coach change, travel/rest or weather) that would move the line toward DePaul. Only generic previews and home/road splits are present.",
+    "reason": "Both injury tables are empty and no suspension, lineup, coach, travel or weather news appears. DePaul's 7-1 home record (S2) is the only home-side fact and is not fresh information. Possible genuine edge or model error.",
     "sources": [],
-    "confidence": 0.7
+    "confidence": 0.6
    }
   },
   {
@@ -538,34 +703,38 @@
    "modelFairHomeSpread": 24.13,
    "marketHomeSpread": 20.5,
    "modelLeans": "Duke Blue Devils",
-   "dossierChars": 28242,
+   "dossierChars": 28295,
    "sourceCount": 73,
-   "checkedAt": "2026-12-30T17:17:53.781Z",
-   "dossierHash": "2434880845",
-   "promptTokens": 8150,
-   "completionTokens": 753,
-   "costUsd": 0.00117,
+   "checkedAt": "2026-12-30T23:57:45.980Z",
+   "dossierHash": "207070059",
+   "promptTokens": 8156,
+   "completionTokens": 837,
+   "costUsd": 0.00121,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Duke big man Patrick Ngongba II (13.7 ppg, 61.5% FG per S2) is out vs Georgia Tech (S10, S49, S53). The model has no injury adjustment, so the market has already priced Duke down ~3.6 pts.",
+    "reason": "Duke big Patrick Ngongba II is out (S56/S52/S16); he averages 13.7 ppg (S2), so the market prices Duke lower than a model with no injury adjustment.",
     "sources": [
      {
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV2plZ1lmcXJmRFAwTllFUXNiWE9Ha1BkclR4OEdENGdKa0FZLVlMejRTZFg3alJoOExxalRvaHRHMU5MRlRvc1FVNElkQWtnTkFsWW1zYVBrQ2F0Rk5jT252MXR3Tjg4LVBoVnNxQWluc2FRYUdBZTcybm5OakNsN200ZnRCbXV2eHE1ZlBEMy1rdGFUaGN4LThPcVZ1OEVSTEx5Mk1B?oc=5",
-      "label": "Reddit: Patrick Ngongba II out for Duke basketball vs Georgia Tech - Reddit"
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOUZPOFFGWlNuQVZCM21MVXI2SFVzeHB5bXQzZXprbDRYVzhjSkU0RTRhNjIzbmVEbVdiM3RuR0tBd1ZMc2FKbHR2WHkyX2lOT2dKckpsb01sQlNNVTc5dk5XU2ZCMEhNdlVVODJvTE9ZWmZVX0FvVHNjZGZWejFTVUdTRmNjODVLU1dYVExTNGowU3R2bjI3Q3NyTjE1SFRxQWFNbg?oc=5",
+      "label": "Sports Illustrated: Major Injury Update Revealed for Duke's Patrick Ngongba Before ACC Opener - Sports Illustrated"
      },
      {
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSnRINk9nbGNlOG9mZVE5dGE3VVVVb1UzZV92SkVJclE3UVhNY3RabTM0WkNQQUJvdDZTbC1RamZJSzBMVmo0MFpYR0doS0U4V0pNckRNdVA3dmMzYXREbmpUbEVweDlnU3FnVFBwWFBWSzUybUdyUjNSQ1pkdmlKdnJjZEx2TFoxWl9vWS11NGo5VkM1NTJjeGRsV0J0aElyMldONDF5VzB4T1ZPbS1hc2U1aTdfcDA?oc=5",
       "label": "Ball Durham: Duke Blue Devils news: Patrick Ngongba remains out, football loses bowl, women's basketball wins - Ball Durham"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOUZPOFFGWlNuQVZCM21MVXI2SFVzeHB5bXQzZXprbDRYVzhjSkU0RTRhNjIzbmVEbVdiM3RuR0tBd1ZMc2FKbHR2WHkyX2lOT2dKckpsb01sQlNNVTc5dk5XU2ZCMEhNdlVVODJvTE9ZWmZVX0FvVHNjZGZWejFTVUdTRmNjODVLU1dYVExTNGowU3R2bjI3Q3NyTjE1SFRxQWFNbg?oc=5",
-      "label": "Sports Illustrated: Major Injury Update Revealed for Duke's Patrick Ngongba Before ACC Opener - Sports Illustrated"
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV2plZ1lmcXJmRFAwTllFUXNiWE9Ha1BkclR4OEdENGdKa0FZLVlMejRTZFg3alJoOExxalRvaHRHMU5MRlRvc1FVNElkQWtnTkFsWW1zYVBrQ2F0Rk5jT252MXR3Tjg4LVBoVnNxQWluc2FRYUdBZTcybm5OakNsN200ZnRCbXV2eHE1ZlBEMy1rdGFUaGN4LThPcVZ1OEVSTEx5Mk1B?oc=5",
+      "label": "Reddit: Patrick Ngongba II out for Duke basketball vs Georgia Tech - Reddit"
+     },
+     {
+      "url": "http://www.espn.com/ncb/preview?gameId=401918098",
+      "label": "ESPN story: No. 6 Duke visits Craft and Georgia Tech"
      }
     ],
-    "confidence": 0.72
+    "confidence": 0.88
    }
   },
   {
@@ -574,35 +743,85 @@
    "away": "Baltimore Ravens",
    "home": "Cincinnati Bengals",
    "startTime": "2027-01-01T01:15:00.000Z",
-   "gap": -2.61,
+   "gap": -3.15,
    "threshold": 2,
-   "modelFairHomeSpread": -7.89,
+   "modelFairHomeSpread": -8.35,
    "marketHomeSpread": -7,
    "modelLeans": "Baltimore Ravens",
-   "dossierChars": 226964,
-   "sourceCount": 137,
-   "checkedAt": "2026-12-30T17:18:09.224Z",
-   "dossierHash": "206579132",
-   "promptTokens": 56952,
-   "completionTokens": 1591,
-   "costUsd": 0.00647,
+   "dossierChars": 173492,
+   "sourceCount": 128,
+   "checkedAt": "2026-12-30T23:58:02.718Z",
+   "dossierHash": "3973702014",
+   "promptTokens": 43106,
+   "completionTokens": 438,
+   "costUsd": 0.00453,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Lamar Jackson is on IR and out for the season (S92, S101), a major Ravens loss not in the model injury table; that plausibly moves the line toward Cincinnati, where the market sits.",
+    "reason": "Model's table omits Baltimore's Kyle Hamilton (groin, out) and Jaylinn Hawkins (IR), plus CB Chidobe Awuzie out; with Bengals RB Chase Brown returning, the market is more on Cincinnati than the model.",
     "sources": [
      {
-      "url": "https://www.espn.com/nfl/player/_/id/3916387/lamar-jackson",
-      "label": "Lamar Jackson injury note"
+      "url": "https://www.espn.com/nfl/player/_/id/4575517/kyle-hamilton",
+      "label": "Kyle Hamilton injury note"
      },
      {
-      "url": "https://www.espn.com/soccer/story/_/id/50905118/baltimore-ravens-derrick-henry-worst-season-9-years",
-      "label": "ESPN story: Ravens' Henry, 32, 'not tripping' over age amid worst season in 9 years"
+      "url": "https://www.espn.com/nfl/player/_/id/3858276/jaylinn-hawkins",
+      "label": "Jaylinn Hawkins injury note"
+     },
+     {
+      "url": "https://www.espn.com/nfl/player/_/id/3052101/chidobe-awuzie",
+      "label": "Chidobe Awuzie injury note"
+     },
+     {
+      "url": "https://www.espn.com/nfl/story/_/id/50922126/bengals-rb-chase-brown-set-return-vs-ravens",
+      "label": "ESPN story: Bengals RB Chase Brown set to return for potential AFC North clincher vs. Ravens"
      }
     ],
-    "confidence": 0.82
+    "confidence": 0.6
+   }
+  },
+  {
+   "sport": "nba",
+   "gameId": "401910225",
+   "away": "Houston Rockets",
+   "home": "Golden State Warriors",
+   "startTime": "2026-12-31T03:00:00.000Z",
+   "gap": -2.91,
+   "threshold": 2.5,
+   "modelFairHomeSpread": 7.41,
+   "marketHomeSpread": 4.5,
+   "modelLeans": "Houston Rockets",
+   "dossierChars": 144383,
+   "sourceCount": 93,
+   "checkedAt": "2026-12-30T23:58:22.365Z",
+   "dossierHash": "1237491172",
+   "promptTokens": 35564,
+   "completionTokens": 955,
+   "costUsd": 0.00401,
+   "explanation": {
+    "classification": "explained",
+    "categories": [
+     "key_injury",
+     "lineup_change"
+    ],
+    "reason": "Model's injury table omits Houston's Kevin Durant (rest) and Fred VanVleet (knee) both being ruled out. These are a star and a starter, weakening Houston and pushing the line toward Golden State, matching where the market sits. Sengun is also questionable.",
+    "sources": [
+     {
+      "url": "https://www.espn.com/nba/player/_/id/2991230/fred-vanvleet",
+      "label": "Fred VanVleet injury note"
+     },
+     {
+      "url": "https://www.espn.com/nba/player/_/id/3202/kevin-durant",
+      "label": "Kevin Durant injury note"
+     },
+     {
+      "url": "https://www.espn.com/nba/story/_/id/50923142/rockets-durant-vanvleet-sit-wednesday-vs-warriors",
+      "label": "ESPN story: Rockets' Kevin Durant, Fred VanVleet to sit out Wednesday against Warriors"
+     }
+    ],
+    "confidence": 0.7
    }
   },
   {
@@ -616,27 +835,31 @@
    "modelFairHomeSpread": -0.05,
    "marketHomeSpread": -1.5,
    "modelLeans": "Buffalo Sabres",
-   "dossierChars": 178321,
-   "sourceCount": 94,
-   "checkedAt": "2026-12-30T17:18:33.393Z",
-   "dossierHash": "2682230644",
-   "promptTokens": 46166,
-   "completionTokens": 2367,
-   "costUsd": 0.00578,
+   "dossierChars": 197669,
+   "sourceCount": 98,
+   "checkedAt": "2026-12-30T23:58:41.055Z",
+   "dossierHash": "3500842034",
+   "promptTokens": 50766,
+   "completionTokens": 575,
+   "costUsd": 0.00534,
    "explanation": {
     "classification": "explained",
     "categories": [
-     "lineup_change"
+     "key_injury"
     ],
-    "reason": "S44: Markstrom is slated to start Wednesday; he is 10-1-1 in his last 12 starts (S9). The model has no goalie/lineup adjustment, so this favors Florida.",
+    "reason": "Sabres are without top-six center Josh Norris (IR, out at least a month) and Jack Quinn, plus Samuelsson/Ostlund. The model has no injury adjustment, so these absences favor the home Panthers.",
     "sources": [
      {
-      "url": "https://floridahockeynow.com/florida-panthers-need-best-akira-schmid-schedule-ramps-up/",
-      "label": "floridahockeynow.com (fan blog feed): Florida Panthers Got the Best of Akira Schmid Monday. They’ll Need More of It"
+      "url": "https://www.espn.com/nhl/player/_/id/4233627",
+      "label": "Josh Norris injury note"
      },
      {
-      "url": "http://www.espn.com/nhl/recap?gameId=401892994",
-      "label": "ESPN story: Panthers roll past Lightning 4-1 in another penalty-laden matchup between state rivals"
+      "url": "https://www.espn.com/nhl/player/_/id/4697389",
+      "label": "Jack Quinn injury note"
+     },
+     {
+      "url": "https://www.espn.com/nhl/story/_/id/50906592/sabres-forward-josh-norris-miss-least-month-due-injury-coach-lindy-ruff-says",
+      "label": "ESPN story: Sabres' Josh Norris out at least a month with lower-body injury"
      }
     ],
     "confidence": 0.62
@@ -653,34 +876,34 @@
    "modelFairHomeSpread": -0.13,
    "marketHomeSpread": -1.5,
    "modelLeans": "Montreal Canadiens",
-   "dossierChars": 131330,
-   "sourceCount": 96,
-   "checkedAt": "2026-12-30T17:19:03.269Z",
-   "dossierHash": "2059760509",
-   "promptTokens": 34412,
-   "completionTokens": 1425,
-   "costUsd": 0.00415,
+   "dossierChars": 136434,
+   "sourceCount": 93,
+   "checkedAt": "2026-12-30T23:58:59.180Z",
+   "dossierHash": "4165439135",
+   "promptTokens": 35662,
+   "completionTokens": 2905,
+   "costUsd": 0.005,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Market likely prices Montreal's forward losses: Larkin and Slafkovsky out 4-6 weeks (S62) and Demidov out at least 4 weeks after ankle surgery (S68/S79); the model has no injury adjustment.",
+    "reason": "Market prices Montreal's key absences (Larkin, Slafkovsky, Demidov surgery, Guhle); model has no injury adjustment, so it under-rates Tampa. Tampa's Kucherov/injury news moves the other way and is ignored.",
     "sources": [
-     {
-      "url": "https://www.espn.com/nhl/story/_/id/50893340/canadiens-dylan-larkin-juraj-slafkovsky-indefinite",
-      "label": "ESPN story: Canadiens' Dylan Larkin, Juraj Slafkovsky out 4-6 weeks with lower-body injuries"
-     },
      {
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOR1hRN1pwZmlVdXR3WW01alNxZGMzWjZUQTVnQzhwZjl5Q01aVlNSRkEwMXlEazRtamtqNVlZZzdnN1NiVmFnb19yRVhyd0dGbElOdm5MWFFld2JmU0FIZnBaWmhWVWVZeFBYRnNYd3JmQm5acmhoakJyYXYzYmlhaQ?oc=5",
       "label": "NHL.com: Demidov has ankle surgery, out at least four weeks for Canadiens - NHL.com"
      },
      {
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdXpoQXp5TkxCM2ZaUElXTmN3UGtvREY4NHplbFM4VFRpdHQ5bW9obDZVaXNMbDV1anJXVE9ia3pHVWRZb3VNWm5TcFdlWUhsRFhCWXUwcml1Ujl3b0RJZXZjRzQ5Uy0wRjRiZkJfZjhxSUpNdXVXdVpSNjRnWXhnR3NzNGU2SEt5dV9fOXdXVDRFNmhTeGs1Rg?oc=5",
-      "label": "The New York Times: Canadiens’ Ivan Demidov out at least 4 more weeks after procedure on injured ankle - The New York Times"
+      "url": "https://www.espn.com/nhl/story/_/id/50893340/canadiens-dylan-larkin-juraj-slafkovsky-indefinite",
+      "label": "ESPN story: Canadiens' Dylan Larkin, Juraj Slafkovsky out 4-6 weeks with lower-body injuries"
+     },
+     {
+      "url": "http://www.espn.com/nhl/preview?gameId=401893037",
+      "label": "ESPN story: Lightning play the Canadiens after Mercuri's 2-goal game"
      }
     ],
-    "confidence": 0.72
+    "confidence": 0.62
    }
   },
   {
@@ -694,42 +917,26 @@
    "modelFairHomeSpread": 0.17,
    "marketHomeSpread": 1.5,
    "modelLeans": "New York Islanders",
-   "dossierChars": 164034,
-   "sourceCount": 89,
-   "checkedAt": "2026-12-30T17:19:21.877Z",
-   "dossierHash": "3346168293",
-   "promptTokens": 42418,
-   "completionTokens": 1458,
-   "costUsd": 0.00495,
+   "dossierChars": 182869,
+   "sourceCount": 92,
+   "checkedAt": "2026-12-30T23:59:22.753Z",
+   "dossierHash": "4117123361",
+   "promptTokens": 47527,
+   "completionTokens": 2162,
+   "costUsd": 0.00581,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury"
     ],
-    "reason": "Islanders are missing Horvat, Duclair, Palmieri, Chaffee and Romanov, with Sorokin day-to-day; these material absences push the market toward Washington, opposite the model's Isles lean.",
+    "reason": "Model has no injury adjustment; AP pregame lists Isles missing Horvat, Palmieri, Duclair, Romanov, Chaffee and Sorokin day-to-day, while Caps are healthier, so the market can favor Washington.",
     "sources": [
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/3042002",
-      "label": "Bo Horvat injury note"
-     },
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/4419646",
-      "label": "Mitchell Chaffee injury note"
-     },
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/3042086",
-      "label": "Anthony Duclair injury note"
-     },
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/5517",
-      "label": "Kyle Palmieri injury note"
-     },
      {
       "url": "http://www.espn.com/nhl/preview?gameId=401893030",
       "label": "ESPN story: Capitals take win streak into game against the Islanders"
      }
     ],
-    "confidence": 0.78
+    "confidence": 0.72
    }
   },
   {
@@ -743,19 +950,19 @@
    "modelFairHomeSpread": -0.25,
    "marketHomeSpread": -1.5,
    "modelLeans": "St. Louis Blues",
-   "dossierChars": 180656,
+   "dossierChars": 174541,
    "sourceCount": 90,
-   "checkedAt": "2026-12-30T17:19:43.292Z",
-   "dossierHash": "949694420",
-   "promptTokens": 47257,
-   "completionTokens": 851,
-   "costUsd": 0.00515,
+   "checkedAt": "2026-12-30T23:59:47.152Z",
+   "dossierHash": "3618418862",
+   "promptTokens": 45785,
+   "completionTokens": 1861,
+   "costUsd": 0.00549,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "No dossier item explains the market's Vegas lean. The notable Vegas injuries (Andersson, Olofsson, Howden) would favor St. Louis, not Vegas, and no material St. Louis loss or lineup change is shown.",
+    "reason": "No Vegas-favoring news in the dossier: Andersson/Olofsson day-to-day and Howden on IR actually lean St. Louis, rest is equal, and nothing else explains the market's -1.5 beyond team strength and home ice, which the model already prices.",
     "sources": [],
-    "confidence": 0.72
+    "confidence": 0.45
    }
   },
   {
@@ -769,19 +976,32 @@
    "modelFairHomeSpread": 0.34,
    "marketHomeSpread": 1.5,
    "modelLeans": "Columbus Blue Jackets",
-   "dossierChars": 155348,
-   "sourceCount": 87,
-   "checkedAt": "2026-12-30T17:19:58.706Z",
-   "dossierHash": "2577633856",
-   "promptTokens": 40133,
-   "completionTokens": 3688,
-   "costUsd": 0.00583,
+   "dossierChars": 127072,
+   "sourceCount": 82,
+   "checkedAt": "2026-12-31T00:00:06.349Z",
+   "dossierHash": "1044399193",
+   "promptTokens": 32923,
+   "completionTokens": 2814,
+   "costUsd": 0.00468,
    "explanation": {
     "classification": "unexplained",
     "categories": [],
-    "reason": "No dossier news explains a market lean toward Washington. The concrete items -- Capitals on a back-to-back with Lindgren starting in Columbus (S87), Fantilli returning for Columbus (S23) -- favor Columbus, not the market.",
-    "sources": [],
-    "confidence": 0.68
+    "reason": "No material news favors Washington: Columbus gets Fantilli back (S27) and Olivier nears return (S15), and rest favors Columbus (WSH played Wed). Market lean looks like Washington's record/hot streak, not dossier news.",
+    "sources": [
+     {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUHFCTU5LdmRhWmFMLWptVW1UQmRycXR6aVc4U0pBelhOWnp4bGpBUjlSd1hnNEs2clktbDhXQWlJMS1RZmgwV2pPaHRSN3hLajR0VzNfTFNwdVlLNzRLamd2V080SmRUMnVHSjZCTFkzZXZwcHBpYnJDSk5CcmRfdUZDQ1ZCTzMwX2U1bW5LWkoxT3owOHdycmp1ZERTeENiMUVfTEJnVFdtUQ?oc=5",
+      "label": "Inside The Rink: Adam Fantilli Returns To The Columbus Blue Jackets Lineup, Mathieu Olivier Close - Inside The Rink"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVzlnSUVoaGZBcHczQUxwQlBBZmF1NllUM1dJTjZxSXRuVTNjbkJWX01NZ3pFcktLOVN1cEN4TG92TTZrZmROZGY2WWpXQkFVeWQ4eFNTczFORDFyNElzTGx4cm02YWxRWTFLX0lKUGNMVkRmSXp5S0pFSFFGMWhKY00waWQxaTR2ZFhxdG54cncybDF5?oc=5",
+      "label": "Yahoo Sports: Mathieu Olivier A Full Participant At Blue Jackets Practice; Couple More Steps Before Returning - Yahoo Sports"
+     },
+     {
+      "url": "http://www.espn.com/nhl/recap?gameId=401893030",
+      "label": "ESPN story: Dubois scores twice and Capitals rally to beat Islanders 4-2, their fourth straight win"
+     }
+    ],
+    "confidence": 0.5
    }
   },
   {
@@ -795,43 +1015,39 @@
    "modelFairHomeSpread": 0.4,
    "marketHomeSpread": 1.5,
    "modelLeans": "Boston Bruins",
-   "dossierChars": 208536,
-   "sourceCount": 93,
-   "checkedAt": "2026-12-30T17:20:32.010Z",
-   "dossierHash": "4179763097",
-   "promptTokens": 55129,
-   "completionTokens": 2012,
-   "costUsd": 0.00652,
+   "dossierChars": 226252,
+   "sourceCount": 97,
+   "checkedAt": "2026-12-31T00:00:35.219Z",
+   "dossierHash": "2486302379",
+   "promptTokens": 59633,
+   "completionTokens": 2851,
+   "costUsd": 0.00737,
    "explanation": {
     "classification": "explained",
     "categories": [
      "key_injury",
      "lineup_change"
     ],
-    "reason": "Boston is missing four regulars (Elias/Hampus Lindholm, Zadorov, Borgen) and Swayman is out after a cardiac issue; the ratings-only model likely misses those downgrades, so the market sits lower on Boston.",
+    "reason": "Swayman's cardiac scare and DiPietro starting are not in the injury table; goalie uncertainty can justify the market leaning Edmonton more than a ratings-only model.",
     "sources": [
      {
-      "url": "https://www.espn.com/nhl/player/_/id/3941946",
-      "label": "Will Borgen injury note"
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQMlRxdTdDN00zblZ6VnU4WnJCNFBydjI1ZGx0dnpMTXRxTENTMFRjNXFnc0U3M2pyZFVZNmQyd0JDU3d5aExqclFJTllveWdUSDBBeWZTSVJ6LWllWjh6MFJVZDEweGQ2ZFphbXNTMEROZFhNTHg5Q2lwNWNlZl9hVjgzWnlyWVNEcGNsa01tS3pqbjVQV3ladmlQd3RMVGU2b0d0XzV6TmdaZ2tvZlRjaWtIamNoX1VieS1xSFpiMVdkRUJscGo2VlNaWTUzYm4tXzBfLXF1bF9jelU?oc=5",
+      "label": "Facebook: Boston 25 News. . \"I've experienced stuff I've never experienced before, cardiac-wise.\" Bruins goalie Jeremy Swayman returned to practice Tuesday after dealing with a cardiac issue Saturday morning. He missed the last two games. Michael DiPietro is scheduled to start when the Bruins host the Oilers Wednesday night. #NHL #Bruins #Swayman #Oilers #Boston - Facebook"
      },
      {
-      "url": "https://www.espn.com/nhl/player/_/id/2968818",
-      "label": "Hampus Lindholm injury note"
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPME5WRGR3VlFGVmpqNzR5OEFhRURicHVfRl9yMmQtei1NMnhrWjhSbndaVWhQZ2VralF5N0puS1Iyd3Q1d2hfTTRrREJramt5SW5pRERQaV85d3dzRUVJQ3VDYVRJRENrc05MOEpfZkZvb1JIdlcwNFgxcE5hZ05kZ0NGUVpORG82NWpKaUxwbG1IUQ?oc=5",
+      "label": "NHL.com: Swayman back at Bruins practice following heart scare - NHL.com"
      },
      {
-      "url": "https://www.espn.com/nhl/player/_/id/3042021",
-      "label": "Nikita Zadorov injury note"
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOTZ3UUplYW9MR00wMXFQeGZRM3VmQWNjU0FSdlpsY21aSDZxSjFNY0VzWmMyRkFkM2NleTREdEdvVUVMT1daU0p4aERDVHEwY0FpbnJLOXFFOTdMY1ctUGZtRFZtVm5lRlFvSGtsMWZIMzhjbGE4ZnRsQllCdjR5MWNCU1g2c2MwMEJZOVRqUzY4aXp3dFBaUlNpcTZQV1Q3UjB3bk5jLXFjUW5o?oc=5",
+      "label": "Boston Hockey Now: Bruins Practice: Swayman Reveals Cardiac Issue; Injury Updates - Boston Hockey Now"
      },
      {
-      "url": "https://www.espn.com/nhl/player/_/id/3041994",
-      "label": "Elias Lindholm injury note"
-     },
-     {
-      "url": "https://bostonhockeynow.com/2026-12-29-bruins-practice-jeremy-swayman-cardiac-issue-injury-updates-lindholm/",
-      "label": "bostonhockeynow.com (fan blog feed): Bruins Practice: Swayman Reveals Cardiac Issue; Injury Updates"
+      "url": "https://bostonhockeynow.com/2026-12-30-bruins-game-40-notes-lines-watch-oilers/",
+      "label": "bostonhockeynow.com (fan blog feed): Bruins Game 40: Notes, Lines, and How to Watch vs. Oilers (UPDATED)"
      }
     ],
-    "confidence": 0.65
+    "confidence": 0.62
    }
   },
   {
@@ -845,32 +1061,31 @@
    "modelFairHomeSpread": -0.45,
    "marketHomeSpread": -1.5,
    "modelLeans": "Toronto Maple Leafs",
-   "dossierChars": 138414,
-   "sourceCount": 83,
-   "checkedAt": "2026-12-30T17:20:59.446Z",
-   "dossierHash": "2100981629",
-   "promptTokens": 36045,
-   "completionTokens": 4740,
-   "costUsd": 0.00595,
+   "dossierChars": 164121,
+   "sourceCount": 89,
+   "checkedAt": "2026-12-31T00:01:04.792Z",
+   "dossierHash": "3252855675",
+   "promptTokens": 42705,
+   "completionTokens": 1062,
+   "costUsd": 0.0048,
    "explanation": {
-    "classification": "unexplained",
-    "categories": [],
-    "reason": "Fresh news cuts against the market: LA lost Anderson and Kuemper to IR, and Toronto hired Gallant. Nothing in the dossier pushes toward the Kings' -1.5, so the market's extra lean is unexplained (possible model error or edge).",
+    "classification": "explained",
+    "categories": [
+     "travel_rest",
+     "other"
+    ],
+    "reason": "Toronto is on the second half of a back-to-back after playing in Anaheim (S53), and S45 projects Bobrovsky to start despite an .871 SV% over his last 13 starts while noting LA's red-hot top line and power-play edge.",
     "sources": [
      {
-      "url": "https://www.espn.com/nhl/player/_/id/4588178",
-      "label": "Mikey Anderson injury note"
+      "url": "https://www.dailyfaceoff.com/news/the-nhl-matchup-report-dfs-player-prop-analysis-december-30",
+      "label": "www.dailyfaceoff.com (fan blog feed): The NHL Matchup Report: DFS & Player Prop Analysis (December 30)"
      },
      {
-      "url": "https://www.espn.com/nhl/player/_/id/2610321",
-      "label": "Darcy Kuemper injury note"
-     },
-     {
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMDNrRm1hemozVHFpekRzQi1naWJWT0dybzhjUW56aUlTVGtLTWNGQjNHRDhVTVpUMGZsdFozNHZFOHdSZU5JUzkwZHU5S0dLZTBOVEFkSEpCdWk0THZRTzRLM0NOcjZVaTZ2c0ZDYk1aTmRvM1h4VXFCVVRwblo2NXNUZkJOOWw4NUFBc1ltb2Q3aWh0TnRndWFXVQ?oc=5",
-      "label": "ESPN: Toronto Maple Leafs fire Jim Hiller, name Gerard Gallant interim coach - ESPN"
+      "url": "http://www.espn.com/nhl/recap?gameId=401893029",
+      "label": "ESPN story: Easton Cowan scores twice as Maple Leafs beat Ducks 5-2 in Gerard Gallant's debut as coach"
      }
     ],
-    "confidence": 0.45
+    "confidence": 0.72
    }
   },
   {
@@ -884,34 +1099,19 @@
    "modelFairHomeSpread": -0.68,
    "marketHomeSpread": -1.5,
    "modelLeans": "Pittsburgh Penguins",
-   "dossierChars": 182864,
-   "sourceCount": 93,
-   "checkedAt": "2026-12-30T17:21:34.700Z",
-   "dossierHash": "2178647601",
-   "promptTokens": 47219,
-   "completionTokens": 3429,
-   "costUsd": 0.00641,
+   "dossierChars": 164742,
+   "sourceCount": 79,
+   "checkedAt": "2026-12-31T00:01:19.792Z",
+   "dossierHash": "821351107",
+   "promptTokens": 42295,
+   "completionTokens": 8000,
+   "costUsd": 0.00823,
    "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Model lacks an injury adjustment, but Pittsburgh is missing Rakell (top-6), Lizotte, Girard, Chinakhov, van Riemsdyk (S4,S47,S52). Market discounts the depleted Penguins lineup, sitting further toward Ottawa than the model.",
-    "sources": [
-     {
-      "url": "http://www.espn.com/nhl/preview?gameId=401893035",
-      "label": "ESPN story: Penguins visit the Senators after Crosby's 2-goal game"
-     },
-     {
-      "url": "https://www.espn.com/nhl/player/_/id/2562629",
-      "label": "Rickard Rakell injury note"
-     },
-     {
-      "url": "http://www.espn.com/nhl/preview?gameId=401893023",
-      "label": "ESPN story: Pittsburgh hosts Carolina in Metropolitan Division play"
-     }
-    ],
-    "confidence": 0.55
+    "classification": "unclear",
+    "categories": [],
+    "reason": "Reader returned no usable answer.",
+    "sources": [],
+    "confidence": 0
    }
   },
   {
@@ -925,34 +1125,19 @@
    "modelFairHomeSpread": -0.7,
    "marketHomeSpread": -1.5,
    "modelLeans": "New York Rangers",
-   "dossierChars": 193804,
-   "sourceCount": 95,
-   "checkedAt": "2026-12-30T17:22:10.524Z",
-   "dossierHash": "2805671201",
-   "promptTokens": 50013,
-   "completionTokens": 1128,
-   "costUsd": 0.00554,
+   "dossierChars": 214968,
+   "sourceCount": 101,
+   "checkedAt": "2026-12-31T00:02:13.170Z",
+   "dossierHash": "4247869366",
+   "promptTokens": 54886,
+   "completionTokens": 3562,
+   "costUsd": 0.00725,
    "explanation": {
-    "classification": "explained",
-    "categories": [
-     "key_injury"
-    ],
-    "reason": "Rangers G Igor Shesterkin is out for the season (S8/S54/S56); with no injury adjustment in the model, the market can justify favoring Dallas by more than the model does.",
-    "sources": [
-     {
-      "url": "http://www.espn.com/nhl/preview?gameId=401893041",
-      "label": "ESPN story: Rangers take on the Stars on 3-game win streak"
-     },
-     {
-      "url": "http://www.espn.com/nhl/preview?gameId=401893022",
-      "label": "ESPN story: Detroit visits New York after Kasper's 2-goal game"
-     },
-     {
-      "url": "http://www.espn.com/nhl/preview?gameId=401893007",
-      "label": "ESPN story: Blues bring win streak into game against the Rangers"
-     }
-    ],
-    "confidence": 0.72
+    "classification": "unexplained",
+    "categories": [],
+    "reason": "No recent dossier item moves toward Dallas: Dallas injury news (Robertson/Rantanen) points to Rangers, and Rangers' recent lineup news (Veleno return, Tarasenko line) also helps Rangers. Market's extra Dallas lean is unexplained.",
+    "sources": [],
+    "confidence": 0.55
    }
   },
   {
@@ -966,19 +1151,32 @@
    "modelFairHomeSpread": 0.71,
    "marketHomeSpread": 1.5,
    "modelLeans": "Calgary Flames",
-   "dossierChars": 154437,
+   "dossierChars": 151079,
    "sourceCount": 82,
-   "checkedAt": "2026-12-30T17:22:35.727Z",
-   "dossierHash": "3029594529",
-   "promptTokens": 40099,
-   "completionTokens": 2539,
-   "costUsd": 0.00526,
+   "checkedAt": "2026-12-31T00:02:43.705Z",
+   "dossierHash": "4153050488",
+   "promptTokens": 38876,
+   "completionTokens": 2875,
+   "costUsd": 0.0053,
    "explanation": {
-    "classification": "unexplained",
+    "classification": "unclear",
     "categories": [],
-    "reason": "No material non-routine dossier item explains why the market sits lower on Calgary than the model; recent news is mostly noise, and listed injuries either are already noted or point the other way.",
-    "sources": [],
-    "confidence": 0.55
+    "reason": "Only recent Calgary item is Parekh (S6), but S32/S27 say he is back at practice; Jets absences (DeMelo, Salomonsson) would push the line the wrong way. Nothing material clearly explains the market's lean to Winnipeg.",
+    "sources": [
+     {
+      "url": "http://www.espn.com/nhl/preview?gameId=401893025",
+      "label": "ESPN story: San Jose brings 7-game win streak into matchup with Calgary"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTV9oMEk4dFVZMkJ3OHNkQ3JCUnZhR3J3SEZldjFlc1F0VldiaU11U044LVYzazhzNDhtUjdmNWZIMUdHdS02Wk9WNHRZcjY4czBiTnNmWlh4bVFmaUZOUTlBNlJXclJRVnhaQjZ6X0d2QlNtOUJLSU9XTG9DbEkteDYzSU5KRDY3V1NuTDYteUNUdW54MUFkdkcyQVg5eGNBbHdtOHpjMA?oc=5",
+      "label": "Flames Nation: Flames roster news: Brennan Othmann placed on NHL waivers, Zayne Parekh returns to practice - Flames Nation"
+     },
+     {
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOckQ1MEZ3MVB2UVMybnVTR2xIRVJ3aUhnMDFxWkxKV2szbzluUU0yczNKdGNfcnpIN1hxX3Z6SU15VzZiakE1MVNxWm5adTVyMnYyVl9PVDV1WHJiT0hVaUhlbzZjSVphYXMxakllU3Z6RFFnaXpUbFdoQnNhM3dScFFvcWZxMWlOeFJyRENaQ2xFQ29pT0thb0xJVEpHYy1aZ1dwaXRwV2tTNVZCcG1Ub1dXN2lndw?oc=5",
+      "label": "Sportsnaut: Zayne Parekh Should Get His Spot Back on the Flames’ First Power-Play Unit - Sportsnaut"
+     }
+    ],
+    "confidence": 0.4
    }
   }
  ],
