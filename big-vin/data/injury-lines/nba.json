@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2026-12-31T00:01:41.898Z",
+ "generatedAt": "2026-12-31T07:17:58.479Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -62,7 +62,7 @@
    ]
   },
   "3": {
-   "loss": 1.65,
+   "loss": 1.75,
    "items": [
     {
      "player": "Michael Porter Jr.",
@@ -75,20 +75,20 @@
      "player": "Saddiq Bey",
      "position": "F",
      "status": "Out",
-     "points": 1.11,
-     "minutes": 24
+     "points": 1.21,
+     "minutes": 23.1
     }
    ]
   },
   "4": {
-   "loss": 0.11,
+   "loss": 0,
    "items": [
     {
      "player": "Jalen Smith",
      "position": "F",
      "status": "Out",
-     "points": 0.11,
-     "minutes": 25.8
+     "points": 0,
+     "minutes": 26.3
     }
    ]
   },
@@ -192,14 +192,14 @@
    ]
   },
   "8": {
-   "loss": 0.75,
+   "loss": 0.45,
    "items": [
     {
      "player": "John Collins",
      "position": "F",
      "status": "Out",
-     "points": 0.75,
-     "minutes": 24.2
+     "points": 0.45,
+     "minutes": 24.3
     },
     {
      "player": "Taurean Prince",
@@ -218,28 +218,14 @@
    ]
   },
   "9": {
-   "loss": 3.99,
+   "loss": 0.84,
    "items": [
     {
      "player": "Gary Payton II",
      "position": "G",
      "status": "Out",
-     "points": 0.27,
-     "minutes": 16.1
-    },
-    {
-     "player": "De'Anthony Melton",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 24.5
-    },
-    {
-     "player": "Stephen Curry",
-     "position": "G",
-     "status": "Out",
-     "points": 3.72,
-     "minutes": 31.6
+     "points": 0.34,
+     "minutes": 16.8
     },
     {
      "player": "Anthony Davis",
@@ -247,6 +233,27 @@
      "status": "Out",
      "points": 0,
      "minutes": 0
+    },
+    {
+     "player": "Stephen Curry",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.39,
+     "minutes": 31.8
+    },
+    {
+     "player": "Brandin Podziemski",
+     "position": "G",
+     "status": "Day-To-Day",
+     "points": 0.11,
+     "minutes": 33.7
+    },
+    {
+     "player": "De'Anthony Melton",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 25
     },
     {
      "player": "Jimmy Butler III",
@@ -258,35 +265,28 @@
    ]
   },
   "10": {
-   "loss": 3.98,
+   "loss": 3.51,
    "items": [
-    {
-     "player": "Tari Eason",
-     "position": "F",
-     "status": "Questionable",
-     "points": 0.52,
-     "minutes": 25.4
-    },
     {
      "player": "Fred VanVleet",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 28.6
+     "minutes": 29.1
     },
     {
-     "player": "Alperen Sengun",
-     "position": "C",
-     "status": "Questionable",
-     "points": 1.56,
-     "minutes": 34.3
+     "player": "Tari Eason",
+     "position": "F",
+     "status": "Out",
+     "points": 1.49,
+     "minutes": 26.3
     },
     {
      "player": "Kevin Durant",
      "position": "F",
      "status": "Out",
-     "points": 1.9,
-     "minutes": 33.2
+     "points": 2.02,
+     "minutes": 33.6
     }
    ]
   },
@@ -460,18 +460,18 @@
    "loss": 0,
    "items": [
     {
-     "player": "Mohamed Diawara",
-     "position": "F",
-     "status": "Out",
-     "points": 0,
-     "minutes": 13
-    },
-    {
      "player": "Miles McBride",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 24.5
+     "minutes": 30
+    },
+    {
+     "player": "Mohamed Diawara",
+     "position": "F",
+     "status": "Out",
+     "points": 0,
+     "minutes": 10.3
     }
    ]
   },
@@ -523,21 +523,21 @@
    ]
   },
   "20": {
-   "loss": 4.73,
+   "loss": 4.16,
    "items": [
-    {
-     "player": "Joel Embiid",
-     "position": "C",
-     "status": "Out",
-     "points": 2.36,
-     "minutes": 30.9
-    },
     {
      "player": "LeBron James",
      "position": "F",
      "status": "Out",
-     "points": 2.37,
-     "minutes": 32.1
+     "points": 2.11,
+     "minutes": 31.6
+    },
+    {
+     "player": "Joel Embiid",
+     "position": "C",
+     "status": "Out",
+     "points": 2.05,
+     "minutes": 30.2
     },
     {
      "player": "Ariel Hukporti",
@@ -549,21 +549,21 @@
    ]
   },
   "21": {
-   "loss": 2.18,
+   "loss": 1.76,
    "items": [
     {
      "player": "Koa Peat",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 7.5
+     "minutes": 14
     },
     {
      "player": "Dillon Brooks",
      "position": "F",
      "status": "Out",
-     "points": 2.18,
-     "minutes": 27.8
+     "points": 1.76,
+     "minutes": 25.8
     },
     {
      "player": "Mark Williams",
@@ -602,6 +602,13 @@
      "status": "Out",
      "points": 0,
      "minutes": 14.3
+    },
+    {
+     "player": "Gabe Vincent",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 12.6
     },
     {
      "player": "Keegan Murray",
@@ -686,21 +693,21 @@
    ]
   },
   "26": {
-   "loss": 1.36,
+   "loss": 1.72,
    "items": [
     {
      "player": "Jaxson Hayes",
      "position": "C",
-     "status": "Questionable",
-     "points": 0.51,
-     "minutes": 22.7
+     "status": "Out",
+     "points": 1.01,
+     "minutes": 22.3
     },
     {
      "player": "Jusuf Nurkic",
      "position": "C",
      "status": "Out",
-     "points": 0.85,
-     "minutes": 21.5
+     "points": 0.71,
+     "minutes": 21.9
     },
     {
      "player": "Josh Green",
@@ -714,13 +721,20 @@
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 27
+     "minutes": 26
     }
    ]
   },
   "27": {
-   "loss": 0.6,
+   "loss": 0.49,
    "items": [
+    {
+     "player": "Will Riley",
+     "position": "G",
+     "status": "Out",
+     "points": 0.23,
+     "minutes": 25.8
+    },
     {
      "player": "Draymond Green",
      "position": "PF",
@@ -729,18 +743,11 @@
      "minutes": 0
     },
     {
-     "player": "Will Riley",
-     "position": "G",
-     "status": "Out",
-     "points": 0.13,
-     "minutes": 24.7
-    },
-    {
      "player": "Kyshawn George",
      "position": "F",
      "status": "Out",
-     "points": 0.47,
-     "minutes": 33.5
+     "points": 0.26,
+     "minutes": 33.1
     },
     {
      "player": "Kristaps Porzingis",
@@ -780,21 +787,21 @@
    ]
   },
   "28": {
-   "loss": 5,
+   "loss": 4.63,
    "items": [
     {
      "player": "Immanuel Quickley",
      "position": "G",
      "status": "Out",
-     "points": 1.88,
-     "minutes": 31.6
+     "points": 1.84,
+     "minutes": 31.2
     },
     {
      "player": "Scottie Barnes",
      "position": "F",
      "status": "Out",
-     "points": 3.12,
-     "minutes": 34
+     "points": 2.79,
+     "minutes": 32.7
     },
     {
      "player": "Trayce Jackson-Davis",
