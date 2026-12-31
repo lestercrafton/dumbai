@@ -1,0 +1,187 @@
+{
+ "name": "split_counter_8",
+ "intervals": [
+  {
+   "id": 80,
+   "t0": "2026-12-04T00:00:00.000Z",
+   "t1": "2026-12-04T00:03:49.419Z",
+   "pv_kw": 7.733070868795544,
+   "battery_kw": 3.177729705321228,
+   "grid_kw": 5.122059577779768,
+   "load_kw": 0.3,
+   "soc": 40,
+   "ac_in_kwh": 0.06912214162196186
+  },
+  {
+   "id": 81,
+   "t0": "2026-12-04T00:03:49.419Z",
+   "t1": "2026-12-04T00:04:56.148Z",
+   "pv_kw": 6.583126910525136,
+   "battery_kw": 3.712045814403443,
+   "grid_kw": 5.922431269087202,
+   "load_kw": 0.3,
+   "soc": 40,
+   "ac_in_kwh": 0.003621030288800352
+  },
+  {
+   "id": 82,
+   "t0": "2026-12-04T00:04:56.148Z",
+   "t1": "2026-12-04T00:17:08.550Z",
+   "pv_kw": 7.469521756347186,
+   "battery_kw": 2.541876730238547,
+   "grid_kw": 4.321893552730864,
+   "load_kw": 0.3,
+   "soc": 40,
+   "ac_in_kwh": 0.3154197027457031
+  },
+  {
+   "id": 83,
+   "t0": "2026-12-04T00:17:08.550Z",
+   "t1": "2026-12-04T00:18:18.967Z",
+   "pv_kw": 7.033822816215157,
+   "battery_kw": 3.4647777471537085,
+   "grid_kw": 5.165786966012592,
+   "load_kw": 0.3,
+   "soc": 40,
+   "ac_in_kwh": 0.011844617891336316
+  }
+ ],
+ "profile": {
+  "usable_kwh": 10.0,
+  "reserve_pct": 20,
+  "ac_coupled_generation": false
+ },
+ "window": {
+  "start": "2026-12-04T00:04:28.797Z",
+  "end": "2026-12-04T00:06:18.788Z"
+ },
+ "opts": null,
+ "expected": {
+  "ledger_version": "apfa-charge-source-ledger-2",
+  "method": "fifo above floor; grid-to-battery per interval bounded by meters: max = min(charge, grid import, AC-to-battery counter), min = max(0, charge - PV); solar counted at its minimum and never above the PV reading; charge that is neither shown grid nor covered by PV is unknown; SoC reconciled with battery power at every reading",
+  "window": {
+   "start": "2026-12-04T00:04:28.797Z",
+   "end": "2026-12-04T00:06:18.788Z"
+  },
+  "profile": {
+   "usable_kwh": 10.0,
+   "reserve_pct": 20,
+   "reserve_kwh": 2.0,
+   "ac_coupled_generation": false
+  },
+  "opening": {
+   "t": "2026-12-04T00:00:00.000Z",
+   "soc": 40,
+   "kwh": 3.797491,
+   "origin": "unknown"
+  },
+  "counts": {
+   "intervals": 6,
+   "charge_intervals": 6,
+   "charge_determined": 6,
+   "charge_ambiguous": 0,
+   "gaps": 0,
+   "gaps_before_window_end": 0,
+   "holes": 0,
+   "hole_s": 0,
+   "balance_fail": 6,
+   "missing_pv_or_load": 0,
+   "ac_flag_conflict": 0,
+   "meter_conflict": 0,
+   "soc_unexplained_rise": 0,
+   "soc_unexplained_rise_before_window_end": 0,
+   "soc_unexplained_drop": 1,
+   "dropped_before_first_soc": 0
+  },
+  "charge_totals": {
+   "charge_kwh": 0.856219,
+   "charge_solar_min_kwh": 0.456211,
+   "charge_grid_max_kwh": 0.400008,
+   "charge_grid_min_kwh": 0.400008,
+   "charge_unknown_kwh": 0.0,
+   "gap_soc_rise_kwh": 0.0,
+   "soc_unexplained_rise_kwh": 0.0,
+   "soc_unexplained_drop_kwh": 0.585938
+  },
+  "window_attribution": {
+   "discharge_kwh": 0.0,
+   "to_load_kwh": 0.0,
+   "exported_kwh": 0.0,
+   "unplaced_kwh": 0.0,
+   "solar_min_kwh": 0.0,
+   "grid_max_kwh": 0.0,
+   "unknown_kwh": 0.0,
+   "from_floor_kwh": 0.0,
+   "grid_import_kwh": 0.144207,
+   "direct_pv_to_load_kwh": 0.009166,
+   "from_ambiguous_lots_kwh": 0.0
+  },
+  "window_solar_kwh_shown": 0.0,
+  "window_solar_share_min": 0.0,
+  "origin_level": "none",
+  "origin_reasons": [
+   "6 of 6 intervals fail the energy balance or lack the readings to check it"
+  ],
+  "grid_charge_evidence": [
+   {
+    "id": 80,
+    "t0": "2026-12-04T00:00:00.000Z",
+    "charge_kwh": 0.202509,
+    "grid_to_battery_kwh_min": 0.069122,
+    "grid_to_battery_kwh_max": 0.069122,
+    "basis": "AC-to-battery counter",
+    "determined": true
+   },
+   {
+    "id": 81,
+    "t0": "2026-12-04T00:03:49.419Z",
+    "charge_kwh": 0.040604,
+    "grid_to_battery_kwh_min": 0.002137,
+    "grid_to_battery_kwh_max": 0.002137,
+    "basis": "AC-to-battery counter",
+    "determined": true
+   },
+   {
+    "id": 81,
+    "t0": "2026-12-04T00:04:28.797Z",
+    "charge_kwh": 0.028202,
+    "grid_to_battery_kwh_min": 0.001484,
+    "grid_to_battery_kwh_max": 0.001484,
+    "basis": "AC-to-battery counter",
+    "determined": true
+   },
+   {
+    "id": 82,
+    "t0": "2026-12-04T00:04:56.148Z",
+    "charge_kwh": 0.05835,
+    "grid_to_battery_kwh_min": 0.03559,
+    "grid_to_battery_kwh_max": 0.03559,
+    "basis": "AC-to-battery counter",
+    "determined": true
+   },
+   {
+    "id": 82,
+    "t0": "2026-12-04T00:06:18.788Z",
+    "charge_kwh": 0.458782,
+    "grid_to_battery_kwh_min": 0.27983,
+    "grid_to_battery_kwh_max": 0.27983,
+    "basis": "AC-to-battery counter",
+    "determined": true
+   },
+   {
+    "id": 83,
+    "t0": "2026-12-04T00:17:08.550Z",
+    "charge_kwh": 0.067772,
+    "grid_to_battery_kwh_min": 0.011845,
+    "grid_to_battery_kwh_max": 0.011845,
+    "basis": "AC-to-battery counter",
+    "determined": true
+   }
+  ],
+  "grid_charge_evidence_count": 6,
+  "window_intervals": [],
+  "readings_digest": "107cb0eacc042d7869d6e4723f3a5933d617fac462b93869fc4dabb9ada09366",
+  "readings_digest_rule": "sha256(canon([[id, payload_sha256, load_payload_sha256], ...])) over every input interval in order",
+  "ledger_digest": "dd46654f10c2e58a17d448525477096daf4fab0016cd255b0639af92c6dbdcf7"
+ }
+}
