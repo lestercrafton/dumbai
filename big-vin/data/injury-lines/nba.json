@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nba",
- "generatedAt": "2027-01-01T03:12:57.584Z",
+ "generatedAt": "2027-01-01T11:48:46.939Z",
  "method": "Player value = last-10-game average of (game score - 0.3 x minutes), floor 0, players with 3+ games and 15+ minutes a game. Team loss = 0.31 x sum(value x status weight); Out 1, Doubtful 0.75, Questionable 0.4, other day-to-day 0.1. 0.31 is fitted on 2024-26 games.",
  "sources": [
   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
@@ -76,28 +76,28 @@
    ]
   },
   "3": {
-   "loss": 1.2,
+   "loss": 0.78,
    "items": [
     {
-     "player": "Herbert Jones",
+     "player": "Zion Williamson",
      "position": "F",
      "status": "Out",
-     "points": 0,
-     "minutes": 18.8
+     "points": 0.57,
+     "minutes": 34.5
     },
     {
      "player": "Michael Porter Jr.",
      "position": "F",
      "status": "Out",
-     "points": 0.54,
-     "minutes": 30.6
+     "points": 0.21,
+     "minutes": 30.1
     },
     {
-     "player": "Zion Williamson",
+     "player": "Herbert Jones",
      "position": "F",
      "status": "Out",
-     "points": 0.66,
-     "minutes": 34.6
+     "points": 0,
+     "minutes": 18.2
     }
    ]
   },
@@ -190,18 +190,18 @@
    "loss": 1.13,
    "items": [
     {
-     "player": "Rui Hachimura",
-     "position": "F",
-     "status": "Out",
-     "points": 0.44,
-     "minutes": 28.3
-    },
-    {
      "player": "Derrick Jones Jr.",
      "position": "F",
      "status": "Out",
      "points": 0.68,
      "minutes": 21.7
+    },
+    {
+     "player": "Rui Hachimura",
+     "position": "F",
+     "status": "Out",
+     "points": 0.44,
+     "minutes": 28.3
     },
     {
      "player": "Trevon Brazile",
@@ -357,14 +357,14 @@
    ]
   },
   "13": {
-   "loss": 1.19,
+   "loss": 1.13,
    "items": [
     {
      "player": "Walker Kessler",
      "position": "C",
      "status": "Out",
-     "points": 1.19,
-     "minutes": 32.2
+     "points": 1.13,
+     "minutes": 31.9
     }
    ]
   },
@@ -476,13 +476,6 @@
    "loss": 0.4,
    "items": [
     {
-     "player": "Landry Shamet",
-     "position": "G",
-     "status": "Out",
-     "points": 0,
-     "minutes": 28.5
-    },
-    {
      "player": "OG Anunoby",
      "position": "F",
      "status": "Out",
@@ -490,18 +483,25 @@
      "minutes": 32.3
     },
     {
+     "player": "Landry Shamet",
+     "position": "G",
+     "status": "Out",
+     "points": 0,
+     "minutes": 27.2
+    },
+    {
      "player": "Miles McBride",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 30
+     "minutes": 0
     },
     {
      "player": "Mohamed Diawara",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 10.3
+     "minutes": 9.5
     }
    ]
   },
@@ -572,28 +572,28 @@
    ]
   },
   "21": {
-   "loss": 1.76,
+   "loss": 1.38,
    "items": [
     {
      "player": "Dejounte Murray",
      "position": "G",
      "status": "Out",
      "points": 0,
-     "minutes": 24.3
+     "minutes": 24.8
     },
     {
      "player": "Koa Peat",
      "position": "F",
      "status": "Out",
      "points": 0,
-     "minutes": 14
+     "minutes": 0
     },
     {
      "player": "Dillon Brooks",
      "position": "F",
      "status": "Out",
-     "points": 1.76,
-     "minutes": 25.8
+     "points": 1.38,
+     "minutes": 24
     },
     {
      "player": "Mark Williams",
@@ -683,7 +683,7 @@
    ]
   },
   "25": {
-   "loss": 1.22,
+   "loss": 0.86,
    "items": [
     {
      "player": "Chet Holmgren",
@@ -696,8 +696,8 @@
      "player": "Ajay Mitchell",
      "position": "G",
      "status": "Out",
-     "points": 1.22,
-     "minutes": 27
+     "points": 0.86,
+     "minutes": 25.3
     },
     {
      "player": "Jalen Williams",
