@@ -203,7 +203,11 @@ export async function getSlate(sport:string,date:string,suppliedBoard?:any,days=
  // time, and only with the series' official clinching final.
  const boardComplete=trustedBoard&&!board.offlineSnapshot&&board.partialLiveCoverage!==true;
  const offSchedule=(f:any)=>boardComplete&&f.postseason?.ifNecessary===true&&f.result==null;
- for(const f of coverageRecords){const id=f.gameId;if(!gameMap.has(id))gameMap.set(id,{id,sport,startTime:f.startTime,season:f.season,seasonType:f.seasonType,week:f.week,home:{id:f.homeId,name:f.home},away:{id:f.awayId,name:f.away},status:f.result?.status==='completed'?'completed':f.result?.status==='void'?'cancelled':Date.parse(f.startTime)>Date.now()?(offSchedule(f)?'not-on-schedule':'scheduled'):'awaiting-update',completed:f.result?.status==='completed',homeScore:f.result?.homeScore,awayScore:f.result?.awayScore,sourceUrl:f.result?.sourceUrl||f.sourceUrl,retrievedAt:f.result?.observedAt||f.capturedAt,market:null});}
+ // A game the current source lists on another day (postponed or moved) is shown on its
+ // new day only. Without this, the saved forecast's old start time put a moved game back
+ // on its original day as awaiting an update, with no score, next to the real listing.
+ const listedElsewhere=new Set<string>(board.games.filter((g:any)=>g.startTime&&!inWindow(g)).map((g:any)=>String(g.id)));
+ for(const f of coverageRecords){const id=f.gameId;if(!gameMap.has(id)&&listedElsewhere.has(String(id)))continue;if(!gameMap.has(id))gameMap.set(id,{id,sport,startTime:f.startTime,season:f.season,seasonType:f.seasonType,week:f.week,home:{id:f.homeId,name:f.home},away:{id:f.awayId,name:f.away},status:f.result?.status==='completed'?'completed':f.result?.status==='void'?'cancelled':Date.parse(f.startTime)>Date.now()?(offSchedule(f)?'not-on-schedule':'scheduled'):'awaiting-update',completed:f.result?.status==='completed',homeScore:f.result?.homeScore,awayScore:f.result?.awayScore,sourceUrl:f.result?.sourceUrl||f.sourceUrl,retrievedAt:f.result?.observedAt||f.capturedAt,market:null});}
  const withInjury=(p:any,g:any)=>{const injury=injuryFor(g);if(!injury||!Number.isFinite(p?.predictedHomeMargin))return p;const m=p.predictedHomeMargin+injury.homeDelta;return {...p,baseHomeMargin:p.predictedHomeMargin,injuryAdjustment:injury.homeDelta,injury,predictedHomeMargin:m,fairHomeSpread:-m,homeEdgePoints:p.marketHomeSpread===null?null:m+p.marketHomeSpread};};
  const matches=[...gameMap.values()].map((g:any)=>{
   let f=saved.get(g.id);const base=withContext(g);const eligible=eligibleForModel(g,spec);
