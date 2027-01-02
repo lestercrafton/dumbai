@@ -1,7 +1,7 @@
 {
  "schema": "big-vin-injury-lines/1",
  "sport": "nfl",
- "generatedAt": "2027-01-01T20:57:23.916Z",
+ "generatedAt": "2027-01-02T01:38:00.337Z",
  "season": 2026,
  "method": "QB: (starter EPA/play - backup EPA/play, each shrunk toward a prior over 250 plays) x 36 plays x 0.85, between 2 and 10 points, reduced 8% per game the starter already missed (max 50%). Other starters: fixed points by position, capped at 3 per team. Out/IR/Doubtful/suspended count fully, Questionable 25%.",
  "sources": [
@@ -14,23 +14,13 @@
  "teams": {
   "ARI": {
    "team": "ARI",
-   "loss": 0.44,
+   "loss": 0.71,
    "starter": {
     "name": "Carson Beck",
     "espnId": "4430841",
     "basis": "depth chart QB1"
    },
    "items": [
-    {
-     "group": "te1",
-     "position": "TE",
-     "player": "Trey McBride",
-     "espnId": "4361307",
-     "status": "Questionable",
-     "reported": "2027-01-01T17:58Z",
-     "weight": 0.25,
-     "points": 0.1
-    },
     {
      "group": "edge",
      "position": "LDE",
@@ -56,10 +46,10 @@
      "position": "RCB",
      "player": "Denzel Burke",
      "espnId": "4432668",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:06Z",
-     "weight": 0.25,
-     "points": 0.13
+     "status": "Out",
+     "reported": "2027-01-01T22:46Z",
+     "weight": 1,
+     "points": 0.5
     }
    ],
    "notes": [
@@ -193,7 +183,7 @@
   },
   "CAR": {
    "team": "CAR",
-   "loss": 0.36,
+   "loss": 0.3,
    "starter": {
     "name": "Bryce Young",
     "espnId": "4685720",
@@ -201,22 +191,12 @@
    },
    "items": [
     {
-     "group": "lb",
-     "position": "WLB",
-     "player": "Patrick Jones II",
-     "espnId": "4036063",
-     "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 0.25,
-     "points": 0.06
-    },
-    {
      "group": "lg",
      "position": "LG",
      "player": "Damien Lewis",
      "espnId": "4362647",
-     "status": "Doubtful",
-     "reported": "2026-12-28T19:43Z",
+     "status": "Out",
+     "reported": "2027-01-01T22:39Z",
      "weight": 1,
      "points": 0.3
     }
@@ -312,7 +292,7 @@
      "player": "Grant Delpit",
      "espnId": "4242208",
      "status": "Questionable",
-     "reported": "2026-12-30T20:52Z",
+     "reported": "2027-01-01T22:48Z",
      "weight": 0.25,
      "points": 0.08
     },
@@ -322,7 +302,7 @@
      "player": "Tyson Campbell",
      "espnId": "4379397",
      "status": "Out",
-     "reported": "2027-01-01T18:51Z",
+     "reported": "2027-01-01T22:44Z",
      "weight": 1,
      "points": 0.5
     }
@@ -333,7 +313,7 @@
   },
   "DAL": {
    "team": "DAL",
-   "loss": 1.24,
+   "loss": 1.25,
    "starter": {
     "name": "Dak Prescott",
     "espnId": "2577417",
@@ -346,39 +326,19 @@
      "player": "CeeDee Lamb",
      "espnId": "4241389",
      "status": "Doubtful",
-     "reported": "2027-01-01T16:59Z",
+     "reported": "2027-01-01T21:28Z",
      "weight": 1,
      "points": 0.8
-    },
-    {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Quinnen Williams",
-     "espnId": "4040982",
-     "status": "Questionable",
-     "reported": "2027-01-01T02:14Z",
-     "weight": 0.25,
-     "points": 0.13
     },
     {
      "group": "dt",
      "position": "NT",
      "player": "Otito Ogbonnia",
      "espnId": "4367210",
-     "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "s",
-     "position": "FS",
-     "player": "Malik Hooker",
-     "espnId": "3121415",
-     "status": "Questionable",
-     "reported": "2026-12-28T00:11Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2027-01-01T22:53Z",
+     "weight": 1,
+     "points": 0.3
     },
     {
      "group": "lt",
@@ -408,7 +368,7 @@
      "player": "Jonathon Cooper",
      "espnId": "4040608",
      "status": "Questionable",
-     "reported": "2026-12-31T00:11Z",
+     "reported": "2027-01-02T01:04Z",
      "weight": 0.25,
      "points": 0.06
     },
@@ -427,7 +387,7 @@
   },
   "DET": {
    "team": "DET",
-   "loss": 0.38,
+   "loss": 0.68,
    "starter": {
     "name": "Jared Goff",
     "espnId": "3046779",
@@ -440,7 +400,7 @@
      "player": "Jahmyr Gibbs",
      "espnId": "4429795",
      "status": "Questionable",
-     "reported": "2027-01-01T20:22Z",
+     "reported": "2027-01-01T21:01Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -450,9 +410,19 @@
      "player": "DJ Wonnum",
      "espnId": "4038849",
      "status": "Questionable",
-     "reported": "2026-12-31T22:48Z",
+     "reported": "2027-01-02T00:51Z",
      "weight": 0.25,
      "points": 0.13
+    },
+    {
+     "group": "s",
+     "position": "FS",
+     "player": "Kerby Joseph",
+     "espnId": "4360383",
+     "status": "Out",
+     "reported": "2027-01-02T00:47Z",
+     "weight": 1,
+     "points": 0.3
     },
     {
      "group": "lt",
@@ -469,7 +439,7 @@
   },
   "GB": {
    "team": "GB",
-   "loss": 0.31,
+   "loss": 0.41,
    "starter": {
     "name": "Jordan Love",
     "espnId": "4036378",
@@ -497,6 +467,16 @@
      "points": 0.13
     },
     {
+     "group": "c",
+     "position": "C",
+     "player": "Sean Rhyan",
+     "espnId": "4426411",
+     "status": "Questionable",
+     "reported": "2027-01-01T22:58Z",
+     "weight": 0.25,
+     "points": 0.1
+    },
+    {
      "group": "rg",
      "position": "RG",
      "player": "Kevin Zeitler",
@@ -511,7 +491,7 @@
   },
   "HOU": {
    "team": "HOU",
-   "loss": 0.54,
+   "loss": 0.24,
    "starter": {
     "name": "C.J. Stroud",
     "espnId": "4432577",
@@ -527,16 +507,6 @@
      "reported": "2027-01-01T20:20Z",
      "weight": 0.25,
      "points": 0.1
-    },
-    {
-     "group": "dt",
-     "position": "LDT",
-     "player": "Tommy Togiai",
-     "espnId": "4361366",
-     "status": "Out",
-     "reported": "2026-12-29T18:45Z",
-     "weight": 1,
-     "points": 0.3
     },
     {
      "group": "lb",
@@ -641,7 +611,7 @@
      "player": "Xavier Worthy",
      "espnId": "4683062",
      "status": "Out",
-     "reported": "2026-12-31T20:36Z",
+     "reported": "2027-01-01T20:59Z",
      "weight": 1,
      "points": 0.4
     },
@@ -660,7 +630,7 @@
   },
   "LV": {
    "team": "LV",
-   "loss": 0.45,
+   "loss": 0.32,
    "starter": {
     "name": "Fernando Mendoza",
     "espnId": "4837248",
@@ -673,19 +643,9 @@
      "player": "Jalen Nailor",
      "espnId": "4382466",
      "status": "Questionable",
-     "reported": "2027-01-01T20:03Z",
+     "reported": "2027-01-01T21:35Z",
      "weight": 0.25,
      "points": 0.1
-    },
-    {
-     "group": "edge",
-     "position": "LDE",
-     "player": "Folorunso Fatukasi",
-     "espnId": "3045172",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:00Z",
-     "weight": 0.25,
-     "points": 0.13
     },
     {
      "group": "dt",
@@ -693,7 +653,7 @@
      "player": "Adam Butler",
      "espnId": "2972342",
      "status": "Questionable",
-     "reported": "2027-01-01T11:47Z",
+     "reported": "2027-01-02T00:24Z",
      "weight": 0.25,
      "points": 0.08
     },
@@ -703,7 +663,7 @@
      "player": "Maxx Crosby",
      "espnId": "3916655",
      "status": "Questionable",
-     "reported": "2026-12-30T19:56Z",
+     "reported": "2027-01-01T23:17Z",
      "weight": 0.25,
      "points": 0.06
     },
@@ -713,7 +673,7 @@
      "player": "Jeremy Chinn",
      "espnId": "4043169",
      "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
+     "reported": "2027-01-02T00:28Z",
      "weight": 0.25,
      "points": 0.08
     }
@@ -759,7 +719,7 @@
      "player": "Omar Speights",
      "espnId": "4428550",
      "status": "Out",
-     "reported": "2027-01-01T20:29Z",
+     "reported": "2027-01-02T00:11Z",
      "weight": 1,
      "points": 0.25
     },
@@ -769,7 +729,7 @@
      "player": "Myles Garrett",
      "espnId": "3122132",
      "status": "Out",
-     "reported": "2027-01-01T00:55Z",
+     "reported": "2027-01-01T20:48Z",
      "weight": 1,
      "points": 0.25
     }
@@ -810,7 +770,7 @@
      "player": "Michael Taaffe",
      "espnId": "4880346",
      "status": "Doubtful",
-     "reported": "2027-01-01T15:38Z",
+     "reported": "2027-01-01T23:23Z",
      "weight": 1,
      "points": 0.3
     }
@@ -832,7 +792,7 @@
      "player": "Kyle Van Noy",
      "espnId": "16772",
      "status": "Out",
-     "reported": "2027-01-01T20:04Z",
+     "reported": "2027-01-01T23:36Z",
      "weight": 1,
      "points": 0.25
     },
@@ -861,7 +821,7 @@
   },
   "NE": {
    "team": "NE",
-   "loss": 4.13,
+   "loss": 4.03,
    "starter": {
     "name": "Drake Maye",
     "espnId": "4431452",
@@ -893,7 +853,7 @@
      "player": "Rhamondre Stevenson",
      "espnId": "4569173",
      "status": "Questionable",
-     "reported": "2027-01-01T17:07Z",
+     "reported": "2027-01-01T22:04Z",
      "weight": 0.25,
      "points": 0.1
     },
@@ -913,19 +873,9 @@
      "player": "Christian Elliss",
      "espnId": "4245273",
      "status": "Questionable",
-     "reported": "2026-12-30T19:47Z",
+     "reported": "2027-01-02T00:39Z",
      "weight": 0.25,
      "points": 0.06
-    },
-    {
-     "group": "rt",
-     "position": "RT",
-     "player": "Morgan Moses",
-     "espnId": "16771",
-     "status": "Questionable",
-     "reported": "2026-12-30T22:51Z",
-     "weight": 0.25,
-     "points": 0.1
     }
    ],
    "notes": []
@@ -963,11 +913,11 @@
   },
   "NYG": {
    "team": "NYG",
-   "loss": 1.78,
+   "loss": 1.79,
    "starter": {
     "name": "J.J. McCarthy",
     "espnId": "4433970",
-    "basis": "depth chart QB1 (injured)"
+    "basis": "season usage leader (injured; dropped from depth chart)"
    },
    "items": [
     {
@@ -975,9 +925,9 @@
      "position": "QB",
      "player": "J.J. McCarthy",
      "espnId": "4433970",
-     "starterBasis": "depth chart QB1 (injured)",
-     "status": "Out",
-     "reported": "2026-12-29T20:42Z",
+     "starterBasis": "season usage leader (injured; dropped from depth chart)",
+     "status": "Injured Reserve",
+     "reported": "2027-01-01T21:52Z",
      "weight": 1,
      "replacement": "Jameis Winston",
      "starterEpaPerPlay": -0.01,
@@ -995,39 +945,19 @@
      "player": "Deonte Banks",
      "espnId": "4428328",
      "status": "Questionable",
-     "reported": "2027-01-01T02:18Z",
+     "reported": "2027-01-02T01:25Z",
      "weight": 0.25,
      "points": 0.13
-    },
-    {
-     "group": "cb",
-     "position": "RCB",
-     "player": "Paulson Adebo",
-     "espnId": "4242547",
-     "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "lg",
-     "position": "LG",
-     "player": "Jon Runyan",
-     "espnId": "3929936",
-     "status": "Questionable",
-     "reported": "2026-12-31T01:33Z",
-     "weight": 0.25,
-     "points": 0.08
     },
     {
      "group": "rg",
      "position": "RG",
      "player": "Francis Mauigoa",
      "espnId": "4870914",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:26Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2027-01-01T22:31Z",
+     "weight": 1,
+     "points": 0.3
     }
    ],
    "notes": []
@@ -1075,7 +1005,7 @@
   },
   "PHI": {
    "team": "PHI",
-   "loss": 0.96,
+   "loss": 2.33,
    "starter": {
     "name": "Tanner McKee",
     "espnId": "4685201",
@@ -1087,40 +1017,20 @@
      "position": "WR",
      "player": "DeVonta Smith",
      "espnId": "4241478",
-     "status": "Questionable",
-     "reported": "2027-01-01T17:23Z",
-     "weight": 0.25,
-     "points": 0.2
+     "status": "Out",
+     "reported": "2027-01-01T21:19Z",
+     "weight": 1,
+     "points": 0.8
     },
     {
      "group": "dt",
      "position": "NT",
      "player": "Jalen Carter",
      "espnId": "4685759",
-     "status": "Questionable",
-     "reported": "2027-01-01T03:59Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "edge",
-     "position": "RDE",
-     "player": "Moro Ojomo",
-     "espnId": "4362116",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:18Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "lb",
-     "position": "WLB",
-     "player": "Nolan Smith Jr.",
-     "espnId": "4426331",
-     "status": "Questionable",
-     "reported": "2027-01-01T04:03Z",
-     "weight": 0.25,
-     "points": 0.06
+     "status": "Doubtful",
+     "reported": "2027-01-02T01:04Z",
+     "weight": 1,
+     "points": 0.3
     },
     {
      "group": "cb",
@@ -1137,30 +1047,20 @@
      "position": "RCB",
      "player": "Quinyon Mitchell",
      "espnId": "4686273",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:17Z",
-     "weight": 0.25,
-     "points": 0.13
+     "status": "Out",
+     "reported": "2027-01-02T01:14Z",
+     "weight": 1,
+     "points": 0.5
     },
     {
      "group": "lt",
      "position": "LT",
      "player": "Jordan Mailata",
      "espnId": "4334215",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:17Z",
-     "weight": 0.25,
-     "points": 0.15
-    },
-    {
-     "group": "lg",
-     "position": "LG",
-     "player": "Landon Dickerson",
-     "espnId": "4035624",
-     "status": "Questionable",
-     "reported": "2026-12-30T23:19Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2027-01-01T22:24Z",
+     "weight": 1,
+     "points": 0.6
     }
    ],
    "notes": [
@@ -1182,7 +1082,7 @@
      "player": "Jamel Dean",
      "espnId": "3873935",
      "status": "Questionable",
-     "reported": "2026-12-27T20:56Z",
+     "reported": "2027-01-01T23:03Z",
      "weight": 0.25,
      "points": 0.13
     }
@@ -1193,7 +1093,7 @@
   },
   "SF": {
    "team": "SF",
-   "loss": 1.12,
+   "loss": 2.04,
    "starter": {
     "name": "Brock Purdy",
     "espnId": "4361741",
@@ -1205,40 +1105,40 @@
      "position": "WR",
      "player": "Mike Evans",
      "espnId": "16737",
-     "status": "Questionable",
-     "reported": "2026-12-31T21:19Z",
-     "weight": 0.25,
-     "points": 0.2
+     "status": "Out",
+     "reported": "2027-01-01T21:57Z",
+     "weight": 1,
+     "points": 0.8
     },
     {
      "group": "wr2",
      "position": "WR",
      "player": "Deebo Samuel Sr.",
      "espnId": "3126486",
-     "status": "Questionable",
-     "reported": "2026-12-31T21:16Z",
-     "weight": 0.25,
-     "points": 0.1
+     "status": "Out",
+     "reported": "2027-01-01T21:59Z",
+     "weight": 1,
+     "points": 0.4
     },
     {
      "group": "rb1",
      "position": "RB",
      "player": "Christian McCaffrey",
      "espnId": "3117251",
-     "status": "Doubtful",
-     "reported": "2026-12-31T23:25Z",
+     "status": "Out",
+     "reported": "2027-01-01T22:06Z",
      "weight": 1,
      "points": 0.4
     },
     {
-     "group": "cb",
-     "position": "LCB",
-     "player": "Renardo Green",
-     "espnId": "4427325",
+     "group": "lb",
+     "position": "WLB",
+     "player": "Dre Greenlaw",
+     "espnId": "3916903",
      "status": "Questionable",
-     "reported": "2027-01-01T04:28Z",
+     "reported": "2027-01-01T23:12Z",
      "weight": 0.25,
-     "points": 0.13
+     "points": 0.06
     },
     {
      "group": "s",
@@ -1251,31 +1151,21 @@
      "points": 0.08
     },
     {
-     "group": "cb",
-     "position": "RCB",
-     "player": "Deommodore Lenoir",
-     "espnId": "4242488",
-     "status": "Questionable",
-     "reported": "2026-12-29T00:46Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
      "group": "rg",
      "position": "RG",
      "player": "Dominick Puni",
      "espnId": "5092959",
-     "status": "Questionable",
-     "reported": "2026-12-31T00:53Z",
-     "weight": 0.25,
-     "points": 0.08
+     "status": "Out",
+     "reported": "2027-01-01T23:11Z",
+     "weight": 1,
+     "points": 0.3
     }
    ],
    "notes": []
   },
   "SEA": {
    "team": "SEA",
-   "loss": 0.37,
+   "loss": 0.75,
    "starter": {
     "name": "Sam Darnold",
     "espnId": "3912547",
@@ -1287,40 +1177,20 @@
      "position": "WLB",
      "player": "DeMarcus Lawrence",
      "espnId": "16802",
-     "status": "Questionable",
-     "reported": "2026-12-31T00:01Z",
-     "weight": 0.25,
-     "points": 0.06
+     "status": "Out",
+     "reported": "2027-01-01T23:01Z",
+     "weight": 1,
+     "points": 0.25
     },
     {
      "group": "cb",
      "position": "RCB",
      "player": "Josh Jobe",
      "espnId": "4372020",
-     "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 0.25,
-     "points": 0.13
-    },
-    {
-     "group": "lg",
-     "position": "LG",
-     "player": "Quenton Nelson",
-     "espnId": "3129308",
-     "status": "Questionable",
-     "reported": "2026-12-31T00:02Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "rt",
-     "position": "RT",
-     "player": "Abraham Lucas",
-     "espnId": "4245171",
-     "status": "Questionable",
-     "reported": "2026-12-31T00:02Z",
-     "weight": 0.25,
-     "points": 0.1
+     "status": "Out",
+     "reported": "2027-01-01T23:01Z",
+     "weight": 1,
+     "points": 0.5
     }
    ],
    "notes": []
@@ -1370,7 +1240,7 @@
      "player": "Jacob Parrish",
      "espnId": "4912847",
      "status": "Out",
-     "reported": "2027-01-01T20:12Z",
+     "reported": "2027-01-01T23:50Z",
      "weight": 1,
      "points": 0.5
     },
@@ -1399,7 +1269,7 @@
   },
   "TEN": {
    "team": "TEN",
-   "loss": 1.17,
+   "loss": 1.46,
    "starter": {
     "name": "Cam Ward",
     "espnId": "4688380",
@@ -1418,21 +1288,11 @@
     },
     {
      "group": "dt",
-     "position": "LDT",
-     "player": "John Franklin-Myers",
-     "espnId": "3120464",
-     "status": "Questionable",
-     "reported": "2026-12-29T12:07Z",
-     "weight": 0.25,
-     "points": 0.08
-    },
-    {
-     "group": "dt",
      "position": "RDT",
      "player": "Solomon Thomas",
      "espnId": "3117258",
      "status": "Questionable",
-     "reported": "2026-12-30T21:07Z",
+     "reported": "2027-01-02T00:21Z",
      "weight": 0.25,
      "points": 0.08
     },
@@ -1442,7 +1302,7 @@
      "player": "Kevin Winston Jr.",
      "espnId": "4685617",
      "status": "Questionable",
-     "reported": "2026-12-31T01:38Z",
+     "reported": "2027-01-02T00:26Z",
      "weight": 0.25,
      "points": 0.08
     },
@@ -1451,10 +1311,10 @@
      "position": "RCB",
      "player": "Cor'Dale Flott",
      "espnId": "4429607",
-     "status": "Questionable",
-     "reported": "2026-12-27T22:45Z",
-     "weight": 0.25,
-     "points": 0.13
+     "status": "Out",
+     "reported": "2027-01-02T00:17Z",
+     "weight": 1,
+     "points": 0.5
     }
    ],
    "notes": []
